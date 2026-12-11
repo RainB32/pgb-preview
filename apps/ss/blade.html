@@ -1,0 +1,1894 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Singulation Blade Risk Index</title>
+<script>
+(function(){var t='light';try{var l=JSON.parse(localStorage.getItem('pgb.look')||'null');
+if(l&&(l.theme==='dark'||l.theme==='night'))t='dark';}catch(e){}
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<style>
+/* 공통 머리글 · 아래쪽 띠 (모든 공정 앱, spec/53 "틀 하나"). 허브 머리글과 같은 모양·같은 테마 색.
+   앱 스타일과 섞이지 않게 pgb- 접두어, 색은 --pgbh-* (shell.js 가 허브 테마에서 채움) */
+:root { --pgbh-bg: #f6f7f9; --pgbh-card: #ffffff; --pgbh-ink: #1d232b; --pgbh-muted: #56606c; --pgbh-line: #d9dee5; --pgbh-accent: #2457a6;
+  --pgbh-accent-ink: #ffffff; --pgbh-top: #ffffff; --pgbh-topink: #1d232b; --pgbh-err: #b3261e; }
+.pgb-hdr { display: block; margin: 0; padding: 0; background: var(--pgbh-top); color: var(--pgbh-topink); border-bottom: 1px solid var(--pgbh-line);
+  font: 13px/1.2 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; position: relative; z-index: 2147483000; box-sizing: border-box; }
+.pgb-hdr *, .pgb-hdr *::before { box-sizing: border-box; }
+.pgb-hdr .pgb-row { display: flex; align-items: center; gap: 10px; padding: 8px 14px; min-height: 50px; }
+.pgb-hdr .pgb-btn, .pgb-hdr button { all: unset; cursor: pointer; border: 1px solid var(--pgbh-line); border-radius: 6px; padding: 5px 11px;
+  background: var(--pgbh-card); color: var(--pgbh-ink); font-size: 13px; white-space: nowrap; }
+.pgb-hdr .pgb-btn:hover, .pgb-hdr button:hover { border-color: var(--pgbh-accent); color: var(--pgbh-accent); }
+.pgb-hdr .pgb-menu { padding: 4px 10px; font-size: 16px; }
+.pgb-hdr .pgb-menu.on { background: var(--pgbh-accent); color: var(--pgbh-accent-ink); border-color: var(--pgbh-accent); }
+.pgb-hdr .pgb-brand { all: unset; cursor: pointer; font-weight: 700; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; color: var(--pgbh-topink); }
+.pgb-hdr .pgb-brand:hover { text-decoration: underline; }
+.pgb-hdr .pgb-gv { color: var(--pgbh-muted); font-size: 12px; white-space: nowrap; }
+.pgb-hdr .pgb-q { all: unset; box-sizing: border-box; flex: 1; max-width: 290px; min-width: 120px; padding: 6px 10px; border: 1px solid var(--pgbh-line);
+  border-radius: 6px; background: var(--pgbh-bg); color: var(--pgbh-ink); font-size: 14px; }
+.pgb-hdr .pgb-sp { flex: 1; }
+.pgb-hdr .pgb-user { color: var(--pgbh-muted); white-space: nowrap; }
+.pgb-hdr .pgb-crumb { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 3px 14px; min-height: 38px;
+  border-top: 1px solid var(--pgbh-line); background: var(--pgbh-bg); color: var(--pgbh-muted); }
+.pgb-hdr .pgb-back { padding: 2px 9px; font-size: 14px; }
+.pgb-hdr .pgb-trail { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+.pgb-hdr .pgb-c { all: unset; cursor: pointer; color: var(--pgbh-accent); }
+.pgb-hdr .pgb-c:hover { text-decoration: underline; }
+.pgb-hdr .pgb-c:empty, .pgb-hdr .pgb-c:empty + .pgb-gt { display: none; }
+.pgb-hdr .pgb-gt { font-style: normal; color: var(--pgbh-muted); }
+.pgb-hdr .pgb-path { color: var(--pgbh-ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
+.pgb-hdr .pgb-path::before { content: "\203A  "; color: var(--pgbh-muted); font-weight: 400; }
+.pgb-hdr .pgb-path:empty { display: none; }
+.pgb-hdr .pgb-sub { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--pgbh-line); }
+.pgb-hdr .pgb-sub:empty { display: none; }
+.pgb-hdr .pgb-sub nav.tabs { flex: none; }
+.pgb-hdr .pgb-tools { display: flex; gap: 6px; align-items: center; }
+.pgb-hdr .pgb-v { color: var(--pgbh-muted); font-size: 12px; white-space: nowrap; }
+/* ☰ 왼쪽 메뉴 (허브 왼쪽 메뉴와 같은 내용) */
+.pgb-drawer { position: absolute; left: 0; top: 100%; width: 250px; max-height: calc(100vh - 60px); overflow: auto; background: var(--pgbh-card);
+  border: 1px solid var(--pgbh-line); border-left: 0; box-shadow: 4px 8px 24px rgba(0,0,0,.18); padding: 8px 0; z-index: 2147483001; }
+.pgb-drawer[hidden] { display: none; }
+.pgb-drawer .pgb-di { all: unset; cursor: pointer; display: block; padding: 8px 16px; color: var(--pgbh-ink); font-size: 14px; }
+.pgb-drawer .pgb-di small { display: block; color: var(--pgbh-muted); font-size: 11px; }
+.pgb-drawer .pgb-di.sm { padding: 6px 16px; font-size: 13px; }
+.pgb-drawer .pgb-di:hover, .pgb-drawer .pgb-tab:hover { background: var(--pgbh-bg); color: var(--pgbh-accent); }
+.pgb-drawer .pgb-di.on { background: var(--pgbh-bg); box-shadow: inset 3px 0 0 var(--pgbh-accent); }
+.pgb-drawer .pgb-dcap { color: var(--pgbh-muted); font-size: 11px; padding: 10px 16px 2px; border-top: 1px solid var(--pgbh-line); margin-top: 6px; }
+.pgb-drawer .pgb-tabs { display: flex; flex-direction: column; padding: 2px 0 6px; background: var(--pgbh-bg); }
+.pgb-drawer .pgb-tab { all: unset; cursor: pointer; display: block; padding: 5px 16px 5px 30px; color: var(--pgbh-muted); font-size: 13px; }
+.pgb-drawer .pgb-tab.on { color: var(--pgbh-accent); font-weight: 700; }
+/* 관계도·실험실 보기 (atlas-mode.js): 경로 줄 안의 알약 */
+.pgb-hdr .pgb-views { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.pgb-hdr .pgb-views button { border-radius: 999px; padding: 3px 11px; }
+.pgb-hdr .pgb-views button.on { background: var(--pgbh-accent); color: var(--pgbh-accent-ink); border-color: var(--pgbh-accent); }
+.pgb-foot { display: flex; justify-content: space-between; gap: 12px; padding: 5px 14px; font: 12px/1.4 "Malgun Gothic", system-ui, sans-serif;
+  border-top: 1px solid var(--pgbh-line); background: var(--pgbh-card); color: var(--pgbh-muted); box-sizing: border-box; }
+.pgb-foot .pgb-l { color: var(--pgbh-err); font-weight: 700; }
+@media print { .pgb-hdr { display: none !important; } }
+/* 공정 지식 도구 화면: Atlas 자체 머리글·탭·검색은 숨긴다 (atlas-mode.js) */
+[data-pgb-solo] .topbar { display: none !important; }
+[data-pgb-solo] #app { grid-template-rows: 1fr 28px !important; height: calc(100vh - var(--pgbh-h, 68px)) !important; }
+@media print { [data-pgb-solo] #app { height: auto !important; } }
+
+/* 개념도: 앱 자체 머리줄의 로고·테마 단추는 숨김 (테마는 허브를 따른다) */
+[data-pgb-skin=concept] #app > header.top[data-pgb-moved], [data-pgb-skin=concept] #btnTheme { display: none !important; }
+[data-pgb-skin=concept] #app { grid-template-rows: minmax(0,1fr) auto !important; }
+[data-pgb-skin=concept] .pgb-sub .tab { padding: 4px 10px; font-size: 13px; }
+[data-pgb-skin=concept] .pgb-tools #btnSet { padding: 3px 7px; display: inline-flex; }
+[data-pgb-skin=concept] .pgb-tools #btnSet svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+[data-pgb-skin=concept] #app { height: calc(100% - var(--pgbh-h, 76px)) !important; }
+[data-pgb-skin=concept] body { background: var(--bg); }
+
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+/* Layout: sticky readout bar with view tabs; simulator = input rail + readouts/maps; data view = entry form, record log, calibration; formulas folded at the foot */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #14223b;
+  --muted: #5a6a82;
+  --line: #d8dfe9;
+  --accent: #1e3a6b;
+  --accent-soft: #e4ebf6;
+  --c2: #2b5ea7; --c2-ink: #ffffff;
+  --c1: #d3e0f2; --c1-ink: #16325e;
+  --ok: #ffffff; --ok-ink: #14223b; --ok-line: #1e3a6b;
+  --h1: #f5d6cf; --h1-ink: #6b1f14;
+  --h2: #bf4330; --h2-ink: #ffffff;
+  --scrim: rgba(13, 20, 32, 0.55);
+  --font-ui: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1420; --surface: #142033; --ink: #e5ebf4; --muted: #93a2b8; --line: #26354d;
+    --accent: #9bb7e8; --accent-soft: #1d2c45;
+    --c2: #3a6fbf; --c2-ink: #ffffff; --c1: #1f3557; --c1-ink: #cfe0fa;
+    --ok: #142033; --ok-ink: #e5ebf4; --ok-line: #9bb7e8;
+    --h1: #4a2722; --h1-ink: #f6cfc6; --h2: #c64c37; --h2-ink: #ffffff;
+    --scrim: rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1420; --surface: #142033; --ink: #e5ebf4; --muted: #93a2b8; --line: #26354d;
+  --accent: #9bb7e8; --accent-soft: #1d2c45;
+  --c2: #3a6fbf; --c2-ink: #ffffff; --c1: #1f3557; --c1-ink: #cfe0fa;
+  --ok: #142033; --ok-ink: #e5ebf4; --ok-line: #9bb7e8;
+  --h1: #4a2722; --h1-ink: #f6cfc6; --h2: #c64c37; --h2-ink: #ffffff;
+  --scrim: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); font-size: 14px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+.wrap {
+  max-width: 1240px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* sticky bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: 10px 14px; padding-block: 10px 0; flex-wrap: wrap; }
+.brand { display: flex; flex-direction: column; min-width: 0; flex: 1 1 240px; }
+.brand h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.brand span { font-size: 12px; color: var(--muted); }
+.live { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tabs { flex-basis: 100%; display: flex; gap: 2px; margin-top: 2px; }
+.tabs button {
+  background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted);
+  padding: 8px 12px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.count { font-family: var(--font-mono); font-size: 11.5px; background: var(--accent-soft); color: var(--ink); border-radius: 999px; padding: 0 7px; margin-left: 4px; }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 11px; font-size: 13px; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
+.pill .num { font-weight: 600; }
+.z-c2 { background: var(--c2); color: var(--c2-ink); }
+.z-c1 { background: var(--c1); color: var(--c1-ink); }
+.z-ok { background: var(--ok); color: var(--ok-ink); border-color: var(--ok-line); }
+.z-h1 { background: var(--h1); color: var(--h1-ink); }
+.z-h2 { background: var(--h2); color: var(--h2-ink); }
+.pill.neutral { background: var(--accent-soft); color: var(--ink); }
+
+main .wrap { padding-block: 20px 48px; display: flex; flex-direction: column; gap: 20px; }
+.simgrid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .simgrid { grid-template-columns: minmax(0, 1fr); } }
+.rail, .col, .datacol { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.col { gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px 16px; min-width: 0; }
+.panel h2 { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.panel h2 small { font-size: 11.5px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.lead { font-size: 13px; color: var(--muted); margin: 0 0 10px; max-width: 70ch; }
+.small { font-size: 11.5px; color: var(--muted); }
+
+/* simulator fields */
+.field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding-block: 7px; border-top: 1px solid var(--line); }
+.field:first-of-type { border-top: 0; }
+.field label { font-size: 13px; font-weight: 500; }
+.field input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); margin: 2px 0 0; }
+.field .note { grid-column: 1 / -1; font-size: 11.5px; color: var(--muted); }
+.field .note.warn { color: var(--h2); font-weight: 600; }
+.numin { display: inline-flex; align-items: baseline; gap: 4px; }
+.numin em { font-style: normal; color: var(--muted); font-size: 11.5px; }
+input[type=number], input[type=text], input[type=date], select, textarea {
+  font: inherit; font-size: 13px; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; min-width: 0;
+}
+input[type=number] { font-family: var(--font-mono); text-align: right; }
+.numin input { width: 82px; }
+.seg { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 2px; }
+.seg button { font-family: var(--font-mono); font-size: 12.5px; cursor: pointer; padding: 5px 0; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.fixed { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag { font-size: 11.5px; color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 2px 8px; }
+
+.btn { font-size: 13px; font-weight: 600; cursor: pointer; border-radius: 8px; padding: 7px 12px; border: 1px solid var(--accent); background: transparent; color: var(--accent); white-space: nowrap; }
+.btn.solid { background: var(--accent); color: var(--surface); }
+.btn.sm { font-size: 12px; padding: 4px 9px; }
+.btn.danger { border-color: var(--h2); color: var(--h2); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* readout */
+.readout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 640px) { .readout { grid-template-columns: minmax(0, 1fr); } }
+.ri-big { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.ri-big .num { font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.ri-big .unit { font-size: 12px; color: var(--muted); }
+.verdict { font-size: 15px; font-weight: 700; margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.hint { font-size: 13px; margin: 10px 0 0; max-width: 62ch; }
+.gauge { margin-top: 16px; }
+.gwrap { position: relative; padding-top: 8px; }
+.gtrack { position: relative; height: 22px; display: flex; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+.gtrack div { height: 100%; }
+.gmark { position: absolute; top: 2px; width: 3px; height: 34px; background: var(--ink); border-radius: 2px; transform: translateX(-50%); transition: left .18s ease; }
+.gmark::after { content: ""; position: absolute; left: 50%; top: -6px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--ink); }
+.gticks { position: relative; height: 18px; font-size: 11px; color: var(--muted); }
+.gticks span { position: absolute; transform: translateX(-50%); font-family: var(--font-mono); }
+.gends { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-top: 2px; }
+.gends .l { color: var(--c2); } .gends .r { color: var(--h2); }
+@media (prefers-reduced-motion: reduce) { .gmark, .lmark { transition: none; } }
+.kv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: 13px; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 500; }
+.life .big { display: flex; align-items: baseline; gap: 8px; }
+.life .big .num { font-size: 26px; font-weight: 600; }
+.ltrack { position: relative; height: 12px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); margin-top: 18px; }
+.lband { position: absolute; top: 0; bottom: 0; background: var(--accent-soft); border-left: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+.lmark { position: absolute; top: -5px; width: 3px; height: 20px; background: var(--ink); border-radius: 2px; transform: translateX(-50%); transition: left .18s ease; }
+.lticks { position: relative; height: 16px; font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+.lticks span { position: absolute; transform: translateX(-50%); font-family: var(--font-mono); white-space: nowrap; }
+
+/* heat maps */
+.maps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 1080px) { .maps { grid-template-columns: minmax(0, 1fr); } }
+.hm-scroll { overflow-x: auto; }
+.hm { display: grid; gap: 3px; min-width: 340px; }
+.hm .ax { font-size: 11px; color: var(--muted); font-family: var(--font-mono); display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.15; }
+.hm .ax.y { justify-content: flex-end; padding-right: 4px; }
+.cell { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 500; border: 1px solid transparent; border-radius: 4px; padding: 6px 0; cursor: pointer; min-width: 0; }
+.cell.z-ok { border-color: var(--line); }
+.cell[aria-pressed="true"] { outline: 2.5px solid var(--ink); outline-offset: -1px; font-weight: 700; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid var(--line); }
+.mapfoot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.axis-title { font-size: 11.5px; color: var(--muted); margin: 0; }
+
+/* tables */
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 11.5px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+th.l, td.l { text-align: left; }
+td { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+td.t { font-family: var(--font-ui); }
+#recBody tr { cursor: pointer; }
+#recBody tr:hover td { background: var(--accent-soft); }
+tr.current td { font-weight: 700; }
+.empty { font-size: 13px; color: var(--muted); padding: 10px 0 2px; }
+.ok-mark { color: var(--ink); font-weight: 700; }
+.no-mark { color: var(--h2); font-weight: 700; }
+
+/* data form */
+.fgroup { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.fgroup:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.fgroup h3 { font-size: 12.5px; margin: 0 0 8px; }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 14px; }
+.fi { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.fi label { font-size: 12px; color: var(--muted); font-weight: 500; }
+.fi input, .fi select, .fi textarea { width: 100%; }
+.fi.wide { grid-column: 1 / -1; }
+.secure { display: flex; gap: 10px; align-items: flex-start; background: var(--accent-soft); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; margin-bottom: 12px; }
+.secure b { white-space: nowrap; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.checks label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.cal-out { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
+.metric { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
+.metric b { font-family: var(--font-mono); }
+
+/* foot details */
+details.panel > summary { cursor: pointer; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+details.panel > summary::-webkit-details-marker { display: none; }
+details.panel > summary::after { content: "+"; font-family: var(--font-mono); }
+details[open].panel > summary::after { content: "−"; }
+.agrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 20px; margin-top: 10px; }
+.agroup h3 { font-size: 12.5px; margin: 12px 0 2px; }
+.agroup .field input[type=number] { width: 96px; }
+.src { font-size: 10.5px; font-weight: 600; border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: 1px; background: var(--accent-soft); color: var(--muted); }
+.formulas { margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.formulas code { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; display: inline-block; max-width: 100%; overflow-x: auto; white-space: nowrap; vertical-align: middle; }
+.formulas li span { color: var(--muted); }
+
+/* toast + overlay */
+.toast {
+  position: fixed; z-index: 30; left: 50%; transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  max-width: min(560px, calc(100% - 32px));
+  background: var(--ink); color: var(--surface); border-radius: 10px; padding: 10px 14px; font-size: 13px;
+  display: flex; gap: 12px; align-items: center; box-shadow: 0 6px 24px rgba(0,0,0,.2);
+}
+.toast button { background: none; border: 0; color: var(--surface); text-decoration: underline; cursor: pointer; font-weight: 600; padding: 0; }
+.overlay { position: fixed; inset: 0; z-index: 40; background: var(--scrim); display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.sheet { background: var(--surface); border-radius: 12px; padding: 14px; max-width: 980px; width: 100%; max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+.sheet img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.sheet textarea { width: 100%; min-height: 240px; font-family: var(--font-mono); font-size: 12px; }
+details.guide { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; background: var(--bg); }
+details.guide > summary { cursor: pointer; font-weight: 700; font-size: 13.5px; }
+.guide-body { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; font-size: 13px; }
+.guide-body h4 { font-size: 13px; margin: 8px 0 0; }
+.guide-body ul, .guide-body ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.guide-body p { margin: 0; max-width: 72ch; }
+.guide-body table { font-size: 12.5px; }
+.formulas + p a, .small a { color: var(--accent); }
+.subnav { display: flex; flex-wrap: wrap; gap: 6px; }
+.subnav button { font-size: 12.5px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.subnav button:hover { border-color: var(--accent); }
+.datacol > section, .datacol > details { scroll-margin-top: 130px; }
+.libgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1080px) { .libgrid { grid-template-columns: minmax(0, 1fr); } }
+.libcard { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; background: var(--bg); }
+.libcard h3 { font-size: 14px; margin: 0; display: flex; align-items: center; gap: 4px; }
+.liblist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow-y: auto; }
+.liblist li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.liblist li.sel { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.liblist li.empty { background: none; border-style: dashed; color: var(--muted); font-size: 12.5px; }
+.li-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.li-main b { font-size: 13.5px; overflow-wrap: anywhere; }
+.libform .fgrid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.libform .fi.wide2 { grid-column: 1 / -1; }
+.libform input, .libform select { background: var(--surface); }
+.pick { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.pick label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.pick select { flex: 1; min-width: 0; }
+td .small { font-family: var(--font-ui); font-weight: 400; }
+
+</style>
+<script>
+(function () {
+  var shown = false, EXP = { n: 81493, c: 1024, h: 'f658025be271debfe6361249685512879254864df901c78d3d60343851518ca9c6b666197eb5333924e4339a0a21106fe1fbbf13687a80b9528bdce756990e81b30958840b52a5ff39bffb3e5eaf5ddda2b136f290492ea05cfd387edbe3846b6ee2a66255a0a9f546488e0ad55e0f77b2e27bd517d844f74c4a20f7428563a3' +
+    'a34ba77bcfe3a4e3e5e2f9153d4e2d458eeeaf2b827e86aef5165cdafa9d1dd06c9f6177bb6104864eb2dc121de19b26668b004203f9f7f9927ef115b27f6a582e81eda0155137e402b40862adad1c5ad23888c914f3798c122fbf978db1c98cf01914783c4bf49f7b23d9e8afb33b0482422cbb4c3a3a21748f36b55c7c1df6' +
+    'e15b51b3bc04d10c99516181ae9655d20ab6ac50ff46b7822331b2ca993e39431b6b771b2c98af725dfd58fe45ddc8efab71dc9fa64ddbc7f782b26d47f009a8' };
+  function show(title, detail, extra) {
+    if (shown) return; shown = true;
+    var box = document.getElementById('bootMsg');
+    if (!box) { box = document.createElement('div'); box.id = 'bootMsg'; document.body.appendChild(box); }
+    box.className = 'bootmsg err'; box.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = title; box.appendChild(b);
+    var sp = document.createElement('span'); sp.textContent = detail; box.appendChild(sp);
+    if (extra) { var sx = document.createElement('span'); sx.textContent = extra; box.appendChild(sx); }
+    var c = document.createElement('code'); c.textContent = navigator.userAgent; box.appendChild(c);
+  }
+  function fnv(s, a, b) { var h = 0x811c9dc5; for (var i = a; i < b; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return ('0000000' + h.toString(16)).slice(-8); }
+  function integrity() {
+    var el = document.querySelector('script[data-main]');
+    if (!el) return '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \ud30c\uc77c\uc5d0\uc11c \uc0ac\ub77c\uc84c\uc2b5\ub2c8\ub2e4 (\ubcf4\uc548 \ud504\ub85c\uadf8\ub7a8\uc774 \uc81c\uac70\ud588\uc744 \uc218 \uc788\uc74c).';
+    var s = el.text.replace(/^\n/, '').replace(/\n$/, ''), n = s.length, k = Math.ceil(EXP.n / EXP.c); // page()\uac00 \uc55e\ub4a4\uc5d0 \ub123\ub294 \uc904\ubc14\uafc8 \uc81c\uc678
+    for (var j = 0; j < k; j++) {
+      var a = j * EXP.c, b = Math.min(n, a + EXP.c);
+      if (a >= n || fnv(s, a, b) !== EXP.h.substr(j * 8, 8)) {
+        return '\ud30c\uc77c \uc810\uac80: \ud30c\uc77c\uc774 \uc62e\uaca8\uc9c0\ub294 \ub3c4\uc911 \ubc14\ub00c\uc5c8\uc2b5\ub2c8\ub2e4. \ucc98\uc74c \ub2ec\ub77c\uc9c4 \uacf3\uc740 ' + (a + 1) + '~' + (a + EXP.c) + '\ubc88\uc9f8 \uae00\uc790\uc785\ub2c8\ub2e4. \uc6d0\ubcf8 \ud30c\uc77c\uc744 \ub2e4\uc2dc \uc62e\uaca8 \uc8fc\uc138\uc694.';
+      }
+    }
+    return n === EXP.n ? '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8\ub294 \uc6d0\ubcf8\uacfc \uac19\uc2b5\ub2c8\ub2e4 (\ube0c\ub77c\uc6b0\uc800 \ubb38\uc81c\uc77c \uc218 \uc788\uc74c).' : '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8 \uae38\uc774\uac00 \ub2e4\ub985\ub2c8\ub2e4 (\uc6d0\ubcf8 ' + EXP.n + '\uc790, \uc9c0\uae08 ' + n + '\uc790).';
+  }
+  window.addEventListener('error', function (ev) {
+    var t = window['__appReady']; if (t && Date.now() - t > 5000) return;
+    var ix = ''; try { ix = integrity(); } catch (e) {}
+    show('\uc571 \uc2e4\ud589 \uc911 \uc624\ub958\uac00 \ub0ac\uc2b5\ub2c8\ub2e4', String(ev.message || ev) + (ev.lineno ? ' (line ' + ev.lineno + ':' + ev.colno + ')' : '') + ' \u00b7 \uc774 \ud654\uba74\uc744 \ucea1\ucc98\ud574 \ubcf4\ub0b4 \uc8fc\uc138\uc694.', ix);
+  });
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (window['__appReady'] || shown) return; var ix = ''; try { ix = integrity(); } catch (e) {} show('\uc571\uc774 \uc2dc\uc791\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4', '\uc571 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \uc2e4\ud589\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. Chrome \ub610\ub294 Edge \ucd5c\uc2e0 \ubc84\uc804\uc73c\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.', ix); }, 2500);
+  });
+  if (document.documentMode) document.addEventListener('DOMContentLoaded', function () { show('Internet Explorer\uc5d0\uc11c\ub294 \uc5f4 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4', 'Chrome \ub610\ub294 Edge(\ucd5c\uc2e0)\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.'); });
+})();
+</script>
+</head>
+<body>
+
+<title>Singulation Blade Risk Index</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+
+
+
+
+<div class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Singulation Blade Risk Index</h1>
+      <span>EMC 필러 × 블레이드 × 공정 조건의 마모 균형 시뮬레이터 · v0.4</span>
+    </div>
+    <div class="live" aria-live="polite">
+      <span class="pill" id="liveRI">RI <span class="num">0</span></span>
+      <span class="pill neutral" id="liveL">사용거리 <span class="num">0</span> m</span>
+    </div>
+    <div class="tabs" role="tablist" aria-label="화면 전환">
+      <button type="button" role="tab" id="tabSim" aria-selected="true" aria-controls="viewSim">시뮬레이터</button>
+      <button type="button" role="tab" id="tabData" aria-selected="false" aria-controls="viewData">데이터 입력 · 보정<span class="count" id="recN">0</span></button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <!-- ================= SIMULATOR ================= -->
+    <div id="viewSim" role="tabpanel" aria-labelledby="tabSim" class="simgrid">
+      <aside class="rail">
+        <section class="panel" aria-labelledby="hEmc">
+          <h2 id="hEmc">EMC 패키지 <small id="exampleTag">예시 입력</small></h2>
+          <div class="pick"><label for="pick_emc">저장된 사양</label><select id="pick_emc"></select></div>
+          <div class="field">
+            <label for="al">Al₂O₃ 필러</label>
+            <span class="numin"><input type="number" id="al_n" min="0" max="95" step="0.5" aria-label="Al2O3 필러 wt%"><em>wt%</em></span>
+            <input type="range" id="al" min="0" max="95" step="0.5">
+          </div>
+          <div class="field">
+            <label for="si">SiO₂ 필러</label>
+            <span class="numin"><input type="number" id="si_n" min="0" max="95" step="0.5" aria-label="SiO2 필러 wt%"><em>wt%</em></span>
+            <input type="range" id="si" min="0" max="95" step="0.5">
+            <span class="note" id="phiNote"></span>
+          </div>
+          <div class="field">
+            <label for="sg">EMC 비중 (선택)</label>
+            <input type="number" id="sg" min="1.5" max="4" step="0.01" placeholder="TDS 값" style="width:96px">
+            <span class="note">입력하면 vol% = 필러 wt% × 비중 ÷ 필러 밀도로 환산합니다.</span>
+          </div>
+          <div class="field">
+            <label for="vovr">vol% 직접 입력 (선택)</label>
+            <input type="number" id="vovr" min="40" max="92" step="0.1" placeholder="TDS 값" style="width:96px">
+            <span class="note">입력하면 환산보다 우선합니다.</span>
+          </div>
+          <div class="field">
+            <label for="df">필러 cut size</label>
+            <span class="numin"><input type="number" id="df_n" min="5" max="55" step="1" aria-label="cut size µm"><em>µm</em></span>
+            <input type="range" id="df" min="5" max="55" step="1">
+          </div>
+          <div class="field">
+            <label for="tm">Mold 두께</label>
+            <span class="numin"><input type="number" id="tm_n" min="0.2" max="1" step="0.05" aria-label="mold 두께 mm"><em>mm</em></span>
+            <input type="range" id="tm" min="0.2" max="1.0" step="0.05">
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="hPcb">
+          <h2 id="hPcb">PCB 기판</h2>
+          <div class="pick"><label for="pick_pcb">저장된 사양</label><select id="pick_pcb"></select></div>
+          <div class="field">
+            <label for="pl">Cu 층수</label>
+            <span class="numin"><input type="number" id="pl_n" min="1" max="10" step="1" aria-label="PCB Cu 층수"><em>층</em></span>
+            <input type="range" id="pl" min="1" max="10" step="1">
+          </div>
+          <div class="field">
+            <label for="pt">PCB 두께</label>
+            <span class="numin"><input type="number" id="pt_n" min="0.05" max="0.6" step="0.01" aria-label="PCB 두께 mm"><em>mm</em></span>
+            <input type="range" id="pt" min="0.05" max="0.6" step="0.01">
+            <span class="note" id="pcbNote"></span>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="hBlade">
+          <h2 id="hBlade">블레이드</h2>
+          <div class="pick"><label for="pick_blade">저장된 사양</label><select id="pick_blade"></select></div>
+          <div class="field">
+            <label for="B">Bond 결합 강도</label>
+            <span class="numin"><input type="number" id="B_n" min="1" max="5" step="0.5" aria-label="bond 단계"><em>단계</em></span>
+            <input type="range" id="B" min="1" max="5" step="0.5">
+            <span class="note">1 = 무름(빨리 소모) … 5 = 단단함(grit 유지)</span>
+          </div>
+          <div class="field">
+            <label>Diamond concentration</label><span class="mono" id="CV" style="font-weight:600"></span>
+            <div class="seg" id="Cseg" role="group" aria-label="Diamond concentration">
+              <button type="button" id="C50" data-c="50">50</button>
+              <button type="button" id="C75" data-c="75">75</button>
+              <button type="button" id="C100" data-c="100">100</button>
+              <button type="button" id="C125" data-c="125">125</button>
+              <button type="button" id="C150" data-c="150">150</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="dg">Grit 평균 입도</label>
+            <span class="numin"><input type="number" id="dg_n" min="20" max="60" step="1" aria-label="grit µm"><em>µm</em></span>
+            <input type="range" id="dg" min="20" max="60" step="1">
+          </div>
+          <div class="field">
+            <label for="T">블레이드 두께</label>
+            <span class="numin"><input type="number" id="T_n" min="0.19" max="0.23" step="0.005" aria-label="두께 mm"><em>mm</em></span>
+            <input type="range" id="T" min="0.19" max="0.23" step="0.005">
+            <span class="note">kerf ≈ 두께라서 반경 마모 식에서 상쇄됩니다. 제거율 표시에만 씁니다.</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="hProc">
+          <h2 id="hProc">공정 조건</h2>
+          <div class="field">
+            <label for="vf">Feed speed</label>
+            <span class="numin"><input type="number" id="vf_n" min="50" max="350" step="5" aria-label="feed mm/s"><em>mm/s</em></span>
+            <input type="range" id="vf" min="50" max="350" step="5">
+          </div>
+          <div class="field">
+            <label for="N">Spindle</label>
+            <span class="numin"><input type="number" id="N_n" min="15000" max="50000" step="1000" aria-label="spindle rpm" style="width:92px"><em>rpm</em></span>
+            <input type="range" id="N" min="15000" max="50000" step="1000">
+          </div>
+          <div class="fixed"><span class="tag">Down-cut 고정</span><span class="tag">Blade OD 60 mm</span><span class="tag" id="tsTag"></span></div>
+        </section>
+
+        <button type="button" class="btn solid" id="toRecord">현재 조건을 기록으로 저장</button>
+      </aside>
+
+      <div class="col">
+        <section class="panel">
+          <h2>판정 <small>±100 = 실제 불량이 확인된 수준</small></h2>
+          <div class="readout">
+            <div>
+              <div class="ri-big"><span class="num" id="riBig">0</span><span class="unit">Risk Index</span></div>
+              <div class="verdict" id="verdict"></div>
+              <p class="hint" id="hint"></p>
+            </div>
+            <dl class="kv" id="kv"></dl>
+          </div>
+          <div class="gauge">
+            <div class="gwrap">
+              <div class="gtrack" id="gtrack"></div>
+              <div class="gmark" id="gmark" aria-hidden="true"></div>
+            </div>
+            <div class="gticks" id="gticks"></div>
+            <div class="gends"><span class="l">← 저마모 · 눈막힘</span><span class="r">과마모 →</span></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>예상 사용거리 <small>절대값은 기준 사용거리 L₀에 의존</small></h2>
+          <div class="life">
+            <div class="big"><span class="num" id="lifeBig">0</span><span class="small">m (블레이드 1개 기준)</span></div>
+            <div class="ltrack"><div class="lband" id="lband"></div><div class="lmark" id="lmark"></div></div>
+            <div class="lticks" id="lticks"></div>
+            <p class="small" id="lifeNote" style="margin:6px 0 0"></p>
+          </div>
+        </section>
+
+        <div class="maps">
+          <section class="panel">
+            <h2>블레이드 궁합 지도 <small>현재 패키지·공정</small></h2>
+            <p class="lead">Bond × concentration 조합별 RI입니다. 칸을 누르면 그 블레이드로 바뀝니다.</p>
+            <div class="hm-scroll"><div class="hm" id="bladeMap"></div></div>
+            <div class="mapfoot"><p class="axis-title">Bond 결합 강도 →</p><button type="button" class="btn sm" id="jpgBlade">JPG 저장</button></div>
+          </section>
+          <section class="panel">
+            <h2>공정 창 지도 <small>현재 패키지·블레이드</small></h2>
+            <p class="lead">Feed × spindle 조합별 RI입니다. 칸을 누르면 그 조건으로 바뀝니다.</p>
+            <div class="hm-scroll"><div class="hm" id="procMap"></div></div>
+            <div class="mapfoot"><p class="axis-title">Feed speed (mm/s) →</p><button type="button" class="btn sm" id="jpgProc">JPG 저장</button></div>
+          </section>
+        </div>
+        <div class="legend" id="legend"></div>
+
+        <section class="panel">
+          <h2>추천 블레이드 <small id="recCount"></small></h2>
+          <p class="lead">Bond 1~5 × concentration 50~150 × grit 20~60 µm 조합 중 적정 band 안이면서 사용거리가 목표 하한 이상인 것을 RI가 0에 가까운 순서로 보여줍니다. 행을 누르면 적용됩니다.</p>
+          <div class="tbl-scroll">
+            <table>
+              <thead><tr><th class="l">Bond</th><th>Conc</th><th>Grit (µm)</th><th>RI</th><th>사용거리 (m)</th></tr></thead>
+              <tbody id="recBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="recEmpty" hidden></p>
+        </section>
+      </div>
+    </div>
+
+    <!-- ================= DATA ================= -->
+    <div id="viewData" role="tabpanel" aria-labelledby="tabData" class="datacol" hidden>
+      <nav class="subnav" aria-label="데이터 탭 바로가기">
+        <button type="button" data-go="secLib">소재 DB</button>
+        <button type="button" data-go="secRec">기록 입력</button>
+        <button type="button" data-go="secLog">누적 기록</button>
+        <button type="button" data-go="secCal">보정</button>
+      </nav>
+
+      <section class="panel" id="secLib">
+        <h2>소재 데이터베이스 <small>이 브라우저에만 저장</small></h2>
+        <p class="lead">EMC, PCB, 블레이드 사양에 이름을 붙여 저장합니다. 시뮬레이터의 각 입력 패널과 기록 입력 양식에서 이름으로 불러올 수 있습니다.</p>
+        <div class="libgrid">
+          <div class="libcard"><h3>EMC <span class="count" id="libN_emc">0</span></h3><ul class="liblist" id="libList_emc"></ul><form class="libform" id="libForm_emc" autocomplete="off"></form></div>
+          <div class="libcard"><h3>PCB <span class="count" id="libN_pcb">0</span></h3><ul class="liblist" id="libList_pcb"></ul><form class="libform" id="libForm_pcb" autocomplete="off"></form></div>
+          <div class="libcard"><h3>블레이드 <span class="count" id="libN_blade">0</span></h3><ul class="liblist" id="libList_blade"></ul><form class="libform" id="libForm_blade" autocomplete="off"></form></div>
+        </div>
+      </section>
+      <section class="panel" id="secRec">
+        <h2>스펙 · 결과 입력 <small id="editTag"></small></h2>
+        <div class="secure"><b>보안</b><span>입력한 기록은 이 브라우저 안(localStorage)에만 저장되고 외부로 전송되지 않습니다. 브라우저 데이터를 지우면 사라지니 주기적으로 백업 파일로 내보내세요.</span></div>
+        <form id="recForm" autocomplete="off">
+          <div class="fgroup">
+            <h3>기본 정보</h3>
+            <div class="fgrid">
+              <div class="fi"><label for="f_date">날짜</label><input type="date" id="f_date"></div>
+              <div class="fi"><label for="f_name">제품 / 패키지</label><input type="text" id="f_name" placeholder="예: 제품 A"></div>
+            </div>
+          </div>
+          <div class="fgroup">
+            <h3>EMC</h3>
+            <div class="fgrid">
+              <div class="fi"><label for="f_emcPick">저장된 EMC</label><select id="f_emcPick"></select></div>
+              <div class="fi"><label for="f_emc">EMC 이름</label><input type="text" id="f_emc" placeholder="소재 DB에서 고르면 자동 입력"></div>
+              <div class="fi"><label for="f_al">Al₂O₃ (wt%)</label><input type="number" id="f_al" min="0" max="95" step="0.1" required></div>
+              <div class="fi"><label for="f_si">SiO₂ (wt%)</label><input type="number" id="f_si" min="0" max="95" step="0.1" required></div>
+              <div class="fi"><label for="f_df">Cut size (µm)</label><input type="number" id="f_df" min="1" max="100" step="1" required></div>
+              <div class="fi"><label for="f_tm">Mold 두께 (mm)</label><input type="number" id="f_tm" min="0.05" max="2" step="0.01" required></div>
+              <div class="fi"><label for="f_sg">비중 (선택)</label><input type="number" id="f_sg" min="1.5" max="4" step="0.01"></div>
+              <div class="fi"><label for="f_vovr">vol% (선택)</label><input type="number" id="f_vovr" min="40" max="92" step="0.1"></div>
+            </div>
+          </div>
+          <div class="fgroup">
+            <h3>PCB 기판</h3>
+            <div class="fgrid">
+              <div class="fi"><label for="f_pcbPick">저장된 PCB</label><select id="f_pcbPick"></select></div>
+              <div class="fi"><label for="f_pcb">PCB 이름</label><input type="text" id="f_pcb" placeholder="소재 DB에서 고르면 자동 입력"></div>
+              <div class="fi"><label for="f_pl">Cu 층수</label><input type="number" id="f_pl" min="1" max="20" step="1"></div>
+              <div class="fi"><label for="f_pt">PCB 두께 (mm)</label><input type="number" id="f_pt" min="0.03" max="1.5" step="0.01"></div>
+            </div>
+          </div>
+          <div class="fgroup">
+            <h3>블레이드 · 공정</h3>
+            <div class="fgrid">
+              <div class="fi"><label for="f_bladePick">저장된 블레이드</label><select id="f_bladePick"></select></div>
+              <div class="fi"><label for="f_blade">블레이드 이름</label><input type="text" id="f_blade" placeholder="소재 DB에서 고르면 자동 입력"></div>
+              <div class="fi"><label for="f_B">Bond (1~5)</label><input type="number" id="f_B" min="1" max="5" step="0.5" required></div>
+              <div class="fi"><label for="f_C">Concentration</label>
+                <select id="f_C"><option>50</option><option>75</option><option selected>100</option><option>125</option><option>150</option></select></div>
+              <div class="fi"><label for="f_dg">Grit (µm)</label><input type="number" id="f_dg" min="10" max="80" step="1" required></div>
+              <div class="fi"><label for="f_T">두께 (mm)</label><input type="number" id="f_T" min="0.1" max="0.4" step="0.005"></div>
+              <div class="fi"><label for="f_vf">Feed (mm/s)</label><input type="number" id="f_vf" min="10" max="400" step="1" required></div>
+              <div class="fi"><label for="f_N">Spindle (rpm)</label><input type="number" id="f_N" min="5000" max="60000" step="500" required></div>
+            </div>
+          </div>
+          <div class="fgroup">
+            <h3>관측 결과</h3>
+            <div class="fgrid">
+              <div class="fi"><label for="f_result">판정</label>
+                <select id="f_result"><option value="unknown">미확인</option><option value="ok">적정</option><option value="over">과마모</option><option value="under">저마모 · 눈막힘</option></select></div>
+              <div class="fi"><label for="f_mech">저마모 원인 (선택)</label>
+                <select id="f_mech"><option value="">모름</option><option value="loading">loading (칩 끼임)</option><option value="glazing">glazing (무뎌짐)</option></select></div>
+              <div class="fi"><label for="f_life">실측 사용거리 (m, 선택)</label><input type="number" id="f_life" min="0" step="100"></div>
+              <div class="fi wide"><label for="f_memo">메모</label><input type="text" id="f_memo" placeholder="관찰 내용, 불량 형태 등"></div>
+            </div>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <button type="submit" class="btn solid" id="f_add">기록 추가</button>
+            <button type="button" class="btn" id="f_fromSim">시뮬레이터 현재값 불러오기</button>
+            <button type="button" class="btn" id="f_clear">입력 초기화</button>
+            <span class="small" id="f_pred"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" id="secLog">
+        <h2>누적 기록 <small id="recMeta"></small></h2>
+        <div class="row" style="margin-bottom:10px">
+          <button type="button" class="btn sm" id="expCsv">CSV 내보내기</button>
+          <button type="button" class="btn sm" id="expJson">백업 내보내기 (JSON)</button>
+          <label class="btn sm" for="impFile" style="cursor:pointer">가져오기 (CSV · JSON)</label>
+          <input type="file" id="impFile" accept=".csv,.json,application/json,text/csv" hidden>
+          <label class="small" style="display:inline-flex;gap:5px;align-items:center"><input type="checkbox" id="impParams">백업의 보정값도 가져오기</label>
+          <span style="flex:1"></span>
+          <button type="button" class="btn sm danger" id="delAll">전체 삭제</button>
+          <span id="delAllConfirm" class="row" hidden><span class="small">모든 기록을 지웁니다.</span><button type="button" class="btn sm danger" id="delAllYes">삭제 확정</button><button type="button" class="btn sm" id="delAllNo">취소</button></span>
+        </div>
+        <div class="tbl-scroll">
+          <table>
+            <thead><tr>
+              <th class="l">보정</th><th class="l">날짜</th><th class="l">제품</th><th class="l">EMC</th><th class="l">PCB</th><th class="l">블레이드</th>
+              <th>Mold</th><th>Feed/rpm</th><th class="l">관측</th><th>실측 L</th><th>예측 RI</th><th>일치</th><th class="l">동작</th>
+            </tr></thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="logEmpty">아직 기록이 없습니다. 위 양식에 스펙과 관측 결과를 넣고 기록 추가를 누르세요.</p>
+      </section>
+
+      <section class="panel" id="secCal">
+        <h2>보정 <small>기록으로 모델 계수 다시 맞추기</small></h2>
+        <p class="lead">관측 판정(적정 · 과마모 · 저마모)이 있는 기록으로 계수를 맞춥니다. 기록이 적어도 흔들리지 않도록 계수를 현재 사전값 근처에 묶어 두고, 데이터가 가리키는 만큼만 움직입니다.</p>
+        <details class="guide" id="calGuide">
+          <summary>보정 요령 · 예시</summary>
+          <div class="guide-body">
+            <h4>1. 기록을 이렇게 모으세요</h4>
+            <ul>
+              <li><b>한 번에 하나만 다르게.</b> 같은 패키지에 bond만 다른 블레이드, 같은 블레이드에 feed만 다른 조건처럼 쌍으로 기록합니다. 두 조건이 동시에 다르면 어느 쪽 효과인지 분리되지 않습니다.</li>
+              <li><b>판정 기준을 고정하세요.</b> 과마모는 목표 사용거리 미달이나 kerf · 치수 이탈, 저마모는 spindle 부하 상승, burning, chipping 증가, dressing 빈도 증가로 판정합니다. 애매하면 미확인으로 두고 실측 사용거리만 넣습니다.</li>
+              <li><b>적정 기록도 함께 넣으세요.</b> 불량 기록만 있으면 경계가 한쪽으로 쏠립니다.</li>
+              <li><b>PCB 층수 · 두께를 꼭 입력하세요.</b> 비워 두면 기준값(2층, 0.25 mm)으로 계산됩니다.</li>
+            </ul>
+            <h4>2. 가진 데이터로 고를 계수</h4>
+            <div class="tbl-scroll"><table>
+              <thead><tr><th class="l">가진 데이터</th><th class="l">보정할 계수</th></tr></thead>
+              <tbody>
+                <tr><td class="l t">판정 기록 5건 미만</td><td class="l t">기준점 c0만, 사전값 고정 강</td></tr>
+                <tr><td class="l t">bond만 다른 쌍 2개 이상</td><td class="l t">Bond 계수 kB</td></tr>
+                <tr><td class="l t">feed · spindle만 다른 쌍</td><td class="l t">공정 지수 s</td></tr>
+                <tr><td class="l t">concentration만 다른 쌍</td><td class="l t">Concentration 지수 q</td></tr>
+                <tr><td class="l t">SiO₂ EMC 판정 2건 이상</td><td class="l t">SiO₂ 연마성 K_Si</td></tr>
+                <tr><td class="l t">PCB 층수 · 두께만 다른 쌍</td><td class="l t">Cu 눈막힘 계수 κ_Cu, 유전체 배수 g_D</td></tr>
+                <tr><td class="l t">실측 사용거리 1건 이상</td><td class="l t">기준 사용거리 L₀</td></tr>
+                <tr><td class="l t">판정 경계가 전반적으로 넓거나 좁음</td><td class="l t">RI 스케일 Δ</td></tr>
+              </tbody></table></div>
+            <p class="small">규칙: 보정 계수 수는 판정 기록 수 ÷ 2 이하로 고르세요.</p>
+            <h4>3. 결과 판단</h4>
+            <ul>
+              <li>판정 일치가 올라가고 계수가 기본값에서 크게 벗어나지 않으면 적용합니다.</li>
+              <li>계수가 상식 밖으로 움직이면(예: kB가 0 근처, s가 1.5 이상, κ_Cu가 20 이상) 기록끼리 모순이거나 식 구조가 맞지 않는다는 신호입니다. 적용하지 말고 불일치 기록을 다시 확인하세요.</li>
+              <li>적용 후 백업 내보내기(JSON)로 날짜별 보정 이력을 남기세요.</li>
+            </ul>
+            <h4>4. 예시로 연습하기</h4>
+            <p>가상 기록 4건(Al₂O₃ EMC 2건, SiO₂ EMC 2건)으로 c0 · kB · K_Si와 L₀를 보정해 보는 연습입니다. 실제 데이터가 아니니 연습 후 지우세요.</p>
+            <ol>
+              <li>예시 기록 넣기를 누릅니다. 누적 기록에 [예시] 4건이 생기고 c0 · kB · K_Si가 체크됩니다.</li>
+              <li>보정 실행을 누르고 판정 일치와 계수 변화를 확인합니다.</li>
+              <li>SiO₂ bond 3.5 기록이 불일치에서 일치로 바뀝니다. 모델이 이 SiO₂ EMC의 마모를 조금 낮게 보고 있었다는 뜻입니다.</li>
+              <li>취소를 누른 뒤 예시 기록 지우기로 정리합니다.</li>
+            </ol>
+            <p class="small" id="exExpect"></p>
+            <div class="row"><button type="button" class="btn sm" id="exAdd">예시 기록 넣기</button><button type="button" class="btn sm" id="exDel">예시 기록 지우기</button></div>
+          </div>
+        </details>
+        <div class="fgroup">
+          <h3>보정에 쓸 데이터</h3>
+          <div class="checks">
+            <label><input type="checkbox" id="calBuiltin" checked>내장 기본 사례 4건 포함 (내용 비공개)</label>
+          </div>
+          <p class="small" id="calData" style="margin:6px 0 0"></p>
+        </div>
+        <div class="fgroup">
+          <h3>보정할 계수 <span class="small">관측 기록 수보다 적게 고르는 것을 권장합니다</span></h3>
+          <div class="checks" id="calParams"></div>
+        </div>
+        <div class="fgroup">
+          <h3>사전값 고정 강도</h3>
+          <div class="checks">
+            <label><input type="radio" name="calPrior" value="4">강 (기록 10건 미만)</label>
+            <label><input type="radio" name="calPrior" value="1" checked>중</label>
+            <label><input type="radio" name="calPrior" value="0.25">약 (기록 30건 이상)</label>
+          </div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button type="button" class="btn solid" id="calRun">보정 실행</button>
+          <button type="button" class="btn" id="calReset">기본 보정으로 되돌리기</button>
+          <span class="small" id="calState"></span>
+        </div>
+        <div class="cal-out" id="calOut" hidden></div>
+      </section>
+    </div>
+
+    <!-- ================= FOOT (folded) ================= -->
+    <details class="panel" id="fmlDetails">
+      <summary>계산식</summary>
+      <ol class="formulas">
+        <li>vol% 환산 <code>w = Al + Si</code>, <code>1/ρf = x/ρAl + (1−x)/ρSi</code>, <code>φ = (w/ρf) / (w/ρf + (1−w)/ρm)</code> <span>· x = 필러 중 Al₂O₃ 무게 비율, ρm = 두 필러계 유효밀도의 선형보간 · 비중 입력 시 <code>φ = w·SG/ρf</code></span></li>
+        <li>절단 깊이 구성 <code>t_Cu = n·t_cu</code>, <code>t_d = t_PCB − t_Cu</code>, <code>a = t_m + t_PCB + t_oc</code> <span>· t_Cu는 PCB 두께의 80%로 상한</span></li>
+        <li>공정 세기 <code>vs = π·D·N/60</code>, <code>A = (vf/vs)·√(a/D)</code> <span>· A_ref = 100 mm/s, 30,000 rpm, a = 0.8 mm</span></li>
+        <li>층별 연마성 <code>Ψ_E = K^a·(φ/0.75)^b·(df/dg)^m</code>, <code>Ψ_D = g_D·K_G^a·(φ_G/0.75)^b·(d_GF/dg)^m</code> <span>· PCB 유전체를 유리섬유가 필러인 복합재로 보고 EMC와 같은 식을 씀 · K = xv + (1−xv)·K_Si</span></li>
+        <li>깊이 가중 혼합 <code>Ψ = (t_m·Ψ_E + t_d·Ψ_D) / (t_m + t_d + κ_Cu·t_Cu)</code> <span>· Cu는 연마 기여 0, 칩 끼임으로 자생을 억제하는 무게 κ_Cu만 가짐</span></li>
+        <li>마모 균형 <code>ln w = c0 + ln Ψ + s·ln(A/A_ref) − kB·(B−3) − q·ln(C/100)</code>, <code>RI = 100·ln w / Δ</code></li>
+        <li>사용거리 <code>Σ = t_m·A_E + t_d·A_D</code>, <code>L = L₀ · (Σ_ref/Σ) · e^−[s·ln(A/A_ref) − kB·(B−3) − q·ln(C/100)]</code> <span>· A_E, A_D는 Ψ_E, Ψ_D에서 지수 a → 1, b → n</span></li>
+        <li>저마모 원인 <code>Λ = (a·vf/vs)/dg · S</code>, <code>S = [t_m(1−φ) + t_d(1−φ_G) + t_Cu·s_Cu + t_oc·s_tape] / a</code> <span>· 눈막힘 기준 상태 대비 비율이 기준 이상이면 loading 우세</span></li>
+        <li>기본 계수 <span>· 내장 사례의 대각선 대칭에서 Δ, kB, c0, L₀, Λ₀를 페이지가 열릴 때 계산합니다. 기준 PCB = 2층 0.25 mm (가정)</span></li>
+        <li>두께 상쇄 <code>Δr/L = w·(Tb·a)/(π·D·Tb) = w·a/(π·D)</code> <span>· 블레이드 두께는 RI와 사용거리에서 빠집니다</span></li>
+        <li>판정 구간 <span>· |RI| ≤ band 적정, band~100 주의, ≥ 100 위험 (±100 = 불량이 실제로 확인된 수준)</span></li>
+        <li>보정 <code>min Σ loss(RI_i, 관측_i) + λ·Σ((θ−θ₀)/σ)²</code> <span>· 적정은 (RI/100)², 과마모는 RI &lt; 100일 때만, 저마모는 RI &gt; −100일 때만 벌점 · λ = 사전값 고정 강도 · Nelder–Mead · L₀는 실측 사용거리의 기하평균으로 맞춤</span></li>
+      </ol>
+      <p class="small" style="margin:12px 0 0">PCB 가정 근거: E-glass 경도 Mohs 6 (spotmaterial [spotmaterial.com]) · 1037/1078 직물 = C/D 필라멘트, 23/48 g/m² (Isola [isola-group.com]) · Cu는 연성이라 smear와 burr를 만듦 (ADT [adt-co.com]) · Cu 층이 많고 두꺼울수록 절삭 저항과 발열 증가 (Union Tool [uniontool.co.jp]) · 유리-에폭시(G-10)는 loading에 취약 (UKAM [ukam.com]). κ_Cu, g_D, Cu 층당 두께는 정량 근거가 없는 가정값입니다.</p>
+    </details>
+
+    <details class="panel" id="assume">
+      <summary>가정 · 파라미터</summary>
+      <p class="lead" style="margin-top:10px">값을 직접 바꿀 수 있고, 바꾼 값은 이 브라우저에 저장됩니다. 출처 표시: <span class="src">사용자</span> 주신 값, <span class="src">피팅</span> 주신 데이터에 맞춘 값, <span class="src">문헌</span> 1단계 근거, <span class="src">가정</span> 검증 전 임시값, <span class="src">보정</span> 기록으로 다시 맞춘 값.</p>
+      <div class="agrid" id="agrid"></div>
+      <div class="row" style="margin-top:12px"><button class="btn" type="button" id="resetP">모든 파라미터 기본값으로</button></div>
+    </details>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" hidden><span id="toastMsg"></span><button type="button" id="toastAct" hidden>미리보기</button></div>
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+    <div class="row" style="justify-content:space-between"><b id="ovTitle">미리보기</b><button type="button" class="btn sm" id="ovClose">닫기</button></div>
+    <p class="small" style="margin:0" id="ovNote"></p>
+    <div id="ovBody"></div>
+  </div>
+</div>
+
+
+
+
+
+
+<script data-main>
+window.PGB_APP = {"path":"SS \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Blade RI","leaf":"Blade RI","ver":"0.4","back":"#/ss/newcheck","keys":[["bri.lib.v1","pgb.ss.blade.lib"],["bri.records.v1","pgb.ss.blade.records"],["bri.params.v3","pgb.ss.blade.params"]],"hub":"../../index.html","gb":"2.4.0-alpha.7"
+,"themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg":"#e8effa","off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128"
+,"ink":"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8","accent-ink":"#0b1220","accent-bg":"#223147","off":"#232931","offink":"#8a939e","err":"#f2b8b5","ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea"
+,"accent":"#1f3c88","accent-ink":"#ffffff","accent-bg":"#dde5f6","off":"#e6ebf5","offink":"#6a7489","err":"#b3261e","ok":"#1e7b3a","top":"#1f3c88","topink":"#ffffff"},"mono-hi":{"bg":"#ffffff","card":"#ffffff","ink":"#000000","muted":"#303030","line":"#000000","accent":"#000000","accent-ink":"#ffffff"
+,"accent-bg":"#e0e0e0","off":"#f0f0f0","offink":"#555555","err":"#000000","ok":"#000000","top":"#000000","topink":"#ffffff"},"mono-lo":{"bg":"#efefef","card":"#fafafa","ink":"#333333","muted":"#555555","line":"#d0d0d0","accent":"#4d4d4d","accent-ink":"#ffffff","accent-bg":"#e2e2e2","off":"#e8e8e8","offink"
+:"#6e6e6e","err":"#7a2a2a","ok":"#2f5f3a","top":"#e4e4e4","topink":"#333333"},"paper":{"bg":"#f6f0e4","card":"#fffaf0","ink":"#3b3226","muted":"#66584a","line":"#e0d4bd","accent":"#8f5426","accent-ink":"#ffffff","accent-bg":"#f3e3cf","off":"#efe6d4","offink":"#857762","err":"#a3261e","ok":"#3d6b2f","top"
+:"#efe4cf","topink":"#3b3226"},"forest":{"bg":"#f1f6f2","card":"#ffffff","ink":"#1e2b22","muted":"#4b5d50","line":"#cfe0d4","accent":"#2a7348","accent-ink":"#ffffff","accent-bg":"#e0efe5","off":"#e8f0ea","offink":"#6c7d70","err":"#b3261e","ok":"#2a7348","top":"#2a7348","topink":"#ffffff"},"night":{"bg"
+:"#0f1a2b","card":"#16233a","ink":"#dbe4f3","muted":"#9fb0c8","line":"#2a3a55","accent":"#f0b429","accent-ink":"#1a1300","accent-bg":"#2a3550","off":"#1b2a44","offink":"#7d8ea8","err":"#f2b8b5","ok":"#7fd39a","top":"#16233a","topink":"#dbe4f3"}},"nav":{"p":"ss","P":"SS","menu":"newcheck","mname":"\uc2e0\uc81c\ud488 \uc810\uac80"
+,"menus":[["concept","\uc124\ube44 \uad6c\uc870\ub3c4","\uc2a4\ud130\ub514"],["atlas","\uacf5\uc815 \uc9c0\uc2dd","\uc2a4\ud130\ub514"],["newcheck","\uc2e0\uc81c\ud488 \uc810\uac80","\uc81c\ud488 \uac80\ud1a0"],["equipment","\uc124\ube44\uc815\ubcf4","\uc81c\ud488 \uac80\ud1a0"],["tools","\uc124\ube44 \ub3c4\uad6c"
+,"\uc81c\ud488 \uac80\ud1a0"],["defect","\ubd88\ub7c9 \ubd84\uc11d","\ubd88\ub7c9 \ubd84\uc11d"],["report","MTS Report","\uc790\ub8cc \uc791\uc131"],["commonality","Commonality","\uc790\ub8cc \uc791\uc131"],["ref","\ucc38\uace0\uc790\ub8cc","\ucc38\uace0\uc790\ub8cc"]],"com":[["product","\uc81c\ud488\uc815\ubcf4"
+],["standard","\ud45c\uc900\uc815\ubcf4"],["sop","SOP"],["term","\uc6a9\uc5b4 \uc0ac\uc804"],["refs","\ubb38\ud5cc"]],"procs":[["BL","Back Lap"],["SAW","Wafer Saw"],["SMT","MLCC SMT"],["DA","Die Attach"],["WB","Wire Bonding"],["FCM","Flip Chip Mount"],["UF","Under Fill"],["C-MD","Compression Mold"],[
+"T-MD","Transfer Mold"],["MK","Marking"],["SBA","Solder Ball Attach"],["SS","Saw Sorter"],["SHD","EMI Shield"]]}};
+// \uacf5\ud1b5 \uba38\ub9ac\uae00 \u00b7 \uc544\ub798\ucabd \ub760 \u00b7 \uc18c\uc18d \ud45c\uc2dc \u00b7 \uc800\uc7a5 \ud0a4 \uc774\uc804 (\uc774\uc2dd \uc571 \uacf5\ud1b5, spec/52 \uacb0\uc815 D\u00b7I\u00b7L).
+// \ube4c\ub4dc\uac00 window.PGB_APP = { path, ver, back, keys, hub } \ub97c \uc55e\uc5d0 \ub123\ub294\ub2e4.
+(function () {
+  var C = window.PGB_APP || {};
+  var B = {};
+  try { B = JSON.parse(localStorage.getItem('pgb.brand') || '{}') || {}; } catch (e) { B = {}; }
+  var str = function (v) { return typeof v === 'string' ? v : ''; };
+  window.PGB_BRAND = { org: str(B.org), credit: str(B.credit), mark: str(B.mark), right: str(B.right), company: str(B.company) };
+  // \uae34 \ub370\uc774\ud130 \ube14\ub85d: \ube4c\ub4dc\uac00 \uc870\uac01 \ubc30\uc5f4\ub85c \ub123\uc740 \uac83\uc744 \uc6d0\ub798 \uae00\uc790\ub85c \ub418\ub3cc\ub9b0\ub2e4 (port.mjs chunkJson)
+  var ch = document.querySelectorAll('script[data-pgb-chunks]');
+  for (var ci = 0; ci < ch.length; ci++) {
+    try { ch[ci].textContent = JSON.parse(ch[ci].textContent).join(''); ch[ci].removeAttribute('data-pgb-chunks'); } catch (e) { /* \uc9c4\ub2e8 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \uc54c\ub9bc */ }
+  }
+  // \uc61b \uc800\uc7a5 \ud0a4 \u2192 pgb. \ud0a4 (\ubcf5\uc0ac\ub9cc, \uc61b \ud0a4\ub294 \ub0a8\uae40). '\uc811\ub450\uc5b4*' \ub294 \uadf8 \uc811\ub450\uc5b4\ub85c \uc2dc\uc791\ud558\ub294 \ubaa8\ub4e0 \ud0a4
+  (C.keys || []).forEach(function (k) {
+    try {
+      var copy = function (a, b) { if (localStorage.getItem(b) == null && localStorage.getItem(a) != null) localStorage.setItem(b, localStorage.getItem(a)); };
+      if (k[0].slice(-1) === '*') {
+        var pa = k[0].slice(0, -1), pb = k[1].slice(0, -1), all = [];
+        for (var i = 0; i < localStorage.length; i++) all.push(localStorage.key(i));
+        all.forEach(function (x) { if (x && x.indexOf(pa) === 0) copy(x, pb + x.slice(pa.length)); });
+      } else copy(k[0], k[1]);
+    } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 \ud658\uacbd */ }
+  });
+  var hub = C.hub || '../../index.html';
+  // \ud5c8\ube0c\uc640 \uac19\uc740 \ud14c\ub9c8 \uc0c9 (pgb.look \u2192 \ube4c\ub4dc\uac00 \ub123\uc740 C.themes). \uba38\ub9ac\uae00\u00b7\uc544\ub798\ucabd \ub760\ub294 --pgbh-*,
+  // \uc571 \ubcf8\ubb38\uc740 C.skin \ud45c\ub85c \uc571 \uc790\uccb4 \uc0c9 \ubcc0\uc218\uc5d0 \ud5c8\ube0c \uc0c9\uc744 \ub123\ub294\ub2e4 (spec/53 I-2: \ud14c\ub9c8 \ud558\ub098).
+  var SKIN = {
+    atlas: { bg: 'bg', surface: 'card', 'surface-2': 'card', 'surface-3': 'off', ink: 'ink', 'ink-2': 'muted', 'ink-3': 'offink', line: 'line', 'line-2': 'line',
+      navy: 'accent', accent: 'accent', 'accent-ink': 'accent', 'accent-soft': 'accent-bg' },
+    concept: { bg: 'bg', bg2: 'card', glass: 'card', glass2: 'card', edge: 'line', edge2: 'accent', ink: 'ink', mut: 'muted', dim: 'offink', cy: 'accent', cy2: 'accent',
+      cyg: 'accent-bg', top: 'top', pane: 'card', labbg: 'card', labhov: 'accent-bg', chipon: 'accent-bg', hl: 'accent-bg', glow1: 'bg', glow2: 'bg', toast: 'card' },
+    // \uc0c8\ub85c \ub9cc\ub4e0 \uc571(MTS \ud3c9\uac00 \ub9ac\ud3ec\ud2b8 \ub4f1): \ud5c8\ube0c \uc0c9 \uc774\ub984\uc744 \uadf8\ub300\ub85c \uc4f4\ub2e4
+    hub: { bg: 'bg', card: 'card', ink: 'ink', muted: 'muted', line: 'line', accent: 'accent', 'accent-ink': 'accent-ink', 'accent-bg': 'accent-bg', off: 'off', offink: 'offink', err: 'err', ok: 'ok' }
+  };
+  try {
+    var L = JSON.parse(localStorage.getItem('pgb.look') || 'null') || {};
+    var T = (C.themes || {})[L.theme] || (C.themes || {}).light;
+    var R = document.documentElement;
+    if (T) for (var tk in T) R.style.setProperty('--pgbh-' + tk, T[tk]);
+    R.setAttribute('data-pgb-theme', L.theme || 'light');
+    var S = SKIN[C.skin];
+    if (T && S) for (var sk in S) R.style.setProperty('--' + sk, T[S[sk]]);
+    if (C.skin) R.setAttribute('data-pgb-skin', C.skin);
+  } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 \ud658\uacbd */ }
+  function hh() { var x = document.getElementById('pgbHdr'); if (x) document.documentElement.style.setProperty('--pgbh-h', x.offsetHeight + 'px'); }
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  function link(text, href, cls) { var a = el('a', cls || 'pgb-btn', text); a.href = href; return a; }
+  // ---- \ud2c0 \ud558\ub098 (spec/55 R-1): \ud5c8\ube0c\uc640 \uac19\uc740 \uba38\ub9ac\uae00 \ud55c \uc904 + \uacbd\ub85c \uc904 ([\u2190] \ud648 \u203a \uacf5\uc815 \u203a \uba54\ub274 \u203a \ud654\uba74 \u00b7 \uc774 \uc571\uc758 \ud0ed) + \u2630 \uc67c\ucabd \uba54\ub274 ----
+  var N = C.nav || null;
+  var h = el('div', 'pgb-hdr'); h.id = 'pgbHdr';
+  var row = el('div', 'pgb-row');
+  var mb = el('button', 'pgb-menu', '\u2630'); mb.type = 'button'; mb.id = 'pgbMenuBtn'; mb.title = '\uba54\ub274'; mb.setAttribute('aria-label', '\uba54\ub274');
+  var home = link('Conventional Package Process Guide Book', hub + '#/', 'pgb-brand'); home.id = 'pgbHome';
+  var gv = el('span', 'pgb-gv', C.gb ? 'v' + C.gb : '');
+  var q = el('input', 'pgb-q'); q.type = 'search'; q.placeholder = '\uac80\uc0c9 (\uba54\ub274\u00b7\uc9c0\uc2dd\u00b7\ubd88\ub7c9\u00b7\uc6a9\uc5b4\u00b7\ubb38\ud5cc)'; q.id = 'pgbQ';
+  q.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && q.value.trim()) location.href = hub + '#/search/' + encodeURIComponent(q.value.trim()); });
+  row.appendChild(mb); row.appendChild(home); row.appendChild(gv); row.appendChild(q); row.appendChild(el('span', 'pgb-sp'));
+  var U = null;
+  try { U = JSON.parse(localStorage.getItem('pgb.user') || 'null'); } catch (e) { U = null; }
+  if (U && U.id) row.appendChild(el('span', 'pgb-user', (U.name || '') + ' \u00b7 \ub2f4\ub2f9 ' + (U.process === 'ALL' ? '\uc804\uccb4' : (U.process || '-'))));
+  row.appendChild(link('\uc124\uc815', hub + '#/settings/look')); row.appendChild(link('\ub9e4\ub274\uc5bc', hub + '#/manual')); row.appendChild(link('\uac1c\uc120 \uc694\uccad', hub + '#/feedback'));
+  h.appendChild(row);
+  // \uacbd\ub85c \uc904: \ub4a4\ub85c\ub294 \uacbd\ub85c \ub9e8 \uc55e (\ud5c8\ube0c\uc640 \uac19\uc740 \uc790\ub9ac)
+  var cr = el('div', 'pgb-crumb'); cr.id = 'pgbCrumb';
+  var back = el('button', 'pgb-back', '\u2190'); back.type = 'button'; back.id = 'pgbBack'; back.title = '\ubc14\ub85c \uc804 \ud654\uba74 (Alt+\u2190)'; back.setAttribute('aria-label', '\ub4a4\ub85c');
+  // \ud5c8\ube0c \uce78\uc5d0\uc11c \uc5f4\uc5c8\uc73c\uba74(?from=hub) \ube0c\ub77c\uc6b0\uc800 \ub4a4\ub85c, \ubc14\ub85c \uc5f4\uc5c8\uc73c\uba74 \ud5c8\ube0c\uc758 \uadf8 \uce78\uc73c\ub85c
+  var fromHub = /[?&]from=hub\b/.test(location.search);
+  back.addEventListener('click', function () { if (fromHub && history.length > 1) history.back(); else location.href = hub + (C.home || C.back || '#/'); });
+  cr.appendChild(back);
+  var trail = el('span', 'pgb-trail');
+  trail.appendChild(link('\ud648', hub + '#/', 'pgb-c'));
+  if (N) {
+    trail.appendChild(el('i', 'pgb-gt', '\u203a')); trail.appendChild(link(N.P, hub + '#/' + N.p, 'pgb-c'));
+    trail.appendChild(el('i', 'pgb-gt', '\u203a'));
+    var mn = link(N.mname || '', hub + '#/' + N.p + '/' + N.menu, 'pgb-c'); mn.id = 'pgbMname'; trail.appendChild(mn);
+  }
+  var path = el('b', 'pgb-path', C.leaf != null ? C.leaf : (C.path || '')); path.id = 'pgbPath'; path.title = C.path || '';
+  trail.appendChild(path);
+  cr.appendChild(trail);
+  var sub = el('span', 'pgb-sub'); sub.id = 'pgbSub'; cr.appendChild(sub);
+  cr.appendChild(el('span', 'pgb-sp'));
+  var tools = el('span', 'pgb-tools'); tools.id = 'pgbTools'; cr.appendChild(tools);
+  cr.appendChild(el('span', 'pgb-v', C.ver ? '\uc6d0\ubcf8 v' + C.ver : ''));
+  h.appendChild(cr);
+  // \u2630 \uc67c\ucabd \uba54\ub274: \ud5c8\ube0c \uc67c\ucabd \uba54\ub274\uc640 \uac19\uc740 \ub0b4\uc6a9, \uc9c0\uae08 \uacf5\uc815\uc740 \uba54\ub274\uae4c\uc9c0 \ud3bc\uce68
+  var dr = el('nav', 'pgb-drawer'); dr.id = 'pgbDrawer'; dr.hidden = true;
+  dr.appendChild(link('\ud648', hub + '#/', 'pgb-di')); dr.appendChild(link('\u2605 \uc990\uaca8\ucc3e\uae30', hub + '#/fav', 'pgb-di'));
+  dr.appendChild(el('div', 'pgb-dcap', '\uacf5\uc815'));
+  ((N && N.procs) || []).forEach(function (pp) {
+    var cur = N && pp[0] === N.P;
+    var a = link('', hub + '#/' + pp[0].toLowerCase(), 'pgb-di' + (cur ? ' on' : ''));
+    a.appendChild(el('b', '', pp[0])); a.appendChild(el('small', '', pp[1])); dr.appendChild(a);
+    if (cur) {
+      var tabs = el('div', 'pgb-tabs'); tabs.id = 'pgbTabs';
+      N.menus.forEach(function (m) { tabs.appendChild(link(m[1], hub + '#/' + N.p + '/' + m[0], 'pgb-tab' + (m[0] === N.menu ? ' on' : ''))); });
+      dr.appendChild(tabs);
+    }
+  });
+  dr.appendChild(el('div', 'pgb-dcap', '\uacf5\ud1b5'));
+  ((N && N.com) || []).forEach(function (m) { dr.appendChild(link(m[1], hub + '#/com/' + m[0], 'pgb-di sm')); });
+  function drawer(on) { dr.hidden = !on; mb.classList.toggle('on', on); }
+  mb.addEventListener('click', function (ev) { ev.stopPropagation(); drawer(dr.hidden); });
+  document.addEventListener('click', function (ev) { if (!dr.hidden && !dr.contains(ev.target)) drawer(false); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !dr.hidden) drawer(false); });
+  h.appendChild(dr);
+  // \uc571 \uc790\uccb4 \ud0ed \uc904(\uc124\ube44 \uad6c\uc870\ub3c4\uc758 \ud0ed \ub4f1)\uc740 \uacbd\ub85c \uc904 \uc548\uc73c\ub85c \uc62e\uaca8 \uc904 \uc218\ub97c \uc904\uc778\ub2e4
+  window.PGB_SUB = function (node) { if (node) sub.appendChild(node); hh(); };
+  window.PGB_TOOL = function (node) { if (node) tools.appendChild(node); hh(); };
+  document.body.insertBefore(h, document.body.firstChild);
+  hh(); window.addEventListener('resize', hh);
+  var P = window.PGB_BRAND;
+  if (P.mark || P.right) {
+    var f = el('div', 'pgb-foot'); f.id = 'pgbFoot';
+    f.appendChild(el('span', 'pgb-l', P.mark)); f.appendChild(el('span', 'pgb-r', P.right));
+    document.body.appendChild(f);
+  }
+  function fill() {
+    var list = document.querySelectorAll('[data-brand]');
+    for (var i = 0; i < list.length; i++) {
+      var v = P[list[i].getAttribute('data-brand')] || '';
+      list[i].textContent = v;
+      if (!v && list[i].hasAttribute('data-brand-hide')) list[i].style.display = 'none';
+    }
+  }
+  fill();
+  document.addEventListener('DOMContentLoaded', fill);
+  // \uc124\ube44 \uad6c\uc870\ub3c4(\uac1c\ub150\ub3c4 skin): \uc571 \uba38\ub9ac\uc904\uc758 \ud0ed\uacfc \uc124\uc815 \ub2e8\ucd94\ub97c \uacbd\ub85c \uc904\ub85c \uc62e\uae30\uace0 \uc571 \uba38\ub9ac\uc904\uc740 \uc228\uae34\ub2e4
+  function adopt() {
+    if (C.skin !== 'concept') return;
+    var top = document.querySelector('#app > header.top'); if (!top || top.getAttribute('data-pgb-moved')) return;
+    var t = top.querySelector('nav.tabs'); if (t) window.PGB_SUB(t);
+    var st = top.querySelector('#btnSet'); if (st) window.PGB_TOOL(st);
+    top.setAttribute('data-pgb-moved', '1');
+    hh();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', adopt); else adopt();
+})();
+
+;
+
+/* ---------- assumptions (editable in the folded panel) ----------
+   Defaults for c0, \u0394, kB, L\u2080, \u039b\u2080 are derived at load from the internal reference cases (derive()). */
+const ASSUME = {
+  rhoAl: 3.95, rhoSi: 2.20, rhoMAl: 1.153, rhoMSi: 1.367, D: 60,
+  tOc: 0.05,               // tape overcut mm
+  tCu: 0.015,              // Cu thickness per layer mm
+  phiG: 0.35,              // glass volume fraction in PCB dielectric
+  dGf: 5,                  // effective glass-fibre debris size \u00b5m (C/D filament)
+  kG: 0.5,                 // glass abrasiveness vs Al2O3 (Mohs 6, silica-like)
+  kCu: 3,                  // Cu loading weight (1 \u00b5m Cu suppresses self-sharpening like kCu \u00b5m of non-abrasive)
+  gD: 1,                   // PCB dielectric abrasiveness multiplier
+  sCu: 1.0, sTape: 1.0,    // stickiness for loading index
+  s: 0.5, m: 1.0, a: 0.5, b: 0.5, nPhi: 1.0, q: 1.0, kSi: 0.5,
+  band: 50, lmin: 3000, lmax: 25000, lamTh: 0.8,
+  c0: 0, delta: 1, kB: 0, L0: 1, lamK: 1,
+  ref: { phi: 0.75, vf: 100, N: 30000, tm: 0.5, B: 3, C: 100, pl: 2, pt: 0.25, dg: 45 },
+  src: {}
+};
+/* internal reference cases (shown only as counts in the UI) */
+const BUILTIN = [
+  { al: 91, si: 0, df: 45, tm: 0.5, pl: 2, pt: 0.25, B: 4, C: 100, dg: 45, vf: 100, N: 30000, result: "ok" },
+  { al: 91, si: 0, df: 45, tm: 0.5, pl: 2, pt: 0.25, B: 2.5, C: 100, dg: 45, vf: 100, N: 30000, result: "over" },
+  { al: 89, si: 0, df: 20, tm: 0.5, pl: 2, pt: 0.25, B: 4, C: 100, dg: 45, vf: 100, N: 30000, result: "under" },
+  { al: 89, si: 0, df: 20, tm: 0.5, pl: 2, pt: 0.25, B: 2.5, C: 100, dg: 45, vf: 100, N: 30000, result: "ok" }
+];
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+function volFrac(al, si, sg, vovr, Pp) {
+  const tot = (al || 0) + (si || 0);
+  const xAl = tot > 0 ? (al || 0) / tot : 1;
+  const w = tot / 100;
+  const rf = 1 / (xAl / Pp.rhoAl + (1 - xAl) / Pp.rhoSi);
+  if (vovr) return { phi: vovr / 100, xAl, how: "\uc9c1\uc811 \uc785\ub825" };
+  if (sg) return { phi: w * sg / rf, xAl, how: "\ube44\uc911 \ud658\uc0b0" };
+  const rm = Pp.rhoMAl * xAl + Pp.rhoMSi * (1 - xAl);
+  return { phi: tot > 0 ? (w / rf) / ((w / rf) + (1 - w) / rm) : 0, xAl, how: "\uc720\ud6a8 matrix \ubc00\ub3c4 \ud658\uc0b0" };
+}
+function kF(xAl, Pp) {
+  const va = xAl / Pp.rhoAl, vs = (1 - xAl) / Pp.rhoSi;
+  const xv = (va + vs) > 0 ? va / (va + vs) : 1;
+  return xv + (1 - xv) * Pp.kSi;
+}
+function aggr(vf, N, a, Pp) {
+  const vs = Math.PI * Pp.D * N / 60;
+  return { vs, A: (vf / vs) * Math.sqrt(a / Pp.D), heq: vf * a / vs };
+}
+function stack(x, Pp) {
+  const pl = isFinite(x.pl) ? x.pl : Pp.ref.pl, pt = isFinite(x.pt) && x.pt > 0 ? x.pt : Pp.ref.pt;
+  const raw = pl * Pp.tCu, tcu = Math.min(raw, 0.8 * pt), td = Math.max(pt - tcu, 0);
+  return { pl, pt, tcu, td, capped: raw > 0.8 * pt, a: x.tm + pt + Pp.tOc };
+}
+function parts(x, Pp) {
+  const v = volFrac(x.al, x.si, x.sg, x.vovr, Pp);
+  const phi = Math.min(Math.max(v.phi, 0.05), 0.95);
+  const K = kF(v.xAl, Pp), r = Pp.ref, st = stack(x, Pp);
+  const g = aggr(x.vf, x.N, st.a, Pp), gr = aggr(r.vf, r.N, r.tm + r.pt + Pp.tOc, Pp);
+  const sz = x.df / x.dg, szg = Pp.dGf / x.dg;
+  const psiE = Math.pow(K, Pp.a) * Math.pow(phi / r.phi, Pp.b) * Math.pow(sz, Pp.m);
+  const psiD = Pp.gD * Math.pow(Pp.kG, Pp.a) * Math.pow(Pp.phiG / r.phi, Pp.b) * Math.pow(szg, Pp.m);
+  const absE = K * Math.pow(phi / r.phi, Pp.nPhi) * Math.pow(sz, Pp.m);
+  const absD = Pp.gD * Pp.kG * Math.pow(Pp.phiG / r.phi, Pp.nPhi) * Math.pow(szg, Pp.m);
+  const psiMix = (x.tm * psiE + st.td * psiD) / (x.tm + st.td + Pp.kCu * st.tcu);
+  const sigma = x.tm * absE + st.td * absD;
+  const common = Pp.s * Math.log(g.A / gr.A) - Pp.kB * (x.B - r.B) - Pp.q * Math.log(x.C / r.C);
+  const stick = (x.tm * (1 - phi) + st.td * (1 - Pp.phiG) + st.tcu * Pp.sCu + Pp.tOc * Pp.sTape) / st.a;
+  return { phi, how: v.how, xAl: v.xAl, K, st, vs: g.vs, A: g.A, heq: g.heq, psiE, psiD, psiMix, sigma, common, stick };
+}
+function sigmaRef(Pp) {
+  const r = Pp.ref, raw = r.pl * Pp.tCu, tcu = Math.min(raw, 0.8 * r.pt), td = Math.max(r.pt - tcu, 0);
+  const absD = Pp.gD * Pp.kG * Math.pow(Pp.phiG / r.phi, Pp.nPhi) * Math.pow(Pp.dGf / r.dg, Pp.m);
+  return r.tm * 1 + td * absD;
+}
+function evaluate(x, Pp) {
+  const p = parts(x, Pp);
+  const lnw = Pp.c0 + Math.log(p.psiMix) + p.common;
+  const RI = 100 * lnw / Pp.delta;
+  const L = Pp.L0 * (sigmaRef(Pp) / p.sigma) * Math.exp(-p.common);
+  const lam = (p.heq / x.dg) * p.stick / Pp.lamK;
+  return { ...p, lnw, RI, L, lam };
+}
+/* closed-form defaults from the diagonal symmetry of the reference cases */
+function derive(A) {
+  const out = clone(A);
+  out.c0 = 0; out.delta = 1; out.kB = 0; out.L0 = 1; out.lamK = 1;
+  const [c1Z, c1Y, c3Z] = BUILTIN;
+  const X1 = Math.log(parts(c1Z, out).psiMix), X3 = Math.log(parts(c3Z, out).psiMix);
+  out.delta = X1 - X3;
+  out.kB = out.delta / (c1Z.B - c1Y.B);
+  out.c0 = out.kB * (c1Z.B - out.ref.B) - X1;
+  out.L0 = 10000 / evaluate(c1Z, out).L;
+  out.lamK = evaluate(c3Z, out).lam;
+  return out;
+}
+const BASE = derive(ASSUME);
+
+function zoneOf(RIraw, Pp) {
+  const RI = Math.round(RIraw), b = Pp.band;
+  if (RI <= -100) return "c2";
+  if (RI < -b) return "c1";
+  if (RI <= b) return "ok";
+  if (RI < 100) return "h1";
+  return "h2";
+}
+function matches(result, zone) {
+  if (result === "ok") return zone === "ok";
+  if (result === "over") return zone === "h1" || zone === "h2";
+  if (result === "under") return zone === "c1" || zone === "c2";
+  return null;
+}
+function recLoss(RI, result) {
+  if (result === "ok") return (RI / 100) ** 2;
+  if (result === "over") return RI < 100 ? ((100 - RI) / 100) ** 2 : 0;
+  if (result === "under") return RI > -100 ? ((RI + 100) / 100) ** 2 : 0;
+  return 0;
+}
+function nelderMead(f, x0, step, maxIter) {
+  const n = x0.length;
+  let pts = [x0.slice()];
+  for (let i = 0; i < n; i++) { const p = x0.slice(); p[i] += step; pts.push(p); }
+  let vals = pts.map(f);
+  for (let it = 0; it < maxIter; it++) {
+    const idx = vals.map((v, i) => i).sort((i, j) => vals[i] - vals[j]);
+    pts = idx.map((i) => pts[i]); vals = idx.map((i) => vals[i]);
+    if (Math.abs(vals[n] - vals[0]) < 1e-10) break;
+    const c = new Array(n).fill(0);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) c[j] += pts[i][j] / n;
+    const at = (t) => c.map((cj, j) => cj + t * (pts[n][j] - cj));
+    const xr = at(-1), fr = f(xr);
+    if (fr < vals[0]) {
+      const xe = at(-2), fe = f(xe);
+      if (fe < fr) { pts[n] = xe; vals[n] = fe; } else { pts[n] = xr; vals[n] = fr; }
+    } else if (fr < vals[n - 1]) { pts[n] = xr; vals[n] = fr; }
+    else {
+      const xc = at(0.5), fc = f(xc);
+      if (fc < vals[n]) { pts[n] = xc; vals[n] = fc; }
+      else { for (let i = 1; i <= n; i++) { pts[i] = pts[i].map((v, j) => pts[0][j] + 0.5 * (v - pts[0][j])); vals[i] = f(pts[i]); } }
+    }
+  }
+  const best = vals.indexOf(Math.min(...vals));
+  return { x: pts[best], f: vals[best] };
+}
+const FIT = [
+  { k: "c0", label: "\uae30\uc900\uc810 c0", tr: "lin", sd: 0.5, on: true },
+  { k: "kB", label: "Bond \uacc4\uc218 kB", tr: "lin", sd: 0.3, on: true },
+  { k: "delta", label: "RI \uc2a4\ucf00\uc77c \u0394", tr: "log", sd: 0.5, on: false },
+  { k: "s", label: "\uacf5\uc815 \uc9c0\uc218 s", tr: "lin", sd: 0.25, on: false },
+  { k: "q", label: "Concentration \uc9c0\uc218 q", tr: "lin", sd: 0.5, on: false },
+  { k: "b", label: "\ud568\ub7c9 \uc9c0\uc218 b", tr: "lin", sd: 0.5, on: false },
+  { k: "kSi", label: "SiO\u2082 \uc5f0\ub9c8\uc131 K_Si", tr: "log", sd: 0.5, on: false },
+  { k: "kCu", label: "Cu \ub208\ub9c9\ud798 \uacc4\uc218 \u03ba_Cu", tr: "log", sd: 0.7, on: false },
+  { k: "gD", label: "PCB \uc720\uc804\uccb4 \uc5f0\ub9c8\uc131 \ubc30\uc218 g_D", tr: "log", sd: 0.7, on: false }
+];
+function calibrate(data, lifeData, keys, priorW, P0, fitL0) {
+  const meta = FIT.filter((f) => keys.includes(f.k));
+  const toX = (Pp) => meta.map((f) => f.tr === "log" ? Math.log(Pp[f.k]) : Pp[f.k]);
+  const fromX = (x, base) => { const Pp = clone(base); meta.forEach((f, i) => { Pp[f.k] = f.tr === "log" ? Math.exp(x[i]) : x[i]; }); return Pp; };
+  const x0p = toX(BASE);
+  const J = (x) => {
+    const Pp = fromX(x, P0);
+    if (!(Pp.delta > 0.05)) return 1e9;
+    let s = 0;
+    data.forEach((d) => { s += recLoss(evaluate(d, Pp).RI, d.result); });
+    meta.forEach((f, i) => { s += priorW * ((x[i] - x0p[i]) / f.sd) ** 2; });
+    return s;
+  };
+  let res = { x: toX(P0), f: J(toX(P0)) };
+  if (meta.length) {
+    res = nelderMead(J, toX(P0), 0.2, 600 * meta.length);
+    res = nelderMead(J, res.x, 0.05, 400 * meta.length);
+  }
+  const Pn = fromX(res.x, P0);
+  let l0n = 0;
+  if (fitL0 && lifeData.length) {
+    const unit = clone(Pn); unit.L0 = 1;
+    let sum = 0;
+    lifeData.forEach((d) => { sum += Math.log(d.life) - Math.log(evaluate(d, unit).L); });
+    Pn.L0 = Math.exp(sum / lifeData.length); l0n = lifeData.length;
+  }
+  return { P: Pn, J: res.f, l0n };
+}
+
+;
+
+const KEY_R = "pgb.ss.blade.records", KEY_P = "pgb.ss.blade.params";
+const ZLABEL = { c2: "\uc704\ud5d8 \u00b7 \uc800\ub9c8\ubaa8", c1: "\uc8fc\uc758 \u00b7 \uc800\ub9c8\ubaa8", ok: "\uc801\uc815", h1: "\uc8fc\uc758 \u00b7 \uacfc\ub9c8\ubaa8", h2: "\uc704\ud5d8 \u00b7 \uacfc\ub9c8\ubaa8" };
+const RES = { ok: "\uc801\uc815", over: "\uacfc\ub9c8\ubaa8", under: "\uc800\ub9c8\ubaa8 \u00b7 \ub208\ub9c9\ud798", unknown: "\ubbf8\ud655\uc778" };
+const $ = (id) => document.getElementById(id);
+const fmt = (v, d = 0) => Number(v).toLocaleString("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const sgnI = (v) => { const r = Math.round(v); return (r > 0 ? "+" : r < 0 ? "\u2212" : "") + fmt(Math.abs(r)); };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const stamp = () => { const d = new Date(); return today().replace(/-/g, "") + "_" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0"); };
+
+/* ---------- storage ---------- */
+function lsGet(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+const fixed = (p) => { p.ref = clone(BASE.ref); p.lamK = BASE.lamK; return p; };
+let P = (() => { const s = lsGet(KEY_P); const p = clone(BASE); if (s) Object.assign(p, s); return fixed(p); })();
+let records = lsGet(KEY_R) || [];
+const KEY_L = "pgb.ss.blade.lib";
+let library = (() => { const l = lsGet(KEY_L) || {}; return { emc: l.emc || [], pcb: l.pcb || [], blade: l.blade || [] }; })();
+const saveL = () => { if (!lsSet(KEY_L, library)) toast("\uc774 \ube0c\ub77c\uc6b0\uc800\uc5d0\uc11c\ub294 \uc800\uc7a5\uc774 \ub9c9\ud600 \uc788\uc2b5\ub2c8\ub2e4. \ubc31\uc5c5 \ud30c\uc77c\ub85c \ub0b4\ubcf4\ub0b4 \ubcf4\uad00\ud558\uc138\uc694."); };
+const saveP = () => { const s = clone(P); delete s.ref; delete s.lamK; lsSet(KEY_P, s); };
+const saveR = () => { if (!lsSet(KEY_R, records)) toast("\uc774 \ube0c\ub77c\uc6b0\uc800\uc5d0\uc11c\ub294 \uc800\uc7a5\uc774 \ub9c9\ud600 \uc788\uc2b5\ub2c8\ub2e4. \ubc31\uc5c5 \ud30c\uc77c\ub85c \ub0b4\ubcf4\ub0b4 \ubcf4\uad00\ud558\uc138\uc694."); };
+
+/* ---------- simulator state ---------- */
+const S = { al: 80, si: 9, sg: "", vovr: "", df: 30, tm: 0.5, pl: 2, pt: 0.25, B: 3, C: 100, dg: 45, T: 0.22, vf: 100, N: 30000 };
+const RANGES = ["al", "si", "df", "tm", "pl", "pt", "B", "dg", "T", "vf", "N"];
+function syncInputs() {
+  RANGES.forEach((k) => { $(k).value = S[k]; $(k + "_n").value = S[k]; });
+  $("sg").value = S.sg; $("vovr").value = S.vovr;
+}
+RANGES.forEach((k) => {
+  $(k).addEventListener("input", (e) => { S[k] = parseFloat(e.target.value); $(k + "_n").value = S[k]; markEdited(); render(); });
+  $(k + "_n").addEventListener("input", (e) => {
+    const v = parseFloat(e.target.value); if (!isFinite(v)) return;
+    S[k] = v; $(k).value = v; markEdited(); render();
+  });
+});
+["sg", "vovr"].forEach((k) => $(k).addEventListener("input", (e) => { const v = parseFloat(e.target.value); S[k] = isFinite(v) && v > 0 ? v : ""; markEdited(); render(); }));
+document.querySelectorAll("#Cseg button").forEach((b) => b.addEventListener("click", () => { S.C = +b.dataset.c; markEdited(); render(); }));
+function markEdited() { $("exampleTag").hidden = true; }
+
+/* ---------- tabs ---------- */
+function showView(v) {
+  const data = v === "data";
+  $("viewSim").hidden = data; $("viewData").hidden = !data;
+  $("tabSim").setAttribute("aria-selected", String(!data)); $("tabData").setAttribute("aria-selected", String(data));
+  if (data) renderData();
+}
+$("tabSim").addEventListener("click", () => showView("sim"));
+$("tabData").addEventListener("click", () => showView("data"));
+
+/* ---------- toast / overlay / files ---------- */
+let toastTimer = null, lastPreview = null;
+function toast(msg, preview) {
+  $("toastMsg").textContent = msg; lastPreview = preview || null;
+  $("toastAct").hidden = !preview; $("toast").hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $("toast").hidden = true; }, preview ? 7000 : 3500);
+}
+$("toastAct").addEventListener("click", () => { $("toast").hidden = true; if (lastPreview) openPreview(lastPreview); });
+function openPreview(p) {
+  $("ovTitle").textContent = p.name;
+  if (p.kind === "img") {
+    $("ovNote").textContent = "\ub2e4\uc6b4\ub85c\ub4dc\uac00 \ub418\uc9c0 \uc54a\uc558\ub2e4\uba74 \uc774\ubbf8\uc9c0\ub97c \uc6b0\ud074\ub9ad(\ud734\ub300\ud3f0\uc740 \uae38\uac8c \ub204\ub974\uae30)\ud574 \uc800\uc7a5\ud558\uc138\uc694.";
+    $("ovBody").innerHTML = `<img src="${p.data}" alt="${esc(p.name)}">`;
+  } else {
+    $("ovNote").textContent = "\ub2e4\uc6b4\ub85c\ub4dc\uac00 \ub418\uc9c0 \uc54a\uc558\ub2e4\uba74 \uc544\ub798 \ub0b4\uc6a9\uc744 \ubcf5\uc0ac\ud574 \ud30c\uc77c\ub85c \uc800\uc7a5\ud558\uc138\uc694.";
+    $("ovBody").innerHTML = `<textarea readonly id="ovText"></textarea><div class="row" style="margin-top:8px"><button type="button" class="btn sm" id="ovCopy">\ubcf5\uc0ac</button></div>`;
+    $("ovText").value = p.data;
+    $("ovCopy").addEventListener("click", () => {
+      const ta = $("ovText");
+      navigator.clipboard.writeText(ta.value).then(() => toast("\ubcf5\uc0ac\ud588\uc2b5\ub2c8\ub2e4.")).catch(() => { ta.focus(); ta.select(); toast("\uc120\ud0dd\ub41c \ub0b4\uc6a9\uc744 Ctrl+C\ub85c \ubcf5\uc0ac\ud558\uc138\uc694."); });
+    });
+  }
+  $("overlay").hidden = false; $("ovClose").focus();
+}
+$("ovClose").addEventListener("click", () => { $("overlay").hidden = true; });
+$("overlay").addEventListener("click", (e) => { if (e.target === $("overlay")) $("overlay").hidden = true; });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("overlay").hidden = true; });
+/* claude.ai viewer: downloads capability \u00b7 standalone file: plain browser download */
+let DL = null;
+if (window.claude && typeof window.claude.use === "function") {
+  window.claude.use("downloads").then((d) => { DL = d; }).catch(() => { DL = null; });
+}
+async function offerFile(name, blob, preview) {
+  if (DL) {
+    try { await DL.save({ filename: name, data: blob }); toast(`${name} \uc800\uc7a5`); }
+    catch (e) {
+      if (e && e.code === "declined") toast("\uc800\uc7a5\uc744 \ucde8\uc18c\ud588\uc2b5\ub2c8\ub2e4.");
+      else toast(`${name}\uc744(\ub97c) \uc800\uc7a5\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4. \ubbf8\ub9ac\ubcf4\uae30\uc5d0\uc11c \uc800\uc7a5\ud558\uc138\uc694.`, preview);
+    }
+    return;
+  }
+  try {
+    const url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  } catch (e) { /* preview fallback below */ }
+  toast(`${name} \uc800\uc7a5`, preview);
+}
+function saveText(name, text, mime) {
+  offerFile(name, new Blob([text], { type: mime }), { kind: "text", name, data: text.replace(/^\ufeff/, "") });
+}
+
+/* ---------- gauge / life ---------- */
+const GMIN = -200, GMAX = 200;
+const gpos = (v) => (Math.max(GMIN, Math.min(GMAX, v)) - GMIN) / (GMAX - GMIN) * 100;
+function drawGauge(RI) {
+  const b = Math.min(P.band, 99);
+  const segs = [["c2", GMIN, -100], ["c1", -100, -b], ["ok", -b, b], ["h1", b, 100], ["h2", 100, GMAX]];
+  $("gtrack").innerHTML = segs.map(([z, a, c]) => `<div class="z-${z}" style="width:${(c - a) / (GMAX - GMIN) * 100}%" title="${ZLABEL[z]}"></div>`).join("");
+  $("gticks").innerHTML = [-200, -100, -b, 0, b, 100, 200].map((t) => `<span style="left:${gpos(t)}%">${t > 0 ? "+" + t : t}</span>`).join("");
+  $("gmark").style.left = gpos(RI) + "%";
+}
+const LMIN = 1000, LMAX = 60000;
+const lpos = (v) => (Math.log10(Math.max(LMIN, Math.min(LMAX, v))) - 3) / (Math.log10(LMAX) - 3) * 100;
+function drawLife(L, RI) {
+  $("lband").style.left = lpos(P.lmin) + "%";
+  $("lband").style.width = (lpos(P.lmax) - lpos(P.lmin)) + "%";
+  $("lmark").style.left = lpos(L) + "%";
+  $("lticks").innerHTML = [1000, 3000, 10000, 25000, 60000].map((t) => `<span style="left:${lpos(t)}%">${fmt(t / 1000)}k</span>`).join("");
+  let note = `\ubaa9\ud45c \uc0ac\uc6a9\uac70\ub9ac ${fmt(P.lmin)}~${fmt(P.lmax)} m \uad6c\uac04\uc744 \uc74c\uc601\uc73c\ub85c \ud45c\uc2dc\ud588\uc2b5\ub2c8\ub2e4.`;
+  if (L < P.lmin) note = `\ubaa9\ud45c \ud558\ud55c ${fmt(P.lmin)} m\ubcf4\ub2e4 \uc9e7\uc2b5\ub2c8\ub2e4. \uacfc\ub9c8\ubaa8 \ucabd \uc870\ud569\uc774\uac70\ub098 \uc808\ub2e8 \uae4a\uc774\uac00 \uae4a\uc740 \uc870\uac74\uc785\ub2c8\ub2e4.`;
+  else if (L > P.lmax && RI < -P.band) note = "\uc0ac\uc6a9\uac70\ub9ac\ub294 \uae38\uc9c0\ub9cc RI\uac00 \uc800\ub9c8\ubaa8 \ucabd\uc785\ub2c8\ub2e4. \uc624\ub798 \uc4f0\ub294 \uac83\uc774 \uc544\ub2c8\ub77c \uc790\uc0dd\uc774 \uba48\ucd98 \uc0c1\ud0dc\uc77c \uc218 \uc788\uc2b5\ub2c8\ub2e4.";
+  else if (L > P.lmax) note = `\ubaa9\ud45c \uc0c1\ud55c ${fmt(P.lmax)} m\ubcf4\ub2e4 \uae41\ub2c8\ub2e4. RI\uac00 \uc801\uc815\uc774\uba74 \ubb38\uc81c \uc2e0\ud638\ub294 \uc544\ub2d9\ub2c8\ub2e4.`;
+  $("lifeNote").textContent = note;
+}
+function hintFor(z, r) {
+  if (z === "ok") return "\uc790\uc0dd\uc774 \uc720\uc9c0\ub418\ub294 \ubc94\uc704\uc785\ub2c8\ub2e4. \uacf5\uc815 \ucc3d \uc9c0\ub3c4\uc5d0\uc11c \uc774 \ube14\ub808\uc774\ub4dc\ub85c \ubc84\ud2f8 \uc218 \uc788\ub294 feed \u00b7 spindle \uc5ec\uc720\ub97c \ud655\uc778\ud558\uc138\uc694.";
+  if (z === "h1" || z === "h2") return "\ube14\ub808\uc774\ub4dc\uac00 \uc774 \ud328\ud0a4\uc9c0\uc5d0 \ube44\ud574 \ubb34\ub985\ub2c8\ub2e4. Bond \ub2e8\uacc4 \u2191, concentration \u2191, grit \u2191 \uc911 \ud558\ub098, \ub610\ub294 feed \u2193 \u00b7 spindle \u2191\ub85c \uacf5\uc815 \uc138\uae30\ub97c \ub0ae\ucd94\uba74 \uc801\uc815 \ucabd\uc73c\ub85c \uc774\ub3d9\ud569\ub2c8\ub2e4."
+;
+  const cuNote = r.st.tcu / r.st.a > 0.06 || r.st.pt > r.st.a * 0.5 ? " \uc774 \uc870\uac74\uc740 \uc808\ub2e8 \uae4a\uc774 \uc911 PCB(\ud2b9\ud788 Cu) \ube44\uc911\uc774 \ucee4\uc11c \ub208\ub9c9\ud798 \ucabd\uc73c\ub85c \ub354 \uae30\uc6c1\ub2c8\ub2e4." : "";
+  if (r.lam >= P.lamTh) return ("\uce69\uc774 grit \uc0ac\uc774\ub97c \uba54\uc6b0\ub294 \ucabd(loading)\uc785\ub2c8\ub2e4. \uc6b0\uc120 bond \ub2e8\uacc4 \u2193\ub85c \uc790\uc0dd\uc744 \uc0b4\ub9ac\uc138\uc694. Grit \u2191\ub294 \uce69 \uacf5\uac04\uc744 \ud0a4\uc6b0" +
+"\uc9c0\ub9cc \ubaa8\ub378\uc0c1 \ub9c8\ubaa8\uac00 \uc904\uc5b4 RI\ub97c \ub354 \ub0b4\ub9ac\ubbc0\ub85c bond \u2193\uc640 \ud568\uaed8 \uc368\uc57c \ud569\ub2c8\ub2e4. Feed \u2191\ub294 RI\ub294 \uc62c\ub9ac\uc9c0\ub9cc \uce69 \uc591\ub3c4" +
+" \ub298\ub9bd\ub2c8\ub2e4.") + cuNote;
+  return "Grit\uc774 \ubb34\ub38c\uc9c4 \ucc44 \ub0a8\ub294 \ucabd(glazing)\uc785\ub2c8\ub2e4. Bond \ub2e8\uacc4 \u2193 \ub610\ub294 concentration \u2193, \ub610\ub294 feed \u2191 \u00b7 spindle \u2193\ub85c \uacf5\uc815 \uc138\uae30\ub97c \ub192\uc774\uba74 \uc790\uc0dd\uc774 \uc0b4\uc544\ub0a9\ub2c8\ub2e4. \uc8fc\uae30\uc801 dressing\ub3c4 \ub300\ucc45\uc785\ub2c8\ub2e4." + cuNote
+;
+}
+
+/* ---------- maps ---------- */
+const BONDS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5], CONCS = [150, 125, 100, 75, 50];
+const FEEDS = [50, 100, 150, 200, 250, 300, 350], RPMS = [50000, 45000, 40000, 35000, 30000, 25000, 20000, 15000];
+const nearest = (arr, v) => arr.reduce((p, c) => Math.abs(c - v) < Math.abs(p - v) ? c : p, arr[0]);
+function mapData(kind) {
+  if (kind === "blade") return { xs: BONDS, ys: CONCS, cur: [S.B, S.C], at: (x, y) => evaluate({ ...S, B: x, C: y }, P) };
+  return { xs: FEEDS, ys: RPMS, cur: [nearest(FEEDS, S.vf), nearest(RPMS, S.N)], at: (x, y) => evaluate({ ...S, vf: x, N: y }, P) };
+}
+function drawMap(kind) {
+  const el = $(kind === "blade" ? "bladeMap" : "procMap"), d = mapData(kind);
+  el.style.gridTemplateColumns = `44px repeat(${d.xs.length}, minmax(34px, 1fr))`;
+  let h = `<div class="ax">${kind === "blade" ? "Conc" : "krpm"}</div>` + d.xs.map((x) => `<div class="ax">${x}</div>`).join("");
+  d.ys.forEach((y) => {
+    h += `<div class="ax y">${kind === "blade" ? y : y / 1000}</div>`;
+    d.xs.forEach((x) => {
+      const r = d.at(x, y), z = zoneOf(r.RI, P), on = x === d.cur[0] && y === d.cur[1];
+      const label = kind === "blade" ? `Bond ${x} \u00b7 Conc ${y}` : `${x} mm/s \u00b7 ${fmt(y)} rpm`;
+      h += `<button type="button" class="cell z-${z}" aria-pressed="${on}" data-x="${x}" data-y="${y}" title="${label} \u00b7 RI ${sgnI(r.RI)} \u00b7 ${ZLABEL[z]} \u00b7 ${fmt(r.L)} m">${sgnI(r.RI)}</button>`;
+    });
+  });
+  el.innerHTML = h;
+  el.querySelectorAll(".cell").forEach((c) => c.addEventListener("click", () => {
+    if (kind === "blade") { S.B = +c.dataset.x; S.C = +c.dataset.y; } else { S.vf = +c.dataset.x; S.N = +c.dataset.y; }
+    markEdited(); syncInputs(); render();
+  }));
+}
+function drawLegend() {
+  $("legend").innerHTML = ["c2", "c1", "ok", "h1", "h2"].map((z) => {
+    const rng = { c2: "\u2264 \u2212100", c1: `\u2212100 ~ \u2212${P.band}`, ok: `\u00b1${P.band}`, h1: `+${P.band} ~ +100`, h2: "\u2265 +100" }[z];
+    return `<span><i class="z-${z}"></i>${ZLABEL[z]} <span class="mono">${rng}</span></span>`;
+  }).join("");
+}
+
+/* ---------- JPG export (fixed light palette for reports) ---------- */
+const EXP = {
+  bg: "#ffffff", ink: "#14223b", muted: "#5a6a82", line: "#d8dfe9",
+  c2: ["#2b5ea7", "#ffffff"], c1: ["#d3e0f2", "#16325e"], ok: ["#ffffff", "#14223b"], h1: ["#f5d6cf", "#6b1f14"], h2: ["#bf4330", "#ffffff"]
+};
+const CFONT = '"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+const MFONT = '"IBM Plex Mono",Consolas,monospace';
+function exportMap(kind) {
+  const d = mapData(kind), r0 = evaluate(S, P);
+  const cw = 64, ch = 36, left = 92, top = 138, gap = 3;
+  const W = Math.max(left + d.xs.length * (cw + gap) + 28, 640), H = top + 26 + d.ys.length * (ch + gap) + 96;
+  const sc = 2, cv = document.createElement("canvas");
+  cv.width = W * sc; cv.height = H * sc;
+  const g = cv.getContext("2d"); g.scale(sc, sc);
+  g.fillStyle = EXP.bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = EXP.ink; g.font = `700 18px ${CFONT}`; g.textBaseline = "alphabetic"; g.textAlign = "left";
+  g.fillText(kind === "blade" ? "\ube14\ub808\uc774\ub4dc \uad81\ud569 \uc9c0\ub3c4 (Bond \u00d7 Concentration)" : "\uacf5\uc815 \ucc3d \uc9c0\ub3c4 (Feed \u00d7 Spindle)", 24, 34);
+  g.font = `400 12.5px ${CFONT}`; g.fillStyle = EXP.muted;
+  g.fillText(`EMC${pickTag("emc")}: Al\u2082O\u2083 ${S.al} + SiO\u2082 ${S.si} wt% (\u03c6 ${(r0.phi * 100).toFixed(1)} vol%) \u00b7 cut ${S.df} \u00b5m \u00b7 mold ${(+S.tm).toFixed(2)} mm`, 24, 58);
+  g.fillText(`PCB${pickTag("pcb")}: ${S.pl}\uce35 \u00b7 ${(+S.pt).toFixed(2)} mm (Cu ${fmt(r0.st.tcu * 1000)} \u00b5m) \u00b7 \ucd1d \uc808\ub2e8\uae4a\uc774 ${r0.st.a.toFixed(2)} mm`, 24, 78);
+  g.fillText(kind === "blade" ? `\uacf5\uc815: feed ${S.vf} mm/s \u00b7 spindle ${fmt(S.N)} rpm \u00b7 grit ${S.dg} \u00b5m` : `\ube14\ub808\uc774\ub4dc${pickTag("blade")}: bond ${S.B} \u00b7 conc ${S.C} \u00b7 grit ${S.dg} \u00b5m`, 24, 98);
+  g.fillText(`\ud604\uc7ac \uc870\uac74 RI ${sgnI(r0.RI)} (${ZLABEL[zoneOf(r0.RI, P)]}) \u00b7 \uc608\uc0c1 \uc0ac\uc6a9\uac70\ub9ac ${fmt(r0.L)} m`, 24, 118);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.font = `500 11.5px ${MFONT}`; g.fillStyle = EXP.muted;
+  d.xs.forEach((x, i) => g.fillText(String(x), left + i * (cw + gap) + cw / 2, top + 10));
+  g.textAlign = "right";
+  d.ys.forEach((y, j) => g.fillText(kind === "blade" ? String(y) : `${y / 1000}k`, left - 10, top + 26 + j * (ch + gap) + ch / 2));
+  g.textAlign = "left"; g.font = `600 11px ${CFONT}`;
+  g.fillText(kind === "blade" ? "Conc" : "rpm", 24, top + 10);
+  d.ys.forEach((y, j) => d.xs.forEach((x, i) => {
+    const r = d.at(x, y), z = zoneOf(r.RI, P), [fill, tc] = EXP[z], on = x === d.cur[0] && y === d.cur[1];
+    const X = left + i * (cw + gap), Y = top + 26 + j * (ch + gap);
+    g.fillStyle = fill; g.fillRect(X, Y, cw, ch);
+    if (z === "ok") { g.strokeStyle = EXP.line; g.lineWidth = 1; g.strokeRect(X + 0.5, Y + 0.5, cw - 1, ch - 1); }
+    if (on) { g.strokeStyle = EXP.ink; g.lineWidth = 3; g.strokeRect(X + 1.5, Y + 1.5, cw - 3, ch - 3); }
+    g.fillStyle = tc; g.textAlign = "center"; g.font = `${on ? 700 : 500} 12.5px ${MFONT}`;
+    g.fillText(sgnI(r.RI), X + cw / 2, Y + ch / 2 + 1);
+  }));
+  const gy = top + 26 + d.ys.length * (ch + gap);
+  g.textAlign = "center"; g.fillStyle = EXP.muted; g.font = `500 12px ${CFONT}`;
+  g.fillText(kind === "blade" ? "Bond \uacb0\ud569 \uac15\ub3c4 \u2192" : "Feed speed (mm/s) \u2192", left + (d.xs.length * (cw + gap)) / 2, gy + 16);
+  let lx = 24; const ly = gy + 46; g.textAlign = "left"; g.font = `500 11.5px ${CFONT}`;
+  ["c2", "c1", "ok", "h1", "h2"].forEach((z) => {
+    g.fillStyle = EXP[z][0]; g.fillRect(lx, ly - 7, 13, 13); g.strokeStyle = EXP.line; g.lineWidth = 1; g.strokeRect(lx + 0.5, ly - 6.5, 12, 12);
+    g.fillStyle = EXP.ink; const t = ZLABEL[z]; g.fillText(t, lx + 19, ly + 1); lx += 19 + g.measureText(t).width + 18;
+  });
+  g.fillStyle = EXP.muted; g.font = `400 10.5px ${CFONT}`;
+  g.fillText(`Singulation Blade Risk Index v0.4 \u00b7 ${today()} \u00b7 \ubaa8\ub378 \uac00\uc815\uc774 \ud3ec\ud568\ub41c \uc0c1\ub300 \uc9c0\ud45c \u00b7 \uc801\uc815 band \u00b1${P.band}`, 24, H - 18);
+  const url = cv.toDataURL("image/jpeg", 0.92), name = `${kind === "blade" ? "blade_map" : "process_map"}_${stamp()}.jpg`;
+  cv.toBlob((blob) => {
+    if (!blob) { openPreview({ kind: "img", name, data: url }); return; }
+    offerFile(name, blob, { kind: "img", name, data: url });
+  }, "image/jpeg", 0.92);
+}
+$("jpgBlade").addEventListener("click", () => exportMap("blade"));
+$("jpgProc").addEventListener("click", () => exportMap("proc"));
+
+/* ---------- recommendations ---------- */
+function drawRecs() {
+  const out = [];
+  for (let b = 1; b <= 5; b += 0.5) for (let c = 50; c <= 150; c += 25) for (let d = 20; d <= 60; d += 5) {
+    const r = evaluate({ ...S, B: b, C: c, dg: d }, P);
+    if (Math.abs(r.RI) <= P.band && r.L >= P.lmin) out.push({ b, c, d, RI: r.RI, L: r.L });
+  }
+  out.sort((x, y) => Math.abs(x.RI) - Math.abs(y.RI) || y.L - x.L);
+  $("recCount").textContent = `${fmt(out.length)}\uac1c \uc870\ud569 \ud574\ub2f9 \u00b7 \uc0c1\uc704 10\uac1c`;
+  const top = out.slice(0, 10);
+  $("recBody").innerHTML = top.map((r) => {
+    const cur = r.b === S.B && r.c === S.C && r.d === S.dg ? "current" : "";
+    return `<tr class="${cur}" data-b="${r.b}" data-c="${r.c}" data-d="${r.d}" tabindex="0"><td class="l">${r.b}</td><td>${r.c}</td><td>${r.d}</td><td>${sgnI(r.RI)}</td><td>${fmt(r.L)}</td></tr>`;
+  }).join("");
+  $("recEmpty").hidden = top.length > 0;
+  $("recEmpty").textContent = "\uc774 \ud328\ud0a4\uc9c0 \u00b7 \uacf5\uc815 \uc870\uac74\uc5d0\uc11c\ub294 \uc801\uc815 band \uc548\uc5d0 \ub4e4\uba74\uc11c \ubaa9\ud45c \uc0ac\uc6a9\uac70\ub9ac\ub97c \ub118\ub294 \uc870\ud569\uc774 \uc5c6\uc2b5\ub2c8\ub2e4. \uacf5\uc815 \ucc3d \uc9c0\ub3c4\uc5d0\uc11c feed \u00b7 spindle\uc744 \ubc14\uafd4 \ubcf4\uc138\uc694."
+;
+  $("recBody").querySelectorAll("tr").forEach((tr) => {
+    const apply = () => { S.B = +tr.dataset.b; S.C = +tr.dataset.c; S.dg = +tr.dataset.d; markEdited(); syncInputs(); render(); };
+    tr.addEventListener("click", apply);
+    tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); apply(); } });
+  });
+}
+
+/* ---------- main render (simulator) ---------- */
+function render() {
+  const tot = S.al + S.si;
+  if (tot <= 0) { $("phiNote").textContent = "\ud544\ub7ec \ud569\uacc4\uac00 0\uc785\ub2c8\ub2e4. Al\u2082O\u2083 \ub610\ub294 SiO\u2082 \uac12\uc744 \ub123\uc5b4 \uc8fc\uc138\uc694."; $("phiNote").className = "note warn"; return; }
+  if (!(S.pt > 0)) { $("pcbNote").textContent = "PCB \ub450\uaed8\ub97c \ub123\uc5b4 \uc8fc\uc138\uc694."; $("pcbNote").className = "note warn"; return; }
+  const r = evaluate(S, P), z = zoneOf(r.RI, P), st = r.st;
+  $("phiNote").className = tot > 95 ? "note warn" : "note";
+  $("phiNote").textContent = tot > 95
+    ? `\ud544\ub7ec \ud569\uacc4 ${fmt(tot, 1)} wt%\ub85c 95%\ub97c \ub118\uc2b5\ub2c8\ub2e4. \uac12\uc744 \ud655\uc778\ud558\uc138\uc694.`
+    : `\ud569\uacc4 ${fmt(tot, 1)} wt% \u2192 ${(r.phi * 100).toFixed(1)} vol% (${r.how}) \u00b7 Al\u2082O\u2083 \ube44\uc728 ${(r.xAl * 100).toFixed(0)}%`;
+  $("pcbNote").className = st.capped ? "note warn" : "note";
+  $("pcbNote").textContent = st.capped
+    ? `Cu \ucd1d\ub450\uaed8(${S.pl}\uce35 \u00d7 ${fmt(P.tCu * 1000)} \u00b5m)\uac00 PCB \ub450\uaed8\uc758 80%\ub97c \ub118\uc5b4 80%\ub85c \uc81c\ud55c\ud588\uc2b5\ub2c8\ub2e4. \uce35\uc218\ub098 \ub450\uaed8\ub97c \ud655\uc778\ud558\uc138\uc694.`
+    : `Cu \ucd1d ${fmt(st.tcu * 1000)} \u00b5m (\uce35\ub2f9 ${fmt(P.tCu * 1000)} \u00b5m \uac00\uc815) \u00b7 \uc720\uc804\uccb4 ${fmt(st.td * 1000)} \u00b5m \u00b7 \uc808\ub2e8\uae4a\uc774 \uc911 EMC ${fmt(S.tm / st.a * 100)}%`;
+  $("CV").textContent = S.C;
+  document.querySelectorAll("#Cseg button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.c === S.C)));
+  $("tsTag").textContent = `\ucd1d \uc808\ub2e8\uae4a\uc774 ${st.a.toFixed(2)} mm (mold + PCB + tape ${P.tOc} mm)`;
+
+  $("riBig").textContent = sgnI(r.RI);
+  const mech = r.RI < -P.band ? (r.lam >= P.lamTh ? "loading \uc6b0\uc138 \u00b7 \uce69 \ub07c\uc784" : "glazing \uc6b0\uc138 \u00b7 \ubb34\ub38c\uc9d0") : "";
+  $("verdict").innerHTML = `<span class="pill z-${z}">${ZLABEL[z]}</span>` + (mech ? `<span class="pill neutral">${mech}</span>` : "");
+  $("hint").textContent = hintFor(z, r);
+  const pct = (t) => fmt(t / st.a * 100);
+  $("kv").innerHTML = [
+    ["\ud544\ub7ec vol%", (r.phi * 100).toFixed(1) + " %"],
+    ["\uae4a\uc774 \uad6c\uc131 EMC/\uc720\uc804\uccb4/Cu/tape", `${pct(S.tm)}/${pct(st.td)}/${pct(st.tcu)}/${pct(P.tOc)} %`],
+    ["Cut size \u00f7 grit", (S.df / S.dg).toFixed(2)],
+    ["\uc8fc\uc18d vs", (r.vs / 1000).toFixed(1) + " m/s"],
+    ["\ud68c\uc804\ub2f9 \uc774\uc1a1", (60 * S.vf / S.N).toFixed(3) + " mm"],
+    ["Aggressiveness \u00d710\u2076", (r.A * 1e6).toFixed(0)],
+    ["\ub4f1\uac00 chip \ub450\uaed8 h_eq", (r.heq * 1000).toFixed(2) + " \u00b5m"],
+    ["Loading \uc9c0\uc218 \u039b/\u039b\u2080", r.lam.toFixed(2)],
+    ["\uc81c\uac70\uc728 Q", fmt(S.vf * S.T * st.a, 1) + " mm\u00b3/s"]
+  ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  drawGauge(r.RI);
+  $("lifeBig").textContent = fmt(r.L);
+  drawLife(r.L, r.RI);
+  $("liveRI").className = `pill z-${z}`;
+  $("liveRI").innerHTML = `RI <span class="num">${sgnI(r.RI)}</span> \u00b7 ${ZLABEL[z]}`;
+  $("liveL").innerHTML = `\uc0ac\uc6a9\uac70\ub9ac <span class="num">${fmt(r.L)}</span> m`;
+  drawMap("blade"); drawMap("proc"); drawLegend(); drawRecs();
+  syncPicks();
+}
+
+/* ---------- data entry ---------- */
+const FKEYS = ["date", "name", "emc", "pcb", "blade", "al", "si", "df", "tm", "sg", "vovr", "pl", "pt", "B", "C", "dg", "T", "vf", "N", "result", "mech", "life", "memo"];
+const NUMK = ["al", "si", "df", "tm", "sg", "vovr", "pl", "pt", "B", "C", "dg", "T", "vf", "N", "life"];
+let editingId = null;
+function fillForm(o) {
+  FKEYS.forEach((k) => { const el = $("f_" + k); if (el) el.value = o[k] ?? ""; });
+  if (!o.result) $("f_result").value = "unknown";
+  if (!o.C) $("f_C").value = "100";
+  updatePred();
+}
+function readForm() {
+  const o = {};
+  FKEYS.forEach((k) => {
+    const v = $("f_" + k).value;
+    if (NUMK.includes(k)) { const n = parseFloat(v); o[k] = isFinite(n) ? n : ""; } else o[k] = v;
+  });
+  return o;
+}
+function validRec(o) { return (+o.al || 0) + (+o.si || 0) > 0 && o.df > 0 && o.tm > 0 && o.B >= 1 && o.C > 0 && o.dg > 0 && o.vf > 0 && o.N > 0; }
+const has = (v) => v !== "" && v !== null && v !== undefined && isFinite(+v);
+function asX(o) {
+  return { al: +o.al || 0, si: +o.si || 0, sg: o.sg || "", vovr: o.vovr || "", df: +o.df, tm: +o.tm,
+    pl: has(o.pl) ? +o.pl : P.ref.pl, pt: has(o.pt) && +o.pt > 0 ? +o.pt : P.ref.pt,
+    B: +o.B, C: +o.C, dg: +o.dg, T: +o.T || 0.22, vf: +o.vf, N: +o.N };
+}
+function updatePred() {
+  const o = readForm();
+  if (!validRec(o)) { $("f_pred").textContent = ""; return; }
+  const r = evaluate(asX(o), P);
+  $("f_pred").textContent = `\ud604\uc7ac \ubaa8\ub378 \uc608\uce21: RI ${sgnI(r.RI)} (${ZLABEL[zoneOf(r.RI, P)]}) \u00b7 ${fmt(r.L)} m` + (has(o.pl) && has(o.pt) ? "" : ` \u00b7 PCB \ubbf8\uc785\ub825 \uc2dc ${P.ref.pl}\uce35 ${P.ref.pt} mm\ub85c \uacc4\uc0b0`);
+}
+$("recForm").addEventListener("input", updatePred);
+function resetEdit() { editingId = null; $("f_add").textContent = "\uae30\ub85d \ucd94\uac00"; $("editTag").textContent = ""; }
+$("recForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const o = readForm();
+  if (!validRec(o)) { toast("\ud544\ub7ec \ud568\ub7c9, cut size, mold, bond, grit, feed, spindle\uc744 \ubaa8\ub450 \ub123\uc5b4 \uc8fc\uc138\uc694."); return; }
+  if (editingId) {
+    const i = records.findIndex((r) => r.id === editingId);
+    if (i >= 0) records[i] = { ...records[i], ...o };
+    toast("\uae30\ub85d\uc744 \uc218\uc815\ud588\uc2b5\ub2c8\ub2e4.");
+  } else {
+    records.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), cal: true, ...o });
+    toast("\uae30\ub85d\uc744 \ucd94\uac00\ud588\uc2b5\ub2c8\ub2e4.");
+  }
+  resetEdit(); saveR(); fillForm({ date: today(), C: 100 }); renderData();
+});
+$("f_clear").addEventListener("click", () => { resetEdit(); fillForm({ date: today(), C: 100 }); });
+function simToForm() {
+  fillForm({ date: today(), ...S, result: "unknown", mech: "", life: "", memo: "", name: $("f_name").value,
+    emc: pickName("emc") || $("f_emc").value, pcb: pickName("pcb") || $("f_pcb").value, blade: pickName("blade") || $("f_blade").value });
+  syncFormPicks();
+}
+$("f_fromSim").addEventListener("click", simToForm);
+$("toRecord").addEventListener("click", () => { resetEdit(); showView("data"); simToForm(); $("f_result").focus(); toast("\uad00\uce21 \ud310\uc815\uc744 \uace0\ub978 \ub4a4 \uae30\ub85d \ucd94\uac00\ub97c \ub204\ub974\uc138\uc694."); });
+
+function renderData() {
+  $("recN").textContent = records.length;
+  const lab = records.filter((r) => r.result && r.result !== "unknown");
+  $("recMeta").textContent = `${records.length}\uac74 \u00b7 \ud310\uc815 \uc788\uc74c ${lab.length}\uac74`;
+  $("logEmpty").hidden = records.length > 0;
+  const rows = records.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  $("logBody").innerHTML = rows.map((o) => {
+    const ok = validRec(o);
+    const r = ok ? evaluate(asX(o), P) : null;
+    const z = r ? zoneOf(r.RI, P) : null;
+    const m = r ? matches(o.result, z) : null;
+    const mk = m === null ? "\u2014" : m ? '<span class="ok-mark">\uc77c\uce58</span>' : '<span class="no-mark">\ubd88\uc77c\uce58</span>';
+    const sub = (t) => `<div class="small">${t}</div>`;
+    const pcbOk = has(o.pl) && has(o.pt);
+    const emc = `${esc(o.emc || "\u2014")}${sub(`${fmt(+o.al || 0, 1)}/${fmt(+o.si || 0, 1)} wt% \u00b7 ${esc(o.df)} \u00b5m`)}`;
+    const pcb = `${esc(o.pcb || (pcbOk ? "\u2014" : "\uae30\ubcf8\uac12"))}${sub(pcbOk ? `${o.pl}\uce35 \u00b7 ${o.pt} mm` : `${P.ref.pl}\uce35 \u00b7 ${P.ref.pt} mm`)}`;
+    const bl = `${esc(o.blade || "\u2014")}${sub(`B${esc(o.B)} \u00b7 C${esc(o.C)} \u00b7 ${esc(o.dg)} \u00b5m`)}`;
+    return `<tr data-id="${o.id}">
+      <td class="l"><input type="checkbox" data-act="cal" ${o.cal !== false ? "checked" : ""} aria-label="\ubcf4\uc815\uc5d0 \ud3ec\ud568"></td>
+      <td class="l">${esc(o.date)}</td><td class="l t">${esc(o.name)}</td>
+      <td class="l t">${emc}</td><td class="l t">${pcb}</td><td class="l t">${bl}</td>
+      <td>${esc(o.tm)}</td><td>${esc(o.vf)}/${fmt(+o.N || 0)}</td>
+      <td class="l t">${RES[o.result || "unknown"]}${o.mech ? " \u00b7 " + esc(o.mech) : ""}</td>
+      <td>${o.life ? fmt(o.life) : "\u2014"}</td>
+      <td>${r ? `<span class="pill z-${z}" style="padding:1px 8px;font-size:12px">${sgnI(r.RI)}</span>` : "\u2014"}</td>
+      <td>${mk}</td>
+      <td class="l"><div class="row" style="flex-wrap:nowrap">
+        <button type="button" class="btn sm" data-act="sim">\uc2dc\ubbac\ub808\uc774\ud130\ub85c</button>
+        <button type="button" class="btn sm" data-act="edit">\uc218\uc815</button>
+        <button type="button" class="btn sm danger" data-act="del">\uc0ad\uc81c</button></div></td></tr>`;
+  }).join("");
+  $("logBody").querySelectorAll("tr").forEach((tr) => {
+    const id = tr.dataset.id, rec = records.find((r) => r.id === id);
+    tr.querySelector('[data-act="cal"]').addEventListener("change", (e) => { rec.cal = e.target.checked; saveR(); renderCalData(); });
+    tr.querySelector('[data-act="sim"]').addEventListener("click", () => {
+      Object.assign(S, asX(rec)); markEdited(); syncInputs(); showView("sim"); render(); toast(`${rec.name || "\uae30\ub85d"} \uc870\uac74\uc744 \uc2dc\ubbac\ub808\uc774\ud130\uc5d0 \ubd88\ub7ec\uc654\uc2b5\ub2c8\ub2e4.`);
+    });
+    tr.querySelector('[data-act="edit"]').addEventListener("click", () => {
+      editingId = id; fillForm(rec); syncFormPicks(); $("f_add").textContent = "\uc218\uc815 \uc800\uc7a5"; $("editTag").textContent = "\uae30\ub85d \uc218\uc815 \uc911";
+      $("recForm").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    const del = tr.querySelector('[data-act="del"]');
+    del.addEventListener("click", () => {
+      if (del.dataset.armed) { records = records.filter((r) => r.id !== id); saveR(); renderData(); toast("\uae30\ub85d\uc744 \uc0ad\uc81c\ud588\uc2b5\ub2c8\ub2e4."); return; }
+      del.dataset.armed = "1"; del.textContent = "\uc0ad\uc81c \ud655\uc778";
+      setTimeout(() => { if (del.isConnected) { delete del.dataset.armed; del.textContent = "\uc0ad\uc81c"; } }, 3000);
+    });
+  });
+  $("exDel").disabled = !records.some((r) => r.ex);
+  renderCalData();
+}
+
+/* ---------- practice examples (virtual data) ---------- */
+const EXAMPLES = [
+  { name: "[\uc608\uc2dc] Al\u2082O\u2083 EMC \u00b7 bond 3", blade: "\uc608\uc2dc B3", al: 85, si: 5, df: 35, tm: 0.6, pl: 4, pt: 0.3, B: 3, C: 100, dg: 45, T: 0.22, vf: 150, N: 30000, result: "over", life: "" },
+  { name: "[\uc608\uc2dc] Al\u2082O\u2083 EMC \u00b7 bond 4", blade: "\uc608\uc2dc B4", al: 85, si: 5, df: 35, tm: 0.6, pl: 4, pt: 0.3, B: 4, C: 100, dg: 45, T: 0.22, vf: 150, N: 30000, result: "ok", life: 7000 },
+  { name: "[\uc608\uc2dc] SiO\u2082 EMC \u00b7 bond 3.5", blade: "\uc608\uc2dc B3.5", al: 0, si: 88, df: 30, tm: 0.5, pl: 2, pt: 0.25, B: 3.5, C: 100, dg: 45, T: 0.22, vf: 100, N: 30000, result: "ok", life: "" },
+  { name: "[\uc608\uc2dc] SiO\u2082 EMC \u00b7 bond 4.5", blade: "\uc608\uc2dc B4.5", al: 0, si: 88, df: 30, tm: 0.5, pl: 2, pt: 0.25, B: 4.5, C: 100, dg: 45, T: 0.22, vf: 100, N: 30000, result: "under", life: "" }
+];
+$("exAdd").addEventListener("click", () => {
+  if (records.some((r) => r.ex)) { toast("\uc608\uc2dc \uae30\ub85d\uc774 \uc774\ubbf8 \ub4e4\uc5b4 \uc788\uc2b5\ub2c8\ub2e4."); return; }
+  EXAMPLES.forEach((e, i) => records.push({ id: "ex" + Date.now().toString(36) + i, cal: true, ex: true, date: today(), sg: "", vovr: "", mech: "", memo: "\ubcf4\uc815 \uc5f0\uc2b5\uc6a9 \uac00\uc0c1 \ub370\uc774\ud130", ...e }));
+  saveR(); renderData();
+  ["c0", "kB", "kSi"].forEach((k) => { $("cp_" + k).checked = true; });
+  toast("\uc608\uc2dc \uae30\ub85d 4\uac74\uc744 \ub123\uc5c8\uc2b5\ub2c8\ub2e4. \ubcf4\uc815 \uc2e4\ud589\uc744 \ub20c\ub7ec \ubcf4\uc138\uc694.");
+});
+$("exDel").addEventListener("click", () => { records = records.filter((r) => !r.ex); saveR(); renderData(); toast("\uc608\uc2dc \uae30\ub85d\uc744 \uc9c0\uc6e0\uc2b5\ub2c8\ub2e4."); });
+function exampleExpect() {
+  const data = EXAMPLES.map((e) => ({ ...asX(e), result: e.result })).concat(BUILTIN);
+  const life = EXAMPLES.filter((e) => e.life).map((e) => ({ ...asX(e), life: e.life }));
+  const res = calibrate(data, life, ["c0", "kB", "kSi"], 1, BASE, true);
+  const acc = (Pp) => data.filter((d) => matches(d.result, zoneOf(evaluate(d, Pp).RI, Pp))).length;
+  $("exExpect").textContent = `\uae30\ubcf8 \ubcf4\uc815 \uae30\uc900 \uc608\uc0c1 \uacb0\uacfc: \ud310\uc815 \uc77c\uce58 ${acc(BASE)}/${data.length} \u2192 ${acc(res.P)}/${data.length} \u00b7 c0 ${BASE.c0.toFixed(3)} \u2192 ${res.P.c0.toFixed(3)} \u00b7 K_Si ${BASE.kSi.toFixed(2)} \u2192 ${res.P.kSi
+.toFixed(2)} \u00b7 L\u2080 ${fmt(BASE.L0)} \u2192 ${fmt(res.P.L0)} m`;
+}
+
+/* ---------- export / import ---------- */
+const CSVH = ["id", "date", "name", "emc", "pcb", "blade", "al", "si", "df", "tm", "sg", "vovr", "pl", "pt", "B", "C", "dg", "T", "vf", "N", "result", "mech", "life", "memo", "cal", "ex"];
+const csvCell = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+$("expCsv").addEventListener("click", () => {
+  if (!records.length) { toast("\ub0b4\ubcf4\ub0bc \uae30\ub85d\uc774 \uc5c6\uc2b5\ub2c8\ub2e4."); return; }
+  const text = "\ufeff" + [CSVH.join(","), ...records.map((r) => CSVH.map((k) => csvCell(k === "cal" ? (r.cal !== false ? 1 : 0) : k === "ex" ? (r.ex ? 1 : "") : r[k])).join(","))].join("\n");
+  saveText(`blade_ri_records_${stamp()}.csv`, text, "text/csv;charset=utf-8");
+});
+$("expJson").addEventListener("click", () => {
+  const s = clone(P); delete s.ref; delete s.lamK;
+  const text = JSON.stringify({ app: "singulation-blade-ri", version: 3, exported: new Date().toISOString(), records, library, params: s }, null, 2);
+  saveText(`blade_ri_backup_${stamp()}.json`, text, "application/json");
+});
+function parseCSV(text) {
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ",") { row.push(cur); cur = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cur); rows.push(row); row = []; cur = ""; }
+    else cur += ch;
+  }
+  if (cur !== "" || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter((r) => r.some((c) => c.trim() !== ""));
+}
+const RESMAP = { "\uc801\uc815": "ok", "\uacfc\ub9c8\ubaa8": "over", "\uc800\ub9c8\ubaa8": "under", "\ub208\ub9c9\ud798": "under", "\uc800\ub9c8\ubaa8 \u00b7 \ub208\ub9c9\ud798": "under", "\ubbf8\ud655\uc778": "unknown" };
+function normRec(o) {
+  const r = {};
+  CSVH.forEach((k) => { if (o[k] !== undefined) r[k] = o[k]; });
+  NUMK.forEach((k) => { if (r[k] !== undefined && r[k] !== "") { const n = parseFloat(r[k]); r[k] = isFinite(n) ? n : ""; } });
+  r.result = RESMAP[r.result] || (["ok", "over", "under"].includes(r.result) ? r.result : "unknown");
+  r.cal = !(r.cal === 0 || r.cal === "0" || r.cal === false);
+  r.ex = r.ex === 1 || r.ex === "1" || r.ex === true;
+  r.id = r.id || Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  return r;
+}
+$("impFile").addEventListener("change", (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const text = String(rd.result).replace(/^\ufeff/, "");
+      let incoming = [], params = null, libAdded = 0;
+      if (text.trim().startsWith("{")) {
+        const j = JSON.parse(text); incoming = (j.records || []).map(normRec); params = j.version >= 3 ? (j.params || null) : null;
+        libAdded = mergeLibrary(j.library);
+      } else {
+        const rows = parseCSV(text), head = rows.shift().map((h) => h.trim());
+        incoming = rows.map((r) => { const o = {}; head.forEach((h, i) => { o[h] = r[i]; }); return normRec(o); });
+      }
+      const ids = new Set(records.map((r) => r.id));
+      const add = incoming.filter((r) => !ids.has(r.id));
+      records = records.concat(add); saveR();
+      let msg = `\uae30\ub85d ${add.length}\uac74\uc744 \uac00\uc838\uc654\uc2b5\ub2c8\ub2e4` + (incoming.length - add.length ? ` (\uc911\ubcf5 ${incoming.length - add.length}\uac74 \uc81c\uc678)` : "") + (libAdded ? ` \u00b7 \uc18c\uc7ac \uc0ac\uc591 ${libAdded}\uac74 \ucd94\uac00` : "") + ".";
+      if ($("impParams").checked) {
+        if (params) { Object.assign(P, params); fixed(P); saveP(); buildAssume(); render(); msg += " \ubcf4\uc815\uac12\ub3c4 \uc801\uc6a9\ud588\uc2b5\ub2c8\ub2e4."; }
+        else msg += " \uc774 \ud30c\uc77c\uc5d0\ub294 v0.3 \ubcf4\uc815\uac12\uc774 \uc5c6\uc5b4 \uacc4\uc218\ub294 \uadf8\ub300\ub85c \ub450\uc5c8\uc2b5\ub2c8\ub2e4.";
+      }
+      renderData(); toast(msg);
+    } catch (err) { toast("\ud30c\uc77c\uc744 \uc77d\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4. \uc774 \ud398\uc774\uc9c0\uc5d0\uc11c \ub0b4\ubcf4\ub0b8 CSV \ub610\ub294 JSON\uc778\uc9c0 \ud655\uc778\ud558\uc138\uc694."); }
+    e.target.value = "";
+  };
+  rd.readAsText(f, "utf-8");
+});
+$("delAll").addEventListener("click", () => { $("delAllConfirm").hidden = false; $("delAll").hidden = true; });
+$("delAllNo").addEventListener("click", () => { $("delAllConfirm").hidden = true; $("delAll").hidden = false; });
+$("delAllYes").addEventListener("click", () => { records = []; saveR(); $("delAllConfirm").hidden = true; $("delAll").hidden = false; renderData(); toast("\ubaa8\ub4e0 \uae30\ub85d\uc744 \uc9c0\uc6e0\uc2b5\ub2c8\ub2e4."); });
+
+/* ---------- calibration ---------- */
+$("calParams").innerHTML = FIT.map((f) => `<label><input type="checkbox" id="cp_${f.k}" ${f.on ? "checked" : ""}>${f.label}</label>`).join("")
+  + `<label><input type="checkbox" id="cp_L0" checked>\uae30\uc900 \uc0ac\uc6a9\uac70\ub9ac L\u2080 (\uc2e4\uce21 \uc0ac\uc6a9\uac70\ub9ac \uae30\ub85d \uc0ac\uc6a9)</label>`;
+function calSets() {
+  const user = records.filter((r) => r.cal !== false && validRec(r));
+  const lab = user.filter((r) => ["ok", "over", "under"].includes(r.result)).map((r) => ({ ...asX(r), result: r.result, name: r.name, id: r.id }));
+  const life = user.filter((r) => +r.life > 0).map((r) => ({ ...asX(r), life: +r.life }));
+  const data = lab.concat($("calBuiltin").checked ? BUILTIN.map((b) => ({ ...b, builtin: true })) : []);
+  return { lab, life, data };
+}
+function renderCalData() {
+  const { lab, life, data } = calSets();
+  const cnt = (k) => lab.filter((r) => r.result === k).length;
+  $("calData").textContent = `\ud310\uc815 \uc788\ub294 \uae30\ub85d ${lab.length}\uac74 (\uc801\uc815 ${cnt("ok")} \u00b7 \uacfc\ub9c8\ubaa8 ${cnt("over")} \u00b7 \uc800\ub9c8\ubaa8 ${cnt("under")})`
+    + ($("calBuiltin").checked ? " + \ub0b4\uc7a5 4\uac74" : "") + ` \u00b7 \uc2e4\uce21 \uc0ac\uc6a9\uac70\ub9ac ${life.length}\uac74 \u00b7 \ubcf4\uc815\uc5d0 \uc4f0\uc77c \ud310\uc815 \ub370\uc774\ud130 \ucd1d ${data.length}\uac74`;
+  $("calRun").disabled = data.length === 0 && life.length === 0;
+}
+$("calBuiltin").addEventListener("change", renderCalData);
+let pending = null;
+$("calRun").addEventListener("click", () => {
+  const { lab, life, data } = calSets();
+  const keys = FIT.filter((f) => $("cp_" + f.k).checked).map((f) => f.k);
+  const fitL0 = $("cp_L0").checked;
+  const priorW = +document.querySelector('input[name="calPrior"]:checked').value;
+  if (!keys.length && !(fitL0 && life.length)) { toast("\ubcf4\uc815\ud560 \uacc4\uc218\ub97c \ud558\ub098 \uc774\uc0c1 \uace0\ub974\uc138\uc694."); return; }
+  const res = calibrate(data, life, keys, priorW, P, fitL0);
+  pending = res.P;
+  const acc = (Pp, set) => { let n = 0, k = 0; set.forEach((d) => { const m = matches(d.result, zoneOf(evaluate(d, Pp).RI, Pp)); if (m !== null) { n++; if (m) k++; } }); return [k, n]; };
+  const [b0, n0] = acc(P, data), [b1] = acc(pending, data);
+  const builtin = data.filter((d) => d.builtin), [bi0, bn] = acc(P, builtin), [bi1] = acc(pending, builtin);
+  const warn = keys.length > Math.max(1, Math.floor(lab.length / 2)) ? `<p class="small" style="color:var(--h2);margin:0">\ud310\uc815 \uae30\ub85d ${lab.length}\uac74\uc5d0 \uacc4\uc218 ${keys.length}\uac1c\ub97c \ubcf4\uc815\ud588\uc2b5\ub2c8\ub2e4. \uad8c\uc7a5(\uae30\ub85d \uc218 \u00f7 2 \uc774\ud558)\ubcf4\ub2e4 \ub9ce\uc544 \uacb0\uacfc\uac00 \uc0ac\uc804\uac12 \ucabd\uc73c\ub85c \uac15\ud558\uac8c \ub04c\ub824 \uc788\uc744 \uc218 \uc788\uc2b5\ub2c8\ub2e4.</p>` : ""
+;
+  const dd = (k) => (["L0"].includes(k) ? 0 : 3);
+  const row = (lbl, k) => `<tr><td class="l t">${lbl}</td><td>${(+BASE[k]).toFixed(dd(k))}</td><td>${(+P[k]).toFixed(dd(k))}</td><td><b>${(+pending[k]).toFixed(dd(k))}</b></td></tr>`;
+  const prow = keys.map((k) => row(FIT.find((f) => f.k === k).label, k)).join("") + (res.l0n ? row("\uae30\uc900 \uc0ac\uc6a9\uac70\ub9ac L\u2080 (m)", "L0") : "");
+  const recRows = lab.map((d) => {
+    const r0 = evaluate(d, P).RI, r1 = evaluate(d, pending).RI, m1 = matches(d.result, zoneOf(r1, pending));
+    return `<tr><td class="l t">${esc(d.name || "\u2014")}</td><td class="l t">${RES[d.result]}</td><td>${sgnI(r0)}</td><td>${sgnI(r1)}</td><td>${m1 ? '<span class="ok-mark">\uc77c\uce58</span>' : '<span class="no-mark">\ubd88\uc77c\uce58</span>'}</td></tr>`;
+  }).join("");
+  $("calOut").hidden = false;
+  $("calOut").innerHTML = `
+    <div class="metric"><span>\ud310\uc815 \uc77c\uce58 <b>${b0}/${n0}</b> \u2192 <b>${b1}/${n0}</b></span>${bn ? `<span>\ub0b4\uc7a5 \uc0ac\ub840 <b>${bi0}/${bn}</b> \u2192 <b>${bi1}/${bn}</b></span>` : ""}<span>\ubaa9\uc801\ud568\uc218 <b>${res.J.toFixed(3)}</b></span></div>
+    ${warn}
+    <div class="tbl-scroll"><table><thead><tr><th class="l">\uacc4\uc218</th><th>\uae30\ubcf8\uac12</th><th>\ud604\uc7ac</th><th>\ubcf4\uc815 \uacb0\uacfc</th></tr></thead><tbody>${prow}</tbody></table></div>
+    ${lab.length ? `<div class="tbl-scroll"><table><thead><tr><th class="l">\uae30\ub85d</th><th class="l">\uad00\uce21</th><th>RI \ud604\uc7ac</th><th>RI \ubcf4\uc815 \ud6c4</th><th>\ud310\uc815</th></tr></thead><tbody>${recRows}</tbody></table></div>` : ""}
+    <div class="row"><button type="button" class="btn solid" id="calApply">\ubcf4\uc815\uac12 \uc801\uc6a9</button><button type="button" class="btn" id="calCancel">\ucde8\uc18c</button></div>`;
+  $("calApply").addEventListener("click", () => {
+    P = fixed(pending); pending = null; P.src = { ...(P.src || {}) }; keys.forEach((k) => { P.src[k] = "\ubcf4\uc815"; }); if (res.l0n) P.src.L0 = "\ubcf4\uc815";
+    saveP(); buildAssume(); render(); renderData(); $("calOut").hidden = true;
+    $("calState").textContent = `\ubcf4\uc815\uac12 \uc801\uc6a9\ub428 \u00b7 ${today()}`; toast("\ubcf4\uc815\uac12\uc744 \uc801\uc6a9\ud588\uc2b5\ub2c8\ub2e4. \uc2dc\ubbac\ub808\uc774\ud130\uc640 \uae30\ub85d \uc608\uce21\uc774 \uc0c8 \uacc4\uc218\ub85c \ubc14\ub00c\uc5c8\uc2b5\ub2c8\ub2e4.");
+  });
+  $("calCancel").addEventListener("click", () => { pending = null; $("calOut").hidden = true; });
+});
+function resetAll(msg) {
+  P = clone(BASE); try { localStorage.removeItem(KEY_P); } catch (e) { /* ignore */ }
+  buildAssume(); render(); renderData(); $("calOut").hidden = true; toast(msg);
+}
+$("calReset").addEventListener("click", () => { resetAll("\uae30\ubcf8 \ubcf4\uc815\uc73c\ub85c \ub418\ub3cc\ub838\uc2b5\ub2c8\ub2e4."); $("calState").textContent = "\uae30\ubcf8 \ubcf4\uc815\uc73c\ub85c \ub418\ub3cc\ub838\uc2b5\ub2c8\ub2e4."; });
+
+/* ---------- assumptions (folded) ---------- */
+const AP = [
+  { g: "\ubaa8\ub378 \uacc4\uc218", items: [
+    ["c0", "\uae30\uc900\uc810 c0", "", 0.01, "\ud53c\ud305"], ["delta", "RI \uc2a4\ucf00\uc77c \u0394", "", 0.01, "\ud53c\ud305"], ["kB", "Bond \uacc4\uc218 kB", "/\ub2e8\uacc4", 0.01, "\ud53c\ud305"],
+    ["s", "\uacf5\uc815 \uc9c0\uc218 s", "", 0.05, "\uac00\uc815"], ["m", "\ud06c\uae30 \uc9c0\uc218 m (\uae30\uc900 \ub2e8\uc704)", "", 0.1, "\uac00\uc815"],
+    ["b", "\uade0\ud615\uc2dd \ud568\ub7c9 \uc9c0\uc218 b", "", 0.1, "\uac00\uc815"], ["a", "\uade0\ud615\uc2dd \uacbd\ub3c4 \uc9c0\uc218 a", "", 0.1, "\uac00\uc815"],
+    ["nPhi", "\uc0ac\uc6a9\uac70\ub9ac\uc2dd \ud568\ub7c9 \uc9c0\uc218 n", "", 0.1, "\uac00\uc815"], ["q", "Concentration \uc9c0\uc218 q", "", 0.1, "\uac00\uc815"],
+    ["kSi", "SiO\u2082 \uc5f0\ub9c8\uc131 (Al\u2082O\u2083 = 1)", "", 0.05, "\ubb38\ud5cc"] ] },
+  { g: "PCB \uae30\ud310", items: [
+    ["tCu", "Cu \uce35\ub2f9 \ub450\uaed8", "mm", 0.001, "\uac00\uc815"], ["phiG", "\uc720\uc804\uccb4 \uc720\ub9ac \ubd80\ud53c\ube44", "", 0.01, "\ucd94\uc815"],
+    ["dGf", "\uc720\ub9ac\uc12c\uc720 \ud30c\ud3b8 \uc720\ud6a8 \ud06c\uae30", "\u00b5m", 0.5, "\uac00\uc815"], ["kG", "\uc720\ub9ac \uc5f0\ub9c8\uc131 (Al\u2082O\u2083 = 1)", "", 0.05, "\ubb38\ud5cc"],
+    ["kCu", "Cu \ub208\ub9c9\ud798 \uacc4\uc218 \u03ba_Cu", "", 0.1, "\uac00\uc815"], ["gD", "PCB \uc720\uc804\uccb4 \uc5f0\ub9c8\uc131 \ubc30\uc218 g_D", "", 0.05, "\uac00\uc815"],
+    ["sCu", "Cu \ub048\uc801\uc784 (loading \uc9c0\uc218)", "", 0.1, "\uac00\uc815"], ["tOc", "Tape overcut \uae4a\uc774", "mm", 0.01, "\uac00\uc815"] ] },
+  { g: "\ud658\uc0b0", items: [
+    ["rhoAl", "Al\u2082O\u2083 \ubc00\ub3c4", "g/cm\u00b3", 0.01, "\ubb38\ud5cc"], ["rhoSi", "SiO\u2082 \ubc00\ub3c4", "g/cm\u00b3", 0.01, "\ubb38\ud5cc"],
+    ["rhoMAl", "matrix \uc720\ud6a8\ubc00\ub3c4 (Al\u2082O\u2083\uacc4)", "g/cm\u00b3", 0.01, "\ud53c\ud305"], ["rhoMSi", "matrix \uc720\ud6a8\ubc00\ub3c4 (SiO\u2082\uacc4)", "g/cm\u00b3", 0.01, "\ud53c\ud305"] ] },
+  { g: "\ud310\uc815 \u00b7 \uc0ac\uc6a9\uac70\ub9ac", items: [
+    ["band", "\uc801\uc815 band \ubc18\ud3ed", "RI", 5, "\uac00\uc815"], ["lamTh", "loading \ud310\uc815 \uae30\uc900 \u039b/\u039b\u2080", "", 0.05, "\uac00\uc815"],
+    ["L0", "\uae30\uc900 \uc0ac\uc6a9\uac70\ub9ac L\u2080", "m", 100, "\uac00\uc815"],
+    ["lmin", "\ubaa9\ud45c \uc0ac\uc6a9\uac70\ub9ac \ud558\ud55c", "m", 500, "\uc0ac\uc6a9\uc790"], ["lmax", "\ubaa9\ud45c \uc0ac\uc6a9\uac70\ub9ac \uc0c1\ud55c", "m", 500, "\uc0ac\uc6a9\uc790"] ] }
+];
+function buildAssume() {
+  $("agrid").innerHTML = AP.map((grp) => `<div class="agroup"><h3>${grp.g}</h3>` + grp.items.map(([k, label, unit, step, src]) => {
+    const tag = (P.src && P.src[k]) || src;
+    return `<div class="field"><label for="p_${k}">${label}<span class="src">${tag}</span></label><input type="number" id="p_${k}" data-k="${k}" step="${step}" value="${+(+P[k]).toFixed(4)}"><span class="note">${unit}</span></div>`;
+  }).join("") + `</div>`).join("");
+  $("agrid").querySelectorAll("input").forEach((el) => el.addEventListener("input", () => {
+    const v = parseFloat(el.value); if (!isFinite(v)) return;
+    P[el.dataset.k] = v; saveP(); render(); renderData();
+  }));
+}
+$("resetP").addEventListener("click", () => resetAll("\ubaa8\ub4e0 \ud30c\ub77c\ubbf8\ud130\ub97c \uae30\ubcf8\uac12\uc73c\ub85c \ub418\ub3cc\ub838\uc2b5\ub2c8\ub2e4."));
+
+
+/* ---------- material library ---------- */
+const LIB = {
+  emc: { label: "EMC", keys: ["al", "si", "df", "sg", "vovr"], fields: [
+      ["name", "\uc774\ub984", "text", { ph: "\uc608: EMC-A" }], ["memo", "\uba54\ubaa8 (\uacf5\uae09\uc0ac \u00b7 \ucf54\ub4dc)", "text", {}],
+      ["al", "Al\u2082O\u2083 (wt%)", "number", { step: 0.1, min: 0, max: 95 }], ["si", "SiO\u2082 (wt%)", "number", { step: 0.1, min: 0, max: 95 }],
+      ["df", "Cut size (\u00b5m)", "number", { step: 1, min: 1, max: 100 }],
+      ["sg", "\ube44\uc911 (\uc120\ud0dd)", "number", { step: 0.01, min: 1.5, max: 4 }], ["vovr", "vol% (\uc120\ud0dd)", "number", { step: 0.1, min: 40, max: 92 }] ],
+    valid: (o) => o.name && (+o.al || 0) + (+o.si || 0) > 0 && o.df > 0,
+    need: "\uc774\ub984, \ud544\ub7ec \ud568\ub7c9(Al\u2082O\u2083 \ub610\ub294 SiO\u2082), cut size\ub97c \ub123\uc5b4 \uc8fc\uc138\uc694.",
+    sum: (o) => { const v = volFrac(+o.al || 0, +o.si || 0, o.sg, o.vovr, P); return `Al\u2082O\u2083 ${fmt(+o.al || 0, 1)} + SiO\u2082 ${fmt(+o.si || 0, 1)} wt% \u00b7 ${(v.phi * 100).toFixed(1)} vol% \u00b7 cut ${o.df} \u00b5m`; } },
+  pcb: { label: "PCB", keys: ["pl", "pt"], fields: [
+      ["name", "\uc774\ub984", "text", { ph: "\uc608: 4L 0.30T" }], ["memo", "\uba54\ubaa8 (\uae30\ud310 \uacf5\uae09\uc0ac \u00b7 \uad6c\uc870)", "text", {}],
+      ["pl", "Cu \uce35\uc218", "number", { step: 1, min: 1, max: 20 }], ["pt", "PCB \ub450\uaed8 (mm)", "number", { step: 0.01, min: 0.03, max: 1.5 }] ],
+    valid: (o) => o.name && o.pl >= 1 && o.pt > 0,
+    need: "\uc774\ub984, Cu \uce35\uc218, PCB \ub450\uaed8\ub97c \ub123\uc5b4 \uc8fc\uc138\uc694.",
+    sum: (o) => `${o.pl}\uce35 \u00b7 ${(+o.pt).toFixed(2)} mm \u00b7 Cu ${fmt(Math.min(o.pl * P.tCu, 0.8 * o.pt) * 1000)} \u00b5m (\uce35\ub2f9 ${fmt(P.tCu * 1000)} \u00b5m \uac00\uc815)` },
+  blade: { label: "\ube14\ub808\uc774\ub4dc", keys: ["B", "C", "dg", "T"], fields: [
+      ["name", "\uc774\ub984 (\ucf54\ub4dc)", "text", { ph: "\uc608: Z \ube14\ub808\uc774\ub4dc" }], ["memo", "\uba54\ubaa8 (bond \uacc4\uc5f4 \u00b7 \uc81c\uc870\uc0ac)", "text", {}],
+      ["B", "Bond (1~5)", "number", { step: 0.5, min: 1, max: 5 }], ["C", "Concentration", "select", { opts: [50, 75, 100, 125, 150] }],
+      ["dg", "Grit (\u00b5m)", "number", { step: 1, min: 10, max: 80 }], ["T", "\ub450\uaed8 (mm)", "number", { step: 0.005, min: 0.1, max: 0.4 }] ],
+    valid: (o) => o.name && o.B >= 1 && o.B <= 5 && o.C > 0 && o.dg > 0,
+    need: "\uc774\ub984, bond, concentration, grit\uc744 \ub123\uc5b4 \uc8fc\uc138\uc694.",
+    sum: (o) => `bond ${o.B} \u00b7 conc ${o.C} \u00b7 grit ${o.dg} \u00b5m${has(o.T) ? ` \u00b7 ${(+o.T).toFixed(3)} mm` : ""}` }
+};
+const LIBNUM = ["al", "si", "df", "sg", "vovr", "pl", "pt", "B", "C", "dg", "T"];
+const CATS = ["emc", "pcb", "blade"];
+const libEdit = { emc: null, pcb: null, blade: null };
+const cur = { emc: null, pcb: null, blade: null };
+const libGet = (cat, id) => library[cat].find((e) => e.id === id);
+const pickName = (cat) => { const e = cur[cat] && libGet(cat, cur[cat]); return e ? e.name : ""; };
+const pickTag = (cat) => pickName(cat) ? ` [${pickName(cat)}]` : "";
+const blank = (v) => v === "" || v === null || v === undefined;
+const same = (a, b) => (blank(a) || blank(b)) ? (blank(a) && blank(b)) : Math.abs(+a - +b) < 1e-9;
+const specMatches = (cat, spec, st) => LIB[cat].keys.every((k) => (k === "T" && blank(spec.T)) || same(spec[k], st[k]));
+function applyToSim(cat, spec) {
+  LIB[cat].keys.forEach((k) => {
+    if (k === "sg" || k === "vovr") S[k] = blank(spec[k]) ? "" : +spec[k];
+    else if (!blank(spec[k])) S[k] = +spec[k];
+  });
+  cur[cat] = spec.id;
+}
+function syncPicks() {
+  CATS.forEach((cat) => {
+    const keep = cur[cat] && libGet(cat, cur[cat]) && specMatches(cat, libGet(cat, cur[cat]), S);
+    if (!keep) { const hit = library[cat].find((e) => specMatches(cat, e, S)); cur[cat] = hit ? hit.id : null; }
+    $("pick_" + cat).value = cur[cat] || "";
+  });
+}
+function syncFormPicks() {
+  const o = readForm();
+  CATS.forEach((cat) => {
+    const hit = library[cat].find((e) => e.name === o[cat] && specMatches(cat, e, o));
+    $("f_" + cat + "Pick").value = hit ? hit.id : "";
+  });
+}
+function libOptions(cat, emptyLabel) {
+  return `<option value="">${emptyLabel}</option>` + library[cat].slice().sort((a, b) => a.name.localeCompare(b.name, "ko")).map((e) => `<option value="${e.id}">${esc(e.name)}</option>`).join("");
+}
+function renderLib() {
+  CATS.forEach((cat) => {
+    const L = LIB[cat];
+    $("libN_" + cat).textContent = library[cat].length;
+    const items = library[cat].slice().sort((a, b) => a.name.localeCompare(b.name, "ko"));
+    $("libList_" + cat).innerHTML = items.length ? items.map((e) => `<li data-id="${e.id}" class="${libEdit[cat] === e.id ? "sel" : ""}">
+        <div class="li-main"><b>${esc(e.name)}</b><span class="small">${L.sum(e)}</span>${e.memo ? `<span class="small">${esc(e.memo)}</span>` : ""}</div>
+        <div class="row"><button type="button" class="btn sm" data-act="use">\uc2dc\ubbac\ub808\uc774\ud130\uc5d0 \uc801\uc6a9</button><button type="button" class="btn sm" data-act="edit">\uc218\uc815</button><button type="button" class="btn sm danger" data-act="del">\uc0ad\uc81c</button></div></li>`)
+.join("")
+      : `<li class="empty">\uc800\uc7a5\ub41c ${L.label} \uc0ac\uc591\uc774 \uc5c6\uc2b5\ub2c8\ub2e4. \uc544\ub798 \uc591\uc2dd\uc5d0 \uc774\ub984\uacfc \uc0ac\uc591\uc744 \ub123\uace0 \uc800\uc7a5\ud558\uc138\uc694.</li>`;
+    $("libList_" + cat).querySelectorAll("li[data-id]").forEach((li) => {
+      const id = li.dataset.id, e = libGet(cat, id);
+      li.querySelector('[data-act="use"]').addEventListener("click", () => { applyToSim(cat, e); markEdited(); syncInputs(); showView("sim"); render(); toast(`${L.label} '${e.name}'\uc744(\ub97c) \uc2dc\ubbac\ub808\uc774\ud130\uc5d0 \uc801\uc6a9\ud588\uc2b5\ub2c8\ub2e4.`); });
+      li.querySelector('[data-act="edit"]').addEventListener("click", () => { libEdit[cat] = id; fillLibForm(cat, e); $("libSave_" + cat).textContent = "\uc218\uc815 \uc800\uc7a5"; renderLib(); });
+      const del = li.querySelector('[data-act="del"]');
+      del.addEventListener("click", () => {
+        if (del.dataset.armed) {
+          library[cat] = library[cat].filter((x) => x.id !== id); if (cur[cat] === id) cur[cat] = null; if (libEdit[cat] === id) clearLibForm(cat);
+          saveL(); renderLib(); toast(`${L.label} '${e.name}'\uc744(\ub97c) \uc0ad\uc81c\ud588\uc2b5\ub2c8\ub2e4. \uc774 \uc774\ub984\uc744 \uc4f4 \uae30\ub85d\uc740 \uadf8\ub300\ub85c \ub0a8\uc2b5\ub2c8\ub2e4.`); return;
+        }
+        del.dataset.armed = "1"; del.textContent = "\uc0ad\uc81c \ud655\uc778";
+        setTimeout(() => { if (del.isConnected) { delete del.dataset.armed; del.textContent = "\uc0ad\uc81c"; } }, 3000);
+      });
+    });
+    $("pick_" + cat).innerHTML = libOptions(cat, "\uc9c1\uc811 \uc785\ub825");
+    $("f_" + cat + "Pick").innerHTML = libOptions(cat, "\uc120\ud0dd \uc548 \ud568");
+  });
+  syncPicks(); syncFormPicks();
+}
+function buildLibForms() {
+  CATS.forEach((cat) => {
+    const L = LIB[cat];
+    $("libForm_" + cat).innerHTML = `<div class="fgrid">` + L.fields.map(([k, label, type, o]) => {
+      const id = `lf_${cat}_${k}`, wide = k === "memo" || k === "name" ? " wide2" : "";
+      if (type === "select") return `<div class="fi"><label for="${id}">${label}</label><select id="${id}">${o.opts.map((v) => `<option${v === 100 ? " selected" : ""}>${v}</option>`).join("")}</select></div>`;
+      const attrs = type === "number" ? `step="${o.step}" min="${o.min}" max="${o.max}"` : `placeholder="${o.ph || ""}"`;
+      return `<div class="fi${wide}"><label for="${id}">${label}</label><input type="${type}" id="${id}" ${attrs}></div>`;
+    }).join("") + `</div>
+      <div class="row" style="margin-top:10px"><button type="submit" class="btn solid sm" id="libSave_${cat}">\uc800\uc7a5</button>
+      <button type="button" class="btn sm" id="libFromSim_${cat}">\uc2dc\ubbac\ub808\uc774\ud130 \ud604\uc7ac\uac12</button>
+      <button type="button" class="btn sm" id="libClear_${cat}">\ucd08\uae30\ud654</button></div>`;
+    $("libForm_" + cat).addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const o = readLibForm(cat);
+      if (!L.valid(o)) { toast(L.need); return; }
+      const dup = library[cat].find((e) => e.name === o.name && e.id !== libEdit[cat]);
+      if (dup) { toast(`\uac19\uc740 \uc774\ub984\uc758 ${L.label} \uc0ac\uc591\uc774 \uc788\uc2b5\ub2c8\ub2e4. \ub2e4\ub978 \uc774\ub984\uc744 \uc4f0\uac70\ub098 \ubaa9\ub85d\uc5d0\uc11c \uc218\uc815\ud558\uc138\uc694.`); return; }
+      if (libEdit[cat]) { const i = library[cat].findIndex((e) => e.id === libEdit[cat]); library[cat][i] = { ...library[cat][i], ...o }; toast(`${L.label} '${o.name}'\uc744(\ub97c) \uc218\uc815\ud588\uc2b5\ub2c8\ub2e4.`); }
+      else { library[cat].push({ id: cat + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), ...o }); toast(`${L.label} '${o.name}'\uc744(\ub97c) \uc800\uc7a5\ud588\uc2b5\ub2c8\ub2e4.`); }
+      saveL(); clearLibForm(cat); renderLib(); render();
+    });
+    $("libFromSim_" + cat).addEventListener("click", () => {
+      const o = {}; L.keys.forEach((k) => { o[k] = S[k]; }); o.name = $(`lf_${cat}_name`).value; o.memo = $(`lf_${cat}_memo`).value; fillLibForm(cat, o);
+    });
+    $("libClear_" + cat).addEventListener("click", () => clearLibForm(cat));
+  });
+}
+function readLibForm(cat) {
+  const o = {};
+  LIB[cat].fields.forEach(([k]) => {
+    const v = $(`lf_${cat}_${k}`).value;
+    if (LIBNUM.includes(k)) { const n = parseFloat(v); o[k] = isFinite(n) ? n : ""; } else o[k] = v.trim();
+  });
+  return o;
+}
+function fillLibForm(cat, o) { LIB[cat].fields.forEach(([k]) => { const el = $(`lf_${cat}_${k}`); el.value = blank(o[k]) ? (k === "C" ? "100" : "") : o[k]; }); }
+function clearLibForm(cat) { libEdit[cat] = null; fillLibForm(cat, {}); $("libSave_" + cat).textContent = "\uc800\uc7a5"; renderLib(); }
+CATS.forEach((cat) => {
+  $("pick_" + cat).addEventListener("change", (e) => {
+    const id = e.target.value;
+    if (!id) { cur[cat] = null; return; }
+    applyToSim(cat, libGet(cat, id)); markEdited(); syncInputs(); render();
+  });
+  $("f_" + cat + "Pick").addEventListener("change", (e) => {
+    const spec = libGet(cat, e.target.value); if (!spec) return;
+    LIB[cat].keys.forEach((k) => { const el = $("f_" + k); if (el) el.value = blank(spec[k]) ? (k === "sg" || k === "vovr" ? "" : el.value) : spec[k]; });
+    $("f_" + cat).value = spec.name; updatePred();
+  });
+});
+function mergeLibrary(lib) {
+  if (!lib) return 0;
+  let n = 0;
+  CATS.forEach((cat) => (lib[cat] || []).forEach((e) => {
+    if (!e || !e.name || library[cat].some((x) => x.id === e.id)) return;
+    const name = library[cat].some((x) => x.name === e.name) ? e.name + " (\uac00\uc838\uc634)" : e.name;
+    library[cat].push({ ...e, id: e.id || cat + Date.now().toString(36) + n, name }); n++;
+  }));
+  if (n) { saveL(); renderLib(); }
+  return n;
+}
+document.querySelectorAll(".subnav button").forEach((b) => b.addEventListener("click", () => $(b.dataset.go).scrollIntoView({ behavior: "smooth", block: "start" })));
+
+/* ---------- boot ---------- */
+buildLibForms();
+renderLib();
+buildAssume();
+syncInputs();
+fillForm({ date: today(), C: 100 });
+render();
+renderData();
+exampleExpect();
+if (location.hash === "#data") showView("data");
+
+;
+
+;window.__appReady = Date.now();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,839 @@
+{
+  "schema": 1,
+  "version": "2.4.0-alpha.7",
+  "updated": "2026-12-09",
+  "processes": [
+    {
+      "code": "BL",
+      "name": "Back Lap",
+      "order": 1,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas"
+      ]
+    },
+    {
+      "code": "SAW",
+      "name": "Wafer Saw",
+      "order": 2,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas"
+      ]
+    },
+    {
+      "code": "SMT",
+      "name": "MLCC SMT",
+      "order": 3,
+      "status": "active"
+    },
+    {
+      "code": "DA",
+      "name": "Die Attach",
+      "order": 4,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas"
+      ]
+    },
+    {
+      "code": "WB",
+      "name": "Wire Bonding",
+      "order": 5,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas"
+      ]
+    },
+    {
+      "code": "FCM",
+      "name": "Flip Chip Mount",
+      "order": 6,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas"
+      ]
+    },
+    {
+      "code": "UF",
+      "name": "Under Fill",
+      "order": 7,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas"
+      ]
+    },
+    {
+      "code": "C-MD",
+      "name": "Compression Mold",
+      "order": 8,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas"
+      ]
+    },
+    {
+      "code": "T-MD",
+      "name": "Transfer Mold",
+      "order": 9,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas"
+      ]
+    },
+    {
+      "code": "MK",
+      "name": "Marking",
+      "order": 10,
+      "status": "active"
+    },
+    {
+      "code": "SBA",
+      "name": "Solder Ball Attach",
+      "order": 11,
+      "status": "active"
+    },
+    {
+      "code": "SS",
+      "name": "Saw Sorter",
+      "order": 12,
+      "status": "active"
+    },
+    {
+      "code": "SHD",
+      "name": "EMI Shield",
+      "order": 13,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas"
+      ]
+    },
+    {
+      "code": "COM",
+      "name": "공통",
+      "order": 99,
+      "status": "active",
+      "common": true
+    }
+  ],
+  "groups": [
+    {
+      "code": "study",
+      "name": "스터디",
+      "order": 1
+    },
+    {
+      "code": "product",
+      "name": "제품 검토",
+      "order": 2
+    },
+    {
+      "code": "defect",
+      "name": "불량 분석",
+      "order": 3
+    },
+    {
+      "code": "make",
+      "name": "자료 작성",
+      "order": 4
+    },
+    {
+      "code": "ref",
+      "name": "참고자료",
+      "order": 5
+    }
+  ],
+  "menus": [
+    {
+      "code": "concept",
+      "name": "설비 구조도",
+      "order": 1,
+      "scope": "process",
+      "group": "study"
+    },
+    {
+      "code": "atlas",
+      "name": "공정 지식",
+      "order": 2,
+      "scope": "process",
+      "group": "study"
+    },
+    {
+      "code": "newcheck",
+      "name": "신제품 점검",
+      "order": 3,
+      "scope": "process",
+      "group": "product"
+    },
+    {
+      "code": "equipment",
+      "name": "설비정보",
+      "order": 4,
+      "scope": "process",
+      "group": "product"
+    },
+    {
+      "code": "report",
+      "name": "MTS Report",
+      "order": 5,
+      "scope": "process",
+      "group": "make"
+    },
+    {
+      "code": "defect",
+      "name": "불량 분석",
+      "order": 6,
+      "scope": "process",
+      "group": "defect"
+    },
+    {
+      "code": "commonality",
+      "name": "Commonality",
+      "order": 7,
+      "scope": "process",
+      "group": "make"
+    },
+    {
+      "code": "ref",
+      "name": "참고자료",
+      "order": 8,
+      "scope": "process",
+      "group": "ref"
+    },
+    {
+      "code": "tools",
+      "name": "설비 도구",
+      "order": 9,
+      "scope": "process",
+      "group": "product"
+    },
+    {
+      "code": "product",
+      "name": "제품정보",
+      "order": 1,
+      "scope": "common"
+    },
+    {
+      "code": "standard",
+      "name": "표준정보",
+      "order": 2,
+      "scope": "common"
+    },
+    {
+      "code": "sop",
+      "name": "SOP",
+      "order": 3,
+      "scope": "common"
+    },
+    {
+      "code": "term",
+      "name": "용어 사전",
+      "order": 4,
+      "scope": "common"
+    },
+    {
+      "code": "refs",
+      "name": "문헌",
+      "order": 5,
+      "scope": "common"
+    }
+  ],
+  "cells": [
+    {
+      "process": "SMT",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/smt/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "MK",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/mk/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "SBA",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/sba/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "SS",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/ss/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "SMT",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "MK",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 · 이론 · 관계도"
+    },
+    {
+      "process": "SBA",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 · 이론 · 관계도"
+    },
+    {
+      "process": "SS",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 · 이론 · 관계도"
+    },
+    {
+      "process": "SMT",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "MK",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서"
+    },
+    {
+      "process": "SBA",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서"
+    },
+    {
+      "process": "SS",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서"
+    },
+    {
+      "process": "SBA",
+      "menu": "report",
+      "kind": "app",
+      "path": "apps/sba/mts-report.html",
+      "status": "active",
+      "desc": "입력 → 분포 판정 · Ppk · Cpm → 리포트(PNG · PPT) · DB 누적"
+    },
+    {
+      "process": "SS",
+      "menu": "report",
+      "kind": "app",
+      "path": "apps/ss/mts-report.html",
+      "status": "active",
+      "desc": "입력 → 분포 판정 · Ppk · Cpm → 리포트(PNG · PPT) · DB 누적"
+    },
+    {
+      "process": "MK",
+      "menu": "report",
+      "kind": "app",
+      "path": "apps/mk/mts-report.html",
+      "status": "active",
+      "desc": "입력 → 분포 판정 · Ppk · Cpm → 리포트(PNG · PPT) · DB 누적"
+    },
+    {
+      "process": "SBA",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/sba/short-ri.html",
+      "status": "active",
+      "label": "Short RI",
+      "desc": "볼 브리지(Short) 위험 지수 · 원본 v0.2.1"
+    },
+    {
+      "process": "SBA",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/sba/ball-height.html",
+      "status": "active",
+      "label": "볼 높이 (볼 형상 시뮬레이터)",
+      "desc": "Reflow 후 Ball Height·D_Max·Gap · 원본 v0.3"
+    },
+    {
+      "process": "SS",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/ss/blade.html",
+      "status": "active",
+      "label": "Blade RI (Blade 선정)",
+      "desc": "블레이드 마모 위험 지수·추천 · 원본 v0.4"
+    },
+    {
+      "process": "SBA",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/sba/tools.html#contact",
+      "status": "active",
+      "label": "Contact Map",
+      "desc": "공정마다 패키지의 어느 면이 무엇에 닿는지 (Ball면 · EMC면)"
+    },
+    {
+      "process": "SBA",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/sba/tools.html#images",
+      "status": "active",
+      "label": "설비 이미지",
+      "desc": "PPT에 붙일 설비 · 공정 그림"
+    },
+    {
+      "process": "SMT",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/smt/tools.html#contact",
+      "status": "active",
+      "label": "Contact Map",
+      "desc": "공정마다 부품의 어느 면이 무엇에 닿는지"
+    },
+    {
+      "process": "SMT",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/smt/tools.html#images",
+      "status": "active",
+      "label": "설비 이미지",
+      "desc": "PPT에 붙일 설비 · 공정 그림"
+    },
+    {
+      "process": "SS",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/ss/tools.html#contact",
+      "status": "active",
+      "label": "Contact Map",
+      "desc": "공정마다 패키지의 어느 면이 무엇에 닿는지 (BTM · TOP · SIDE · X)"
+    },
+    {
+      "process": "SS",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/ss/tools.html#detail",
+      "status": "active",
+      "label": "Saw 상세",
+      "desc": "블레이드 · 절단부 상세"
+    },
+    {
+      "process": "SS",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/ss/tools.html#handling",
+      "status": "active",
+      "label": "Unit 핸들링",
+      "desc": "절단 뒤 Unit 이송 · 뒤집기 · 분류"
+    },
+    {
+      "process": "SS",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/ss/tools.html#images",
+      "status": "active",
+      "label": "설비 이미지",
+      "desc": "PPT에 붙일 설비 · 공정 그림"
+    },
+    {
+      "process": "MK",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/mk/tools.html#laser",
+      "status": "active",
+      "label": "Laser 조건",
+      "desc": "출력 · 주파수 · 속도 → 펄스 에너지 · 겹침"
+    },
+    {
+      "process": "*",
+      "menu": "commonality",
+      "kind": "doc",
+      "folder": "data/checklists",
+      "status": "active"
+    },
+    {
+      "process": "*",
+      "menu": "equipment",
+      "kind": "data",
+      "type": "equipment",
+      "status": "active"
+    },
+    {
+      "process": "*",
+      "menu": "ref",
+      "kind": "ref",
+      "status": "active",
+      "desc": "이 공정의 표준정보 · SOP · 문헌 (공통 글 포함)"
+    },
+    {
+      "process": "COM",
+      "menu": "product",
+      "kind": "data",
+      "type": "product",
+      "status": "active"
+    },
+    {
+      "process": "COM",
+      "menu": "standard",
+      "kind": "doc",
+      "folder": "data/standards",
+      "status": "active",
+      "label": "표준정보 게시판"
+    },
+    {
+      "process": "COM",
+      "menu": "standard",
+      "kind": "data",
+      "type": "standard",
+      "status": "active",
+      "label": "표 (CSV)"
+    },
+    {
+      "process": "COM",
+      "menu": "sop",
+      "kind": "doc",
+      "folder": "data/sop",
+      "status": "active"
+    },
+    {
+      "process": "COM",
+      "menu": "term",
+      "kind": "know",
+      "status": "active",
+      "desc": "세 공정 합본"
+    },
+    {
+      "process": "COM",
+      "menu": "refs",
+      "kind": "know",
+      "status": "active",
+      "desc": "공정 지식의 근거 문헌"
+    },
+    {
+      "process": "BL",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/bl/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "BL",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "BL",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "C-MD",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/c-md/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "C-MD",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "C-MD",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "DA",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/da/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "DA",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "DA",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "FCM",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/fcm/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "FCM",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "FCM",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "SAW",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/saw/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "SAW",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "SAW",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "SHD",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/shd/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "SHD",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "SHD",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "T-MD",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/t-md/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "T-MD",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전, C-MD 와 같은 공통 지식은 C-MD 링크)"
+    },
+    {
+      "process": "T-MD",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "UF",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/uf/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "UF",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "UF",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "WB",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/wb/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "WB",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "WB",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "SBA",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/sba/lab.html?m=newcheck#apps/A",
+      "status": "active",
+      "label": "볼 형상 · 브릿지 마진",
+      "desc": "볼 크기 · 피치 · SRO로 리플로우 후 형상과 이웃 볼 간격 · 개념 앱 A"
+    },
+    {
+      "process": "SBA",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/sba/lab.html?m=newcheck#apps/C",
+      "status": "active",
+      "label": "리플로우 프로파일",
+      "desc": "프로파일 구간(예열 · 소크 · 피크 · TAL)과 영향 · 개념 앱 C"
+    },
+    {
+      "process": "MK",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/mk/lab.html?m=newcheck#apps/LM-1",
+      "status": "active",
+      "label": "깊이 예산 · 몰드갭 마진",
+      "desc": "마킹 깊이와 몰드 위 여유 계산 · 개념 앱 LM-1"
+    },
+    {
+      "process": "MK",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/mk/lab.html?m=newcheck#apps/LM-2",
+      "status": "active",
+      "label": "warpage → defocus 지도",
+      "desc": "휨이 초점 이탈로 바뀌는 지도 · 개념 앱 LM-2"
+    },
+    {
+      "process": "MK",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/mk/lab.html?m=newcheck#apps/LM-6",
+      "status": "active",
+      "label": "펄스 · 겹침 계산",
+      "desc": "주파수 · 속도 · 스폿으로 펄스 겹침률 · 개념 앱 LM-6"
+    },
+    {
+      "process": "MK",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/mk/lab.html?m=newcheck#apps/LM-11",
+      "status": "active",
+      "label": "조건 환산 · 설비 간 이전",
+      "desc": "다른 설비로 조건을 옮길 때 환산 · 개념 앱 LM-11"
+    },
+    {
+      "process": "MK",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/mk/lab.html?m=newcheck#apps/CL-1",
+      "status": "active",
+      "label": "신규 EMC · 신제품 도입 체크리스트",
+      "desc": "새 EMC · 제품을 받을 때 확인 순서 · 개념 앱 CL-1"
+    },
+    {
+      "process": "MK",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/mk/lab.html?m=newcheck#apps/CL-2",
+      "status": "active",
+      "label": "설비 간 recipe 이전 체크리스트",
+      "desc": "recipe를 옮길 때 확인 순서 · 개념 앱 CL-2"
+    },
+    {
+      "process": "SS",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/ss/lab.html?m=newcheck#apps/a1",
+      "status": "active",
+      "label": "블레이드 코드 해독기",
+      "desc": "업체 코드 → mesh · 입도 · 집중도 · 개념 앱 a1"
+    },
+    {
+      "process": "SS",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/ss/lab.html?m=newcheck#apps/a3",
+      "status": "active",
+      "label": "상호작용 지도 (Risk Index)",
+      "desc": "블레이드 × 제품 궁합과 공정 창 · 개념 앱 a3"
+    },
+    {
+      "process": "SS",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/ss/lab.html?m=newcheck#apps/a5",
+      "status": "active",
+      "label": "필러 환산 · 크기비 지도",
+      "desc": "EMC 필러 vol% · wt% · 크기비 · 개념 앱 a5"
+    },
+    {
+      "process": "SS",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/ss/lab.html?m=newcheck#apps/a8",
+      "status": "active",
+      "label": "형상 · 수명",
+      "desc": "노출 · 마모 한계와 교체 기준 · 개념 앱 a8"
+    },
+    {
+      "process": "SS",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/ss/lab.html?m=newcheck#apps/a11",
+      "status": "active",
+      "label": "방식 선택",
+      "desc": "블레이드 · 레이저 · 워터젯 · 펀치 비교 · 개념 앱 a11"
+    }
+  ]
+}
