@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2.4.0-alpha.7",
+  "version": "2.4.0-alpha.15",
   "updated": "2026-12-09",
   "processes": [
     {
@@ -10,7 +10,8 @@
       "status": "active",
       "only": [
         "concept",
-        "atlas"
+        "atlas",
+        "material"
       ]
     },
     {
@@ -20,7 +21,8 @@
       "status": "active",
       "only": [
         "concept",
-        "atlas"
+        "atlas",
+        "material"
       ]
     },
     {
@@ -36,7 +38,8 @@
       "status": "active",
       "only": [
         "concept",
-        "atlas"
+        "atlas",
+        "material"
       ]
     },
     {
@@ -46,7 +49,8 @@
       "status": "active",
       "only": [
         "concept",
-        "atlas"
+        "atlas",
+        "material"
       ]
     },
     {
@@ -56,7 +60,8 @@
       "status": "active",
       "only": [
         "concept",
-        "atlas"
+        "atlas",
+        "material"
       ]
     },
     {
@@ -66,7 +71,8 @@
       "status": "active",
       "only": [
         "concept",
-        "atlas"
+        "atlas",
+        "material"
       ]
     },
     {
@@ -76,7 +82,8 @@
       "status": "active",
       "only": [
         "concept",
-        "atlas"
+        "atlas",
+        "material"
       ]
     },
     {
@@ -86,35 +93,37 @@
       "status": "active",
       "only": [
         "concept",
-        "atlas"
+        "atlas",
+        "material"
       ]
     },
     {
       "code": "MK",
       "name": "Marking",
-      "order": 10,
+      "order": 11,
       "status": "active"
     },
     {
       "code": "SBA",
       "name": "Solder Ball Attach",
-      "order": 11,
+      "order": 12,
       "status": "active"
     },
     {
       "code": "SS",
       "name": "Saw Sorter",
-      "order": 12,
+      "order": 13,
       "status": "active"
     },
     {
       "code": "SHD",
       "name": "EMI Shield",
-      "order": 13,
+      "order": 10,
       "status": "active",
       "only": [
         "concept",
-        "atlas"
+        "atlas",
+        "material"
       ]
     },
     {
@@ -127,45 +136,55 @@
   ],
   "groups": [
     {
-      "code": "study",
-      "name": "스터디",
+      "code": "process",
+      "name": "Process",
       "order": 1
     },
     {
-      "code": "product",
-      "name": "제품 검토",
+      "code": "equip",
+      "name": "Equipment",
       "order": 2
     },
     {
-      "code": "defect",
-      "name": "불량 분석",
+      "code": "product",
+      "name": "Product",
       "order": 3
     },
     {
-      "code": "make",
-      "name": "자료 작성",
+      "code": "material",
+      "name": "Material",
       "order": 4
     },
     {
-      "code": "ref",
-      "name": "참고자료",
+      "code": "data",
+      "name": "Data Analysis",
       "order": 5
+    },
+    {
+      "code": "defect",
+      "name": "Failure Analysis",
+      "order": 6
+    },
+    {
+      "code": "ref",
+      "name": "Reference",
+      "order": 7
     }
   ],
   "menus": [
     {
       "code": "concept",
-      "name": "설비 구조도",
+      "name": "공정 상세",
       "order": 1,
       "scope": "process",
-      "group": "study"
+      "group": "process"
     },
     {
       "code": "atlas",
-      "name": "공정 지식",
+      "name": "원리 메커니즘",
       "order": 2,
       "scope": "process",
-      "group": "study"
+      "group": "process"
     },
     {
       "code": "newcheck",
@@ -176,17 +195,17 @@
     },
     {
       "code": "equipment",
-      "name": "설비정보",
+      "name": "설비",
       "order": 4,
       "scope": "process",
-      "group": "product"
+      "group": "equip"
     },
     {
       "code": "report",
       "name": "MTS Report",
       "order": 5,
       "scope": "process",
-      "group": "make"
+      "group": "data"
     },
     {
       "code": "defect",
@@ -200,7 +219,7 @@
       "name": "Commonality",
       "order": 7,
       "scope": "process",
-      "group": "make"
+      "group": "defect"
     },
     {
       "code": "ref",
@@ -211,10 +230,37 @@
     },
     {
       "code": "tools",
-      "name": "설비 도구",
+      "name": "Tool",
       "order": 9,
       "scope": "process",
-      "group": "product"
+      "group": "equip"
+    },
+    {
+      "code": "material",
+      "name": "소재",
+      "order": 10,
+      "scope": "process",
+      "group": "material"
+    },
+    {
+      "code": "warp",
+      "name": "Expanding / Warpage",
+      "order": 11,
+      "scope": "process",
+      "group": "data",
+      "procs": [
+        "SBA"
+      ]
+    },
+    {
+      "code": "dbana",
+      "name": "DB 분석",
+      "order": 12,
+      "scope": "process",
+      "group": "data",
+      "procs": [
+        "SBA"
+      ]
     },
     {
       "code": "product",
@@ -244,6 +290,12 @@
       "code": "refs",
       "name": "문헌",
       "order": 5,
+      "scope": "common"
+    },
+    {
+      "code": "util",
+      "name": "Utilities",
+      "order": 6,
       "scope": "common"
     }
   ],
@@ -396,8 +448,17 @@
       "process": "SBA",
       "menu": "tools",
       "kind": "app",
-      "path": "apps/sba/tools.html#images",
+      "path": "apps/sba/ball-mount.html",
       "status": "active",
+      "label": "Ball Mount Type",
+      "desc": "1Up-1Step · 1Up-2Step · 2Up-2Step 방식 비교 · 조건 시뮬레이터 · 정렬 오차 계산"
+    },
+    {
+      "process": "SBA",
+      "menu": "equipment",
+      "kind": "app",
+      "path": "apps/sba/tools.html#images",
+      "status": "preparing",
       "label": "설비 이미지",
       "desc": "PPT에 붙일 설비 · 공정 그림"
     },
@@ -412,10 +473,10 @@
     },
     {
       "process": "SMT",
-      "menu": "tools",
+      "menu": "equipment",
       "kind": "app",
       "path": "apps/smt/tools.html#images",
-      "status": "active",
+      "status": "preparing",
       "label": "설비 이미지",
       "desc": "PPT에 붙일 설비 · 공정 그림"
     },
@@ -430,7 +491,7 @@
     },
     {
       "process": "SS",
-      "menu": "tools",
+      "menu": "equipment",
       "kind": "app",
       "path": "apps/ss/tools.html#detail",
       "status": "active",
@@ -439,7 +500,7 @@
     },
     {
       "process": "SS",
-      "menu": "tools",
+      "menu": "equipment",
       "kind": "app",
       "path": "apps/ss/tools.html#handling",
       "status": "active",
@@ -448,10 +509,10 @@
     },
     {
       "process": "SS",
-      "menu": "tools",
+      "menu": "equipment",
       "kind": "app",
       "path": "apps/ss/tools.html#images",
-      "status": "active",
+      "status": "preparing",
       "label": "설비 이미지",
       "desc": "PPT에 붙일 설비 · 공정 그림"
     },
@@ -470,6 +531,62 @@
       "kind": "doc",
       "folder": "data/checklists",
       "status": "active"
+    },
+    {
+      "process": "SBA",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "SMT",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "MK",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "SS",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "SBA",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "Ball · Flux · Pad 표면처리 · IMC"
+    },
+    {
+      "process": "SMT",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "Paste · MLCC · 기판 소재"
+    },
+    {
+      "process": "MK",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "EMC 소재"
+    },
+    {
+      "process": "SS",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "블레이드 · EMC · 기판 · die/DAF · 부자재"
     },
     {
       "process": "*",
@@ -530,6 +647,13 @@
       "desc": "공정 지식의 근거 문헌"
     },
     {
+      "process": "COM",
+      "menu": "util",
+      "kind": "util",
+      "status": "active",
+      "desc": "계산기 · 단위 환산 · 셔틀버스"
+    },
+    {
       "process": "BL",
       "menu": "concept",
       "kind": "app",
@@ -542,6 +666,13 @@
       "kind": "know",
       "status": "active",
       "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "BL",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "웨이퍼 · 소모품 (공정 지식의 소재 분류)"
     },
     {
       "process": "BL",
@@ -566,6 +697,13 @@
     },
     {
       "process": "C-MD",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "소재 (공정 지식의 소재 분류)"
+    },
+    {
+      "process": "C-MD",
       "menu": "defect",
       "kind": "know",
       "status": "active",
@@ -584,6 +722,13 @@
       "kind": "know",
       "status": "active",
       "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "DA",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "접착 재료 · 다이/기판/테이프 (공정 지식의 소재 분류)"
     },
     {
       "process": "DA",
@@ -608,6 +753,13 @@
     },
     {
       "process": "FCM",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "칩/범프 · 기판/재료 (공정 지식의 소재 분류)"
+    },
+    {
+      "process": "FCM",
       "menu": "defect",
       "kind": "know",
       "status": "active",
@@ -626,6 +778,13 @@
       "kind": "know",
       "status": "active",
       "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "SAW",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "웨이퍼 · Tape · Blade · 물/보호막 (공정 지식의 소재 분류)"
     },
     {
       "process": "SAW",
@@ -650,6 +809,13 @@
     },
     {
       "process": "SHD",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "재료 · 소모품 (공정 지식의 소재 분류)"
+    },
+    {
+      "process": "SHD",
       "menu": "defect",
       "kind": "know",
       "status": "active",
@@ -668,6 +834,13 @@
       "kind": "know",
       "status": "active",
       "desc": "지도 · 항목 (공개 자료 조사 · 검토 전, C-MD 와 같은 공통 지식은 C-MD 링크)"
+    },
+    {
+      "process": "T-MD",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "소재 (공정 지식의 소재 분류)"
     },
     {
       "process": "T-MD",
@@ -692,6 +865,13 @@
     },
     {
       "process": "UF",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "소재 (공정 지식의 소재 분류)"
+    },
+    {
+      "process": "UF",
       "menu": "defect",
       "kind": "know",
       "status": "active",
@@ -713,6 +893,13 @@
     },
     {
       "process": "WB",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "와이어 · 패드/리드 · 소모품 (공정 지식의 소재 분류)"
+    },
+    {
+      "process": "WB",
       "menu": "defect",
       "kind": "know",
       "status": "active",
@@ -731,10 +918,28 @@
       "process": "SBA",
       "menu": "newcheck",
       "kind": "app",
-      "path": "apps/sba/lab.html?m=newcheck#apps/C",
+      "path": "apps/sba/lab.html?m=newcheck#apps/H",
       "status": "active",
-      "label": "리플로우 프로파일",
-      "desc": "프로파일 구간(예열 · 소크 · 피크 · TAL)과 영향 · 개념 앱 C"
+      "label": "패드 노출 지도",
+      "desc": "볼 위치 오차 · 크기로 패드 노출 위험 지도 · 개념 앱 H"
+    },
+    {
+      "process": "SBA",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/sba/lab.html?m=newcheck#apps/B",
+      "status": "active",
+      "label": "스케일 슬라이더",
+      "desc": "nm ~ mm 길이 스케일에서 현상 보기 · 개념 앱 B"
+    },
+    {
+      "process": "SBA",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/sba/lab.html?m=newcheck#apps/F",
+      "status": "active",
+      "label": "Bond 수",
+      "desc": "중력 · 표면장력 비로 볼 거동 이해 · 개념 앱 F"
     },
     {
       "process": "MK",
@@ -807,15 +1012,6 @@
       "status": "active",
       "label": "상호작용 지도 (Risk Index)",
       "desc": "블레이드 × 제품 궁합과 공정 창 · 개념 앱 a3"
-    },
-    {
-      "process": "SS",
-      "menu": "newcheck",
-      "kind": "app",
-      "path": "apps/ss/lab.html?m=newcheck#apps/a5",
-      "status": "active",
-      "label": "필러 환산 · 크기비 지도",
-      "desc": "EMC 필러 vol% · wt% · 크기비 · 개념 앱 a5"
     },
     {
       "process": "SS",

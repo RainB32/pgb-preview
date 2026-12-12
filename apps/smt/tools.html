@@ -13,48 +13,53 @@
 .pgb-hdr { display: block; margin: 0; padding: 0; background: var(--pgbh-top); color: var(--pgbh-topink); border-bottom: 1px solid var(--pgbh-line);
   font: 13px/1.2 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; position: relative; z-index: 2147483000; box-sizing: border-box; }
 .pgb-hdr *, .pgb-hdr *::before { box-sizing: border-box; }
-.pgb-hdr .pgb-row { display: flex; align-items: center; gap: 10px; padding: 8px 14px; min-height: 50px; }
-.pgb-hdr .pgb-btn, .pgb-hdr button { all: unset; cursor: pointer; border: 1px solid var(--pgbh-line); border-radius: 6px; padding: 5px 11px;
+.pgb-hdr .pgb-row { display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 52px; }
+.pgb-hdr .pgb-btn, .pgb-hdr button { all: unset; cursor: pointer; border: 1px solid var(--pgbh-line); border-radius: 6px; padding: 4px 11px;
   background: var(--pgbh-card); color: var(--pgbh-ink); font-size: 13px; white-space: nowrap; }
 .pgb-hdr .pgb-btn:hover, .pgb-hdr button:hover { border-color: var(--pgbh-accent); color: var(--pgbh-accent); }
-.pgb-hdr .pgb-menu { padding: 4px 10px; font-size: 16px; }
-.pgb-hdr .pgb-menu.on { background: var(--pgbh-accent); color: var(--pgbh-accent-ink); border-color: var(--pgbh-accent); }
+.pgb-hdr .pgb-lk { all: unset; cursor: pointer; color: var(--pgbh-muted); font-size: 13px; white-space: nowrap; }
+.pgb-hdr .pgb-lk:hover { color: var(--pgbh-accent); text-decoration: underline; }
 .pgb-hdr .pgb-brand { all: unset; cursor: pointer; font-weight: 700; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; color: var(--pgbh-topink); }
 .pgb-hdr .pgb-brand:hover { text-decoration: underline; }
 .pgb-hdr .pgb-gv { color: var(--pgbh-muted); font-size: 12px; white-space: nowrap; }
-.pgb-hdr .pgb-q { all: unset; box-sizing: border-box; flex: 1; max-width: 290px; min-width: 120px; padding: 6px 10px; border: 1px solid var(--pgbh-line);
-  border-radius: 6px; background: var(--pgbh-bg); color: var(--pgbh-ink); font-size: 14px; }
+.pgb-hdr .pgb-q { all: unset; box-sizing: border-box; flex: 1; max-width: 260px; min-width: 120px; padding: 5px 10px; border: 1px solid var(--pgbh-line);
+  border-radius: 6px; background: var(--pgbh-bg); color: var(--pgbh-ink); font-size: 13px; }
 .pgb-hdr .pgb-sp { flex: 1; }
-.pgb-hdr .pgb-user { color: var(--pgbh-muted); white-space: nowrap; }
-.pgb-hdr .pgb-crumb { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 3px 14px; min-height: 38px;
-  border-top: 1px solid var(--pgbh-line); background: var(--pgbh-bg); color: var(--pgbh-muted); }
-.pgb-hdr .pgb-back { padding: 2px 9px; font-size: 14px; }
-.pgb-hdr .pgb-trail { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+.pgb-hdr .pgb-user { color: var(--pgbh-muted); white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+.pgb-hdr .pgb-logo { all: unset; cursor: pointer; display: inline-flex; align-items: center; height: 30px; padding: 0 8px; border-radius: 6px; background: var(--pgbh-accent); color: var(--pgbh-accent-ink); font-weight: 800; font-size: 13px; letter-spacing: .02em; }
+.pgb-hdr button.pgb-back { border: 0; background: none; color: var(--pgbh-muted); padding: 2px 4px; font-size: 15px; }
+.pgb-hdr button.pgb-back:hover { color: var(--pgbh-accent); }
+.pgb-hdr .pgb-crumb { display: flex; min-width: 0; overflow: hidden; }
+.pgb-hdr .pgb-trail { display: flex; gap: 6px; align-items: center; white-space: nowrap; min-width: 0; overflow: hidden; color: var(--pgbh-muted); }
 .pgb-hdr .pgb-c { all: unset; cursor: pointer; color: var(--pgbh-accent); }
 .pgb-hdr .pgb-c:hover { text-decoration: underline; }
 .pgb-hdr .pgb-c:empty, .pgb-hdr .pgb-c:empty + .pgb-gt { display: none; }
 .pgb-hdr .pgb-gt { font-style: normal; color: var(--pgbh-muted); }
-.pgb-hdr .pgb-path { color: var(--pgbh-ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
+.pgb-hdr .pgb-path { color: var(--pgbh-ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 30vw; }
 .pgb-hdr .pgb-path::before { content: "\203A  "; color: var(--pgbh-muted); font-weight: 400; }
 .pgb-hdr .pgb-path:empty { display: none; }
-.pgb-hdr .pgb-sub { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--pgbh-line); }
-.pgb-hdr .pgb-sub:empty { display: none; }
+/* 2줄: [공정 ▾] · 묶음 탭 · ★ (허브 .navrow 와 같은 모양) */
+.pgb-hdr .pgb-nav { display: flex; align-items: center; gap: 8px; padding: 0 14px; height: 42px; border-top: 1px solid var(--pgbh-line); background: var(--pgbh-bg); position: relative; }
+.pgb-hdr .pgb-proc { font-weight: 700; }
+.pgb-hdr .pgb-proc.on { background: var(--pgbh-accent); color: var(--pgbh-accent-ink); border-color: var(--pgbh-accent); }
+.pgb-hdr .pgb-tabs { display: flex; gap: 4px; align-items: center; overflow-x: auto; min-width: 0; }
+.pgb-hdr .pgb-tab { all: unset; cursor: pointer; padding: 5px 12px; border: 1px solid transparent; border-radius: 6px; color: var(--pgbh-ink); font-size: 13px; white-space: nowrap; }
+.pgb-hdr .pgb-tab:hover { border-color: var(--pgbh-line); background: var(--pgbh-card); }
+.pgb-hdr .pgb-tab.on { background: var(--pgbh-accent); color: var(--pgbh-accent-ink); }
+.pgb-hdr .pgb-pop { position: absolute; left: 14px; top: 100%; display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 4px; padding: 8px;
+  background: var(--pgbh-card); border: 1px solid var(--pgbh-line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.18); z-index: 2147483001; }
+.pgb-hdr .pgb-pop[hidden] { display: none; }
+.pgb-hdr .pgb-pi { all: unset; cursor: pointer; display: block; padding: 6px 10px; border-radius: 6px; color: var(--pgbh-ink); font-size: 13px; }
+.pgb-hdr .pgb-pi small { display: block; color: var(--pgbh-muted); font-size: 12px; }
+.pgb-hdr .pgb-pi:hover { background: var(--pgbh-bg); color: var(--pgbh-accent); }
+.pgb-hdr .pgb-pi.on { box-shadow: inset 3px 0 0 var(--pgbh-accent); background: var(--pgbh-bg); }
+/* 3줄 (앱 안): 앱 탭 · 앱 버튼 */
+.pgb-hdr .pgb-app { display: flex; gap: 8px; align-items: center; padding: 0 14px; min-height: 40px; border-top: 1px solid var(--pgbh-line); background: var(--pgbh-card); }
+.pgb-hdr .pgb-app[hidden] { display: none; }
+.pgb-hdr .pgb-sub { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
 .pgb-hdr .pgb-sub nav.tabs { flex: none; }
-.pgb-hdr .pgb-tools { display: flex; gap: 6px; align-items: center; }
-.pgb-hdr .pgb-v { color: var(--pgbh-muted); font-size: 12px; white-space: nowrap; }
-/* ☰ 왼쪽 메뉴 (허브 왼쪽 메뉴와 같은 내용) */
-.pgb-drawer { position: absolute; left: 0; top: 100%; width: 250px; max-height: calc(100vh - 60px); overflow: auto; background: var(--pgbh-card);
-  border: 1px solid var(--pgbh-line); border-left: 0; box-shadow: 4px 8px 24px rgba(0,0,0,.18); padding: 8px 0; z-index: 2147483001; }
-.pgb-drawer[hidden] { display: none; }
-.pgb-drawer .pgb-di { all: unset; cursor: pointer; display: block; padding: 8px 16px; color: var(--pgbh-ink); font-size: 14px; }
-.pgb-drawer .pgb-di small { display: block; color: var(--pgbh-muted); font-size: 11px; }
-.pgb-drawer .pgb-di.sm { padding: 6px 16px; font-size: 13px; }
-.pgb-drawer .pgb-di:hover, .pgb-drawer .pgb-tab:hover { background: var(--pgbh-bg); color: var(--pgbh-accent); }
-.pgb-drawer .pgb-di.on { background: var(--pgbh-bg); box-shadow: inset 3px 0 0 var(--pgbh-accent); }
-.pgb-drawer .pgb-dcap { color: var(--pgbh-muted); font-size: 11px; padding: 10px 16px 2px; border-top: 1px solid var(--pgbh-line); margin-top: 6px; }
-.pgb-drawer .pgb-tabs { display: flex; flex-direction: column; padding: 2px 0 6px; background: var(--pgbh-bg); }
-.pgb-drawer .pgb-tab { all: unset; cursor: pointer; display: block; padding: 5px 16px 5px 30px; color: var(--pgbh-muted); font-size: 13px; }
-.pgb-drawer .pgb-tab.on { color: var(--pgbh-accent); font-weight: 700; }
+.pgb-hdr .pgb-tools { display: flex; gap: 8px; align-items: center; }
+@media (max-width: 1000px) { .pgb-hdr .pgb-user, .pgb-hdr .pgb-gv { display: none; } .pgb-hdr .pgb-pop { grid-template-columns: repeat(2, minmax(120px, 1fr)); } }
 /* 관계도·실험실 보기 (atlas-mode.js): 경로 줄 안의 알약 */
 .pgb-hdr .pgb-views { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
 .pgb-hdr .pgb-views button { border-radius: 999px; padding: 3px 11px; }
@@ -76,6 +81,30 @@
 [data-pgb-skin=concept] .pgb-tools #btnSet svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 [data-pgb-skin=concept] #app { height: calc(100% - var(--pgbh-h, 76px)) !important; }
 [data-pgb-skin=concept] body { background: var(--bg); }
+
+/* ★ 즐겨찾기 펼침 · ☆ (허브와 같은 모양, BK 2026-12-12) */
+.pgb-hdr .pgb-fw { position: relative; }
+.pgb-hdr .pgb-favpop { left: auto; right: 0; top: calc(100% + 4px); display: block; width: 320px; max-height: 70vh; overflow: auto; }
+.pgb-hdr .pgb-fcap { display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 2px; border-top: 1px solid var(--pgbh-line); margin-top: 4px; }
+.pgb-hdr .pgb-fcap:first-child { border-top: 0; margin-top: 0; }
+.pgb-hdr .pgb-fi { all: unset; cursor: pointer; display: block; padding: 4px 8px; border-radius: 6px; color: var(--pgbh-ink); font-size: 13px; }
+.pgb-hdr .pgb-fi:hover { background: var(--pgbh-bg); color: var(--pgbh-accent); }
+.pgb-hdr .pgb-fnone { margin: 2px 8px 6px; color: var(--pgbh-muted); font-size: 12px; }
+.pgb-hdr button.pgb-star { border: 0; background: none; padding: 0 4px; font-size: 17px; color: var(--pgbh-muted); }
+.pgb-hdr button.pgb-star.on { color: #e0a800; }
+/* 본문 머리 · 같은 묶음 메뉴 한 줄 (alpha.15, 허브 #phead · #stabs 와 같은 모양) */
+.pgb-hdr .pgb-user { all: unset; cursor: pointer; border: 1px solid var(--pgbh-line); border-radius: 6px; padding: 3px 9px; font-size: 12px; color: var(--pgbh-muted); white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.pgb-hdr .pgb-user:hover { color: var(--pgbh-accent); border-color: var(--pgbh-accent); }
+.pgb-hdr .pgb-head { display: flex; align-items: center; gap: 8px; padding: 8px 14px 4px; background: var(--pgbh-bg); border-top: 1px solid var(--pgbh-line); }
+.pgb-hdr .pgb-title { margin: 0; font-size: 17px; font-weight: 700; color: var(--pgbh-ink); white-space: nowrap; }
+.pgb-hdr .pgb-head .pgb-crumb { margin-left: auto; font-size: 12px; }
+.pgb-hdr .pgb-head .pgb-path::before { content: "\203A  "; }
+.pgb-hdr .pgb-sibs { display: flex; gap: 6px; flex-wrap: wrap; padding: 2px 14px 8px; background: var(--pgbh-bg); }
+.pgb-hdr .pgb-sib { all: unset; cursor: pointer; padding: 3px 12px; border: 1px solid var(--pgbh-line); border-radius: 999px; background: var(--pgbh-card); color: var(--pgbh-ink); font-size: 13px; white-space: nowrap; }
+.pgb-hdr .pgb-sib:hover { border-color: var(--pgbh-accent); color: var(--pgbh-accent); }
+.pgb-hdr .pgb-sib.on { background: var(--pgbh-accent); color: var(--pgbh-accent-ink); border-color: var(--pgbh-accent); }
+.pgb-hdr .pgb-sib.off { color: var(--pgbh-muted); }
+.pgb-hdr .pgb-fsub { padding: 4px 8px 0; color: var(--pgbh-muted); font-size: 11px; }
 
 /* VOICE work · 교육용 설비 콘솔
    IDEA 라인을 내려다보는 설비 HMI 관제 화면
@@ -542,31 +571,31 @@ a.tab{text-decoration:none}
 </style>
 <script>
 (function () {
-  var shown = false, EXP = { n: 787813, c: 1024, h: '34d39ced9866a4fb198ee55e70dab80aa01b3999de6679482311ff2ce6bcf1d0dd8a817d807d835df5a607eb4d1943790372a547769b9cb0cdfc129eeafec50b60d8527896af2be7b729a83a3e529b90bc616934402e0bd9d7f93a64dcf858ca3dc6f79a6944cc07855b6e48e6e624965bb2dd6ba44ced589b84f4c4a550aa47' +
-    '172939432fb34e0a8b4351fddd15283c31f01c99975da862b6226cb194539a5f86a816bcdf7ffe407a40e0229c62e9ff8a66708c7be73478e4fc76cc9d6578ae3dec3e0069c0268edd3ae6fa32acd6eb7190bacfbb4b6e52107b8671c85b5f28c24b17c47f5271fcedc464e0d86d20135c6522e5d8041f53a1cd6d5ff04d1b18' +
-    '4b7ba1823a03c87638320552041c4928990dd2b0426be8f3b5040d1dea310885e34a0db45beb8d948d40c052bc1e835aca48c7fa689e76f68d8099745a3c43b86392624c37b2e8292ae920102c3b5b9d6df30f835f5babba7cd5faf2f3fbabaffcb0ed7c384d386a217a0e3235f74afd49ef6a54726fa0712815774c133727ac' +
-    '5315090438067a4307c124de8fe5d095fe789121ccd93589510095209366f1c2c78f59d8db34291dcc6ada67e07c8f3745b16968011e78bb4d2b67918f008c215c868e5a9711b56c3bd5b998f7348e06742c5f971400a4142b5c78074419613f54c702f948ade12ed03ed07af3f560b44acf8eb1d4b7d6284e070ffbab031474' +
-    'bca262e4b3cc6bda99f294b2ab9b08738bb4e7379c7baf02c857d5a85f816ff432ee0957f49b256b7569b6d564f32e16d5e5464d1e94e707e57726fc860b3f1de82d1476e271473b027c8e34ce193000b7b09892aafaa2f49e6321912f1b79019d2ea8d97947525772d3aa49e3b06c74f665f292ae69a2a14d0a378e29482bef' +
-    'fdefef92935bc2f08f985136faa7d6f96801d6aea5c9d6f3b921a118d0272fbefea8e24f0aa888434b047ca7041befb446d75a74057311cfcdf3540cdf00e311b0c706dd9b228f3af830f2846626946bbe7241e24e3b536f67992c4f9885a35086b3fe55374551df57fdb7e8c67e7e8a2621f7c8fc89788cfbde261958b5ca58' +
-    '4b91c4f02cb997a20dc431dd7c92439af306a8db19970583a6dc9ba91c86dd8c6c8e126c7c00f65d1a62f472217ff3511d16121d5bb615d4886c99066b4c0252b0782d797172706dcf0db745763f75c8cfbbc5ebc00761825feba61afce5d9405562996421b733241e764cc0f4995244056d4b4e90b8dd89e0f0d0b3d87f2765' +
-    'b2f1c3549f806dc4b9c7e8fb4173baca30925725ff77d96f469351f376f7b12b25017c55623a6893d9656fa8c12471265c8e285a20e8ac753bca25ec1e353ec3f443f8479cbd9e5131296e4bc7768b68f6cf7421121f75f173b7a009e3b9e01fad57f28254528af7d6cf4f2e3a8e0ac1bdef3ea23a47a14e61b6beb9ae64d970' +
-    'b145b8ffd9ea8567f7ea76548fa4134bf7204cfa94c9943699a76f210f55011f67eecfdb3715b53ecc7f7067f45326e67a24e3ff397d99a0a257503480e46520810fa7b75c97639aafe998cf967041db70b657f91c4e3dc33aaa3b7ef5e28641f98524dbef8f1c3a955529ed464a9c923f3ee7d0d8ad54e986a69362a1ff058b' +
-    '52890ed6607fee784df408685d7a20d6c3f06233b0d65539b98daed73407a0835ff19cbbddf828d010ea52f714c562a37fe9eac213a4fbea52a79dbad027760136d75b4f7037a720dad75c0304836979d6d8eee0bf416958c0514737803301d9f37956d51f502286a00754004f1451d093cd34c64bfe6f8d9f0a6b0f67ff498d' +
-    'eafed23d7c28ba997b1c890bc46062f3e01c34009baed1bad7215805f0e3e31b26b25eeb19ee2c745d57afa626a4f189177c173ad42c8719a8dc5823779b96a7faebeb3002f2c42d90deb0b0cfa68071042c19bd06c0757ee34ed193886e3d22b58c75ad69600f72424a9740d3abe8a7b78079c8ec4594262d7b265dc841030e' +
-    'aa362e1aad99404b9450b903ce43071d30d76aa9a09e8d2ac450914dab15afdf6c9d714fecdf491011b9a8ae20ff54ca8f143090b63808159219aa9f2bac7a9083ab4ba49a42c5c776cd38c7b6c42515ac7e7e3b7e094d4cbb97aa739c498e003f16d392c8a3e137af4868059368f04a8cc289420e0a700061f02f1889fbe12f' +
-    '27869677941cf0847fbb0d7edc990dbc5ee184c4a02fb0c2eb306bba58a5879d8d721bfb802a31cdc8f849afece59bc7accfc5c2ea581b6b6b1b032a56f0e1502d7f1028f9215aee818aadc92841490b367cc0d9fda6937a22d253ace17eb3cb1a8e3dbf825c0080c701465a75f41f93f61e75a1956ac88332277ef00318eac1' +
-    'b5b8a8f36d7291a9311257ed8e55378fd2be8e571fcec5f286e3769f938f8760d6dc6a0b99b47479c62d70c180b23a6db6728ca3673d3334ea4340f99f67e17faf6a26ccab7b1aeff6302de9289818f9bf3be461f127a7457d6c481190c21f09c129571f9ba900db7516ef16fb412b59171aaa5be03077e9b92c24f8f1cfaae4' +
-    'a0eb42982b6e9a421ca1a2a33df7fc3a8c59e4b5b259a2407cd37afc430859296818275943c1c971fa13658ea1461f3fa927812a4080b12b4231c3da2aa9ad8dfc445601c86b8eafb9211c165b95f0b9485742041e4b26eaa3aacd9826db63781bf25e0239639c8a79b3a31c6f685921411dea72c3a3120b639090b9e8c9ebaf' +
-    '5276d98aa186fd866d6e7123f8cebc6ea8e9ce439c6881a2ba371cb8695e70ab2b759670ef36862fe424d52d0a36cf50c0bfe16e3d505434d20d8e915ecfa9f96f855e13746c3a5fc44e6793649dea6d76febd6df8c58ef1c0a32a918afd6ad942c043cc96e57b7b2408b75d28b4ba48a706ff823f10b478ae72186f3aaeb66a' +
-    'c1c650df24ff611017198430ab09c4429e810fc580522efd2416e97f069346368b87083ab0ae697e0357ebe40dfa5866a5fa056951180b4e212d89c000d7283975df5c74bd44c0abf3f50289762c7ac4c7bc9b1db499e681d3dcd35cd5884cf99ff7fe4275081295631f9c0b43ed8fa7484e638ca4a7af46fbd8400c20b6686b' +
-    'e10d4a57f7cfdbdbf1ca3018d34ed3eb7caf29a4b1a2e1d302a708d6c07adace4358b001282555c5a1ea41c96eef4911e0afea6bd084fb330de5151b0120bc6a211c67abc8d4043d8a32948ca907e4d590a8a7c0691afc7c1a589a88cb375c9a58d091fb3e6bc9f91265ded4bec61cb115240038993a627f04c767f288ef80cd' +
-    'b85cb4634339ecb0e8ea2b314281ac2d62c7d2352f51e37ad7b8af051b21bfab021987900289a9827bf2d4f66925f30ba7c9c66ab078959d883b64534ddb9a8f7fb6d5c23125849a2134d8063a0adb2bf5edff7c0197429110052169b0e091c29e9d1d6c86f66ccaa6be9f3f9a749d370f73c0bc8cf2469f307846a116e058c8' +
-    'd104fed9b00c03aa8d60c156631369708b5ab9f921618e6d93bc03b778138b5f1d5c381e76b345847a522fba677dde679f4aa0be86cdedb50b4c8506734a3a2aa10a0c36e9ff5880814ed674a8b3b02704e18436d7dee3b391a4799da6cfaf359d532982352830071b8144eddca907ac67f526bb2418dc1b4fa5101c169c1ab9' +
-    '3fb888227e10b07554b56585dcd2b3b531db8dfb90eb403d91a9018057ab7cedd6f4bfa1d42b3c27e10f84d2294075be027e60ecc49d2d12853ae5c1a70f0b57449f7a9971364192f404bedab20831773f4c96752dc3f349e29984408686091fc98875d655ebbf5b80d845d32e83811c803bd24fb6a5660c0d7d583f8c9e322a' +
-    'f1b31f7946fba233b8ee9c7bb5b8e1bd1a1309caf6a11b93bc1f2ce38941265dbe34784dacea3dcf369bca35cfafb1a53825f340b2fabaafbf715dc76cd6f7778ea54c69ebc62fcf5918e8ece744a5af6937bd3e20f32857c05ea6ed26fa376e3fb4814e800b5ef7d7d8b47c06299f8e8c6dd437243f545759e40610cfeec1f8' +
-    '18a3b8d83697d0c13ee9c516d561edf7dfafcff1d5be129adef3eb4a2d81eed3a79b2ac1da325ffc5dd4d5b49ffac052f441441f94c4624e49889d6aaa0d63a22f8cd66a142097fb21812ad7a9c94bc972bf147d45edf0888c096940e2ca3f85eb17cd6b9d31585eed39cf4985c3c53dea54ced2432835d8801d87e3ef95ec43' +
-    '1166900c89b7b81f3e1ef210e775455c693ab08f98f0b798878ef6771fa2e37fd1a50e9f9bc3f48fef811a6b58d0c63d201997f5523c2fd1056531b6af443b1d22e469ecf75859eec45957b0f30cd6775709286116911cadae24326e64b048575f617f1fbe1e7438f9a881e362e88575b2ba61abc861ca5cd63991beb373903b' +
-    '2ccaf58934f41e8a' };
+  var shown = false, EXP = { n: 795419, c: 1024, h: '40c0c3cee3d304c84f70b0ee244047bd5c3b72da35e3861fc9002b8b1c3e3858b97c77c261a57b7395b87ed8fd57c54ae4dad5fe38a64a16cf6b9fdc6bc75d1a84f8b94c723ed1ed01c14b9395d1b1c48db677fb62af577a6bf5042dd53c3650cc9cab631bf7a23833d88f16371348b991d597a5c1ce867940abb85dae1bbaa3' +
+    '0b26cedd3942938929f4ead16b9c641cebef5bd1c0b6388e068a1ff4f859831cc7d805f6a437526c2850b1ffe522afd38439457a71f75c7e5e99de9243c113bebc414d4c469fbd77f54e6b278dceef8230940170735de092ba36ecf7310e7240922055cc5680ce6ab7e4dc58fbedbce8ad09f4e06a69bdcdbee27e7eab29b496' +
+    '7c446c98e374594ca60cad3195d03bf30d8734015a3c03a3de60145a023e22b138f9977758917abc7f7c04b6fc5beeb1f5146f0da5f8d036ba32cecee6277daf2fab2f59f4142cbb73bf0382e10968e44bf288355097184b5a6413705d8e49f5c2d96a3149285cc4fe42060dfaad10efebe24450adb6856f6b39ef3ba24aebc6' +
+    '65af60ff742be0f2b2142b280ec8a819f1e3a57dae707e957c30252b8e7301c6614f04d96c45bbe491b9ca1fa0dcf5eacfa0452496efc3737eaeccafa8f12c56df0b90024c77fad54af4eb6adfe66321b3b9337a4e9943dda5752b75775aded8ac4c818215e3fb465b97c8be8734d69e9769b421dc3d4820723a81087fae9817' +
+    'ddbfaa4188e3fb89b26d331041a3d903119ce91feefbe9dc43eab806723a0b6de166e52f59c154ed774165658bc587de462a4395cafd608737f4cd71263671c794263944921adc089dcb1f54f222d8044ea1ad85a87605e8bcf54d020e1a278c5b2c5fc8db0e0f7d6bf2618cf3d06352c8056afef43440b41ede09d5c7913450' +
+    'a79bfc0e43918a3cbb1df33a24455604272c48b980f3757f3c7f660fd95f956193726531cd5125bb60fca1333929846c030bf2f663281e90ea1aeab442c70ceee9b9c8f9021c17e0ece61e76ccc3b5da8fce8c8a404709cee198aed87fe6fb64f94c27ecd79db95c90e75eff668a16cda4b5b664f95fd95f85a8548843423732' +
+    '7bc8e3d5f00b7db2a075de7f5cebc5dd7ad4a35c5b69b5250d80141cef844c3cb8b358e69a43e4ebe3f0aa2a9b697785bdad2a6c3cf0b488da832359e559ac342b5136a4f726547181ec2e9b8dcf9fbda5d64e8e7d2c26f05788f91641b76713a2e6651cdf4b11e2497525ee47f5f5348af561af8f64de70c3273a5eeace2d0c' +
+    'a3b2494912456dafd368f205e183cf9e8e0576e2fa09c1542b02b6887d9eaab03916fda731ea0816bd18a2e9c6145db26129f2bf4718c2da17ff4428cf7f5116a8436d842dc722df9780280e40f787106c219e4972d82046c2d5906dd03829114dd6c02cf874841190f179a9dcca8b4b8b1b55b3349e0a778cf55b16ffd7936a' +
+    '9d393f334bea80a2fb507df96c368406ae69c3b2f54702ed164bbca350bb163397024cab2fcd36a6c7e080ea1225fab60587ed742fe1b3fa83b14abc46b251cd880c93e18797f66b33a626307607a68553e763f8e8966a49aae8a68790ebd35a0593856cfa46c7b3b24f3846e93b4a1926f2e45fa8cfaabe1be611be5a26e6ef' +
+    '03f02a6c660a18a74483bc9463c7c04ac2c28715613d976eeda59fda2f9373cfdb234a01c238aa3015ecc4a686b81860ab6be71664897a5ba5b19492043991079ad20e3673f200d2d1c5350e4b9d4cf8b5cc0568a728e3d45d1bb60bd2b56a2a59c3fc176ecb4df6e34ea4c5726401eb12c8b61ec91c59662d86700ec830bd3b' +
+    '53d9d0eac60b8c0b51a12ca6f7b83327efb59a318280c7a9916016328f9c69224700fc0a60c0c6ced90fbdc6b254a61bffc8e43f62842c7cba6b24713ed6a25bf30433c16cef334ec4ccb7c6b9d74a3082a67106fc4ebdc555dcb79b612f4667f89a3fa88110d05b4eee314f6e4b92bfd6ce137c5e6534a566e89a1894a16b48' +
+    '43f328adef204a7967f20f86314ff44b11cf049101905fbf85a1917b915a5f82c48f4ca24a7041b77a7980a3c28b35eb71bc50281488fa1bab387d4a4f4e1c7461c6a5ea1cf7fad07c618b84578338dfe26522dc018207c052795d271e454405c3c4dfe1c8d8d02680b1d81dc58111404e2ad3bdb0672d4368f6e3279cc5c4c9' +
+    '8b44225e065b30b823931904977f9546c78372e5c51d702946ef88a86dbc2154364ec02eb251644f42a90ca167a45cc60dc348888e79919d9952ffd1dedd3ab773cc05aa7ef8182be6f58e7b4c50ebc75f00ea1919d08ef55352150ecfb116a23bd649c8aff5e42a39d06e2882a4a06d2cf9891de905bc3b5d8e922916399d22' +
+    '6b14282c54910f4e080a3e91f16438efbe178b7ec8f00091609a6ea8b378ebaa65dede3012ac15466735a7717d267792d81fff52f3fec69949d3e208ceebebe5da7d55c765dff74fba0c9554429e1280a0013ae4feea055c5463d68add4fc31b9b639f94cc5a33e2b52c73928cb19a4f1948516da0b7402463176a04ead43c32' +
+    '399186635e1db46e82ba8ce142b1a64a0d9764f8fe4dd32151e35b5d49c5372cfc3329b1c9c52bd6363ad383e2c32977f9875216e5de310f585cbb5e175a681d5be2436d6cdf154cfac100ca7c3fdc8326f58be61eeb83e606cb9b139c054ef54780aa1a20abcd9b660d85cd0ed2c06187d659ba24e1d4998697a774dc9c4681' +
+    '2acdf69faebb6aaf2288bd1352fdf8a23e362bafeda25c8378acb6c60ab2c51af280a3894f650ab44636a7651cf550d420ba8476494aff63ff261c12bea9a884663c82e88520ae7a7d311ae7ec045a79b2d28023f5ba2f7a6cf876c094351febecb26262134efb6816cf3c72ef675eae23c3613634eb30330431e83f9b8677b9' +
+    'c4c4362e29539bcf23fcd9f231ac56ada8ad52e4cd19fb3b85819469c09878dea0116f5c3ba9b275a189ae0cff043c77bd8c8b1f840aa4208bd956e5d07b68563a3e9f28bd15de73ce7cf9884139dc04387731ec49117a29470db2ec04c694d3693743e5115cb8ed7247463e44f385643846d03872025e24df947f985efd6605' +
+    'a2139addaeb1da39e9a9fb32f8f61b72dd16d94b53a8df66164200edeb2c298709f6c0670c9f61810449d78bbb125e2eea3b1f70472dd4b3f59875eb2a590d0d110b528fa9ceae51ec747bce3349d6d7cfedfc4133d09fcf05dcd10a681002cea24006ece7b6773e097829ce096995e5d747619fd13f226ce7b0d8bc52ce39f9' +
+    'd7c575e43f30f1b4046b7bbdf070bdeef44b1ce5bb6da22c733164167c68a0455fc1e2ac15fe9cbce42c4b2563df25cdf649911b13aef78cb704d6d8a2f3d1a5c5642279f0fbbc0eb3e1db61081a6a33cbc80d5a6727bfd4b29f7a6bc7cec071328f624803598920901589b98b933cf4d22504a760a62d392d5b8bd33e1d1cc9' +
+    '8b05bf6508b3990ea01ba569a78ad8a76bc80769a97751705db247708c2eaf8c8f1b12455e2cc624e28803c1ff612d3be3bde0b5f4d95bdc23b84164b905900ed6c6a95117128dc68a0acf6e911824e9d5defaa7da879a7be866806c41ff442c8cc798eece92a826d50bcf99b0bff8b6df8129d599b543b0a194b9f16f0ea50b' +
+    '3f06e39f3323752edf5d4cad5eed226f00069be62dbf28fd8577e0c80cb0379e10d1999108f0cbc5ab7a6ce577ee733606c058f16be0f2afc5244715b3cba9cd586388f868377dd9ec59dacd3b0ff337c1a96c8db9aee5eaed27a88c6d26a8de9fd28073500dfe49c76c002ca2f1ddaf803574cf34bc09ee166abdbd02f66a8f' +
+    '0b58d7fad75c7dee01adcefbc131bde48b8ead9c53c6c310e39f8afdf47d375d3f601c32bca4dd2135ccb973ce988e7a3134a686adf9cd2d2751aefa73ea3a310484d95f0a93ceaee959dfd585a6ff961d28a23a1e31212d62ada4ce2c9713a99a5bf568cd90bea97762dc1e9ef2cf03519b9d358b22cbf942fee85f4e5ad023' +
+    '126eef6cf046adad6d3150a95e39a27d0bc6e0186f29fb9fc39752f74693bab6621fc5a599e266530a7de640d8adfc9bf966f581f2266fa53828d74ebb230bcd5b870a7d1807ee2db08ff2147354bd450c5c28387d5b72e52592ace8f940716428f0437f90d8803f078c0eb6a9599a4ee1dfce0404c83645d7e967a3742d31d2' +
+    '72924b22b04d43e21be1a012b45fa565fd9662f7b248b81c9dc577e22bee96ecacf4d2dc12f1f67a80a87d0fa6302e47bd87b224fc304a4440a42fd18feccc45d7dcbec088b42ce88699c51d41219de0625244259dbd68cbfc5fc68a401e249185b58b90dc54347264782e06e541d668812fc19610142052ab7e1665711bf590' +
+    '1ba1a1cb0afd861322befa54714863d711b7144dc01338a11853a4df4c3c992813761a87' };
   function show(title, detail, extra) {
     if (shown) return; shown = true;
     var box = document.getElementById('bootMsg');
@@ -753,23 +782,24 @@ a.tab{text-decoration:none}
 </div>
 <div class="toast" id="toast" hidden></div>
 <!-- 3D: three.js r187 (MIT License, © 2010-2026 three.js authors) 파일 안에 내장 -->
-<style>.tabs .tab:not([data-pg=contact]):not([data-pg=images]){display:none!important}</style>
+<style>.tabs .tab:not([data-pg=contact]){display:none!important}</style>
 <script data-main>
-(function () { var ok = ["contact","images"]; var h = location.hash.slice(1);
+(function () { var ok = ["contact"]; var h = location.hash.slice(1);
 if (ok.indexOf(h) < 0) history.replaceState(null, "", location.pathname + location.search + "#" + ok[0]);
 window.addEventListener("hashchange", function (e) { var k = location.hash.slice(1); if (ok.indexOf(k) < 0) { e.stopImmediatePropagation(); location.replace("concept.html"); } }, true); })();
-window.PGB_APP = {"path":"SMT \u203a \uc124\ube44 \ub3c4\uad6c","leaf":"","ver":"0.4.1","back":"#/smt/tools","keys":[],"hub":"../../index.html","gb":"2.4.0-alpha.7","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff"
-,"accent-bg":"#e8effa","off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128","ink":"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8","accent-ink":"#0b1220","accent-bg":"#223147","off":"#232931","offink"
-:"#8a939e","err":"#f2b8b5","ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea","accent":"#1f3c88","accent-ink":"#ffffff","accent-bg":"#dde5f6","off":"#e6ebf5","offink":"#6a7489","err":"#b3261e","ok":"#1e7b3a","top"
-:"#1f3c88","topink":"#ffffff"},"mono-hi":{"bg":"#ffffff","card":"#ffffff","ink":"#000000","muted":"#303030","line":"#000000","accent":"#000000","accent-ink":"#ffffff","accent-bg":"#e0e0e0","off":"#f0f0f0","offink":"#555555","err":"#000000","ok":"#000000","top":"#000000","topink":"#ffffff"},"mono-lo":
-{"bg":"#efefef","card":"#fafafa","ink":"#333333","muted":"#555555","line":"#d0d0d0","accent":"#4d4d4d","accent-ink":"#ffffff","accent-bg":"#e2e2e2","off":"#e8e8e8","offink":"#6e6e6e","err":"#7a2a2a","ok":"#2f5f3a","top":"#e4e4e4","topink":"#333333"},"paper":{"bg":"#f6f0e4","card":"#fffaf0","ink":"#3b3226"
-,"muted":"#66584a","line":"#e0d4bd","accent":"#8f5426","accent-ink":"#ffffff","accent-bg":"#f3e3cf","off":"#efe6d4","offink":"#857762","err":"#a3261e","ok":"#3d6b2f","top":"#efe4cf","topink":"#3b3226"},"forest":{"bg":"#f1f6f2","card":"#ffffff","ink":"#1e2b22","muted":"#4b5d50","line":"#cfe0d4","accent"
-:"#2a7348","accent-ink":"#ffffff","accent-bg":"#e0efe5","off":"#e8f0ea","offink":"#6c7d70","err":"#b3261e","ok":"#2a7348","top":"#2a7348","topink":"#ffffff"},"night":{"bg":"#0f1a2b","card":"#16233a","ink":"#dbe4f3","muted":"#9fb0c8","line":"#2a3a55","accent":"#f0b429","accent-ink":"#1a1300","accent-bg"
-:"#2a3550","off":"#1b2a44","offink":"#7d8ea8","err":"#f2b8b5","ok":"#7fd39a","top":"#16233a","topink":"#dbe4f3"}},"nav":{"p":"smt","P":"SMT","menu":"tools","mname":"\uc124\ube44 \ub3c4\uad6c","menus":[["concept","\uc124\ube44 \uad6c\uc870\ub3c4","\uc2a4\ud130\ub514"],["atlas","\uacf5\uc815 \uc9c0\uc2dd"
-,"\uc2a4\ud130\ub514"],["newcheck","\uc2e0\uc81c\ud488 \uc810\uac80","\uc81c\ud488 \uac80\ud1a0"],["equipment","\uc124\ube44\uc815\ubcf4","\uc81c\ud488 \uac80\ud1a0"],["tools","\uc124\ube44 \ub3c4\uad6c","\uc81c\ud488 \uac80\ud1a0"],["defect","\ubd88\ub7c9 \ubd84\uc11d","\ubd88\ub7c9 \ubd84\uc11d"],[
-"report","MTS Report","\uc790\ub8cc \uc791\uc131"],["commonality","Commonality","\uc790\ub8cc \uc791\uc131"],["ref","\ucc38\uace0\uc790\ub8cc","\ucc38\uace0\uc790\ub8cc"]],"com":[["product","\uc81c\ud488\uc815\ubcf4"],["standard","\ud45c\uc900\uc815\ubcf4"],["sop","SOP"],["term","\uc6a9\uc5b4 \uc0ac\uc804"
-],["refs","\ubb38\ud5cc"]],"procs":[["BL","Back Lap"],["SAW","Wafer Saw"],["SMT","MLCC SMT"],["DA","Die Attach"],["WB","Wire Bonding"],["FCM","Flip Chip Mount"],["UF","Under Fill"],["C-MD","Compression Mold"],["T-MD","Transfer Mold"],["MK","Marking"],["SBA","Solder Ball Attach"],["SS","Saw Sorter"],[
-"SHD","EMI Shield"]]},"skin":"concept","home":"#/smt"};
+window.PGB_APP = {"path":"SMT \u203a Tool","leaf":"","ver":"0.4.1","back":"#/smt/tools","keys":[],"hub":"../../index.html","gb":"2.4.0-alpha.15","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg":
+"#e8effa","off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128","ink":"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8","accent-ink":"#0b1220","accent-bg":"#223147","off":"#232931","offink":"#8a939e"
+,"err":"#f2b8b5","ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea","accent":"#1f3c88","accent-ink":"#ffffff","accent-bg":"#dde5f6","off":"#e6ebf5","offink":"#6a7489","err":"#b3261e","ok":"#1e7b3a","top":"#1f3c88"
+,"topink":"#ffffff"},"mono-hi":{"bg":"#ffffff","card":"#ffffff","ink":"#000000","muted":"#303030","line":"#000000","accent":"#000000","accent-ink":"#ffffff","accent-bg":"#e0e0e0","off":"#f0f0f0","offink":"#555555","err":"#000000","ok":"#000000","top":"#000000","topink":"#ffffff"},"mono-lo":{"bg":"#efefef"
+,"card":"#fafafa","ink":"#333333","muted":"#555555","line":"#d0d0d0","accent":"#4d4d4d","accent-ink":"#ffffff","accent-bg":"#e2e2e2","off":"#e8e8e8","offink":"#6e6e6e","err":"#7a2a2a","ok":"#2f5f3a","top":"#e4e4e4","topink":"#333333"},"paper":{"bg":"#f6f0e4","card":"#fffaf0","ink":"#3b3226","muted":"#66584a"
+,"line":"#e0d4bd","accent":"#8f5426","accent-ink":"#ffffff","accent-bg":"#f3e3cf","off":"#efe6d4","offink":"#857762","err":"#a3261e","ok":"#3d6b2f","top":"#efe4cf","topink":"#3b3226"},"forest":{"bg":"#f1f6f2","card":"#ffffff","ink":"#1e2b22","muted":"#4b5d50","line":"#cfe0d4","accent":"#2a7348","accent-ink"
+:"#ffffff","accent-bg":"#e0efe5","off":"#e8f0ea","offink":"#6c7d70","err":"#b3261e","ok":"#2a7348","top":"#2a7348","topink":"#ffffff"},"night":{"bg":"#0f1a2b","card":"#16233a","ink":"#dbe4f3","muted":"#9fb0c8","line":"#2a3a55","accent":"#f0b429","accent-ink":"#1a1300","accent-bg":"#2a3550","off":"#1b2a44"
+,"offink":"#7d8ea8","err":"#f2b8b5","ok":"#7fd39a","top":"#16233a","topink":"#dbe4f3"}},"nav":{"p":"smt","P":"SMT","menu":"tools","mname":"Tool","menus":[["concept","\uacf5\uc815 \uc0c1\uc138","Process"],["atlas","\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998","Process"],["equipment","\uc124\ube44","Equipment"
+],["tools","Tool","Equipment"],["newcheck","\uc2e0\uc81c\ud488 \uc810\uac80","Product"],["material","\uc18c\uc7ac","Material"],["report","MTS Report","Data Analysis"],["warp","Expanding / Warpage","Data Analysis"],["dbana","DB \ubd84\uc11d","Data Analysis"],["defect","\ubd88\ub7c9 \ubd84\uc11d","Failure Analysis"
+],["commonality","Commonality","Failure Analysis"],["ref","\ucc38\uace0\uc790\ub8cc","Reference"]],"com":[["product","\uc81c\ud488\uc815\ubcf4"],["standard","\ud45c\uc900\uc815\ubcf4"],["sop","SOP"],["term","\uc6a9\uc5b4 \uc0ac\uc804"],["refs","\ubb38\ud5cc"],["util","Utilities"]],"procs":[["BL","Back Lap"
+],["SAW","Wafer Saw"],["SMT","MLCC SMT"],["DA","Die Attach"],["WB","Wire Bonding"],["FCM","Flip Chip Mount"],["UF","Under Fill"],["C-MD","Compression Mold"],["T-MD","Transfer Mold"],["MK","Marking"],["SBA","Solder Ball Attach"],["SS","Saw Sorter"],["SHD","EMI Shield"]],"groups":[["process","Process"]
+,["equip","Equipment"],["product","Product"],["material","Material"],["data","Data Analysis"],["defect","Failure Analysis"],["ref","Reference"]],"group":"equip","gname":"Equipment","mg":{"concept":"process","atlas":"process","newcheck":"product","equipment":"equip","report":"data","defect":"defect","commonality"
+:"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"row":[["\uc124\ube44 \uc815\ubcf4","#/smt/equipment","active"],["Tool","apps/smt/tools.html?from=hub#contact","active"]]},"skin":"concept","home":"#/smt"};
 // \uacf5\ud1b5 \uba38\ub9ac\uae00 \u00b7 \uc544\ub798\ucabd \ub760 \u00b7 \uc18c\uc18d \ud45c\uc2dc \u00b7 \uc800\uc7a5 \ud0a4 \uc774\uc804 (\uc774\uc2dd \uc571 \uacf5\ud1b5, spec/52 \uacb0\uc815 D\u00b7I\u00b7L).
 // \ube4c\ub4dc\uac00 window.PGB_APP = { path, ver, back, keys, hub } \ub97c \uc55e\uc5d0 \ub123\ub294\ub2e4.
 (function () {
@@ -815,72 +845,152 @@ window.PGB_APP = {"path":"SMT \u203a \uc124\ube44 \ub3c4\uad6c","leaf":"","ver":
     if (T && S) for (var sk in S) R.style.setProperty('--' + sk, T[S[sk]]);
     if (C.skin) R.setAttribute('data-pgb-skin', C.skin);
   } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 \ud658\uacbd */ }
-  function hh() { var x = document.getElementById('pgbHdr'); if (x) document.documentElement.style.setProperty('--pgbh-h', x.offsetHeight + 'px'); }
+  var hh = function () { var x = document.getElementById('pgbHdr'); if (x) document.documentElement.style.setProperty('--pgbh-h', x.offsetHeight + 'px'); };
   function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
   function link(text, href, cls) { var a = el('a', cls || 'pgb-btn', text); a.href = href; return a; }
-  // ---- \ud2c0 \ud558\ub098 (spec/55 R-1): \ud5c8\ube0c\uc640 \uac19\uc740 \uba38\ub9ac\uae00 \ud55c \uc904 + \uacbd\ub85c \uc904 ([\u2190] \ud648 \u203a \uacf5\uc815 \u203a \uba54\ub274 \u203a \ud654\uba74 \u00b7 \uc774 \uc571\uc758 \ud0ed) + \u2630 \uc67c\ucabd \uba54\ub274 ----
+  // ---- \ud2c0 \ud558\ub098 (\uad6c\uc870 \uc815\ub9ac\uc548 v2, alpha.15): \ud5c8\ube0c\uc640 \uac19\uc740 \uba38\ub9ac\uae00 \ub450 \uc904 + \ubcf8\ubb38 \uba38\ub9ac(\uba54\ub274 \uc774\ub984 \u00b7 \u2606 \u00b7 \uacbd\ub85c) + \uac19\uc740 \ubb36\uc74c \uba54\ub274 \ud55c \uc904 + \uc571 \uc904
+  // 1\uc904 = \uac00\uc774\ub4dc\ubd81 \uae30\ub2a5\ub9cc (\ub85c\uace0 \u00b7 \uc774\ub984 \u00b7 \uac80\uc0c9 \u00b7 \uc0ac\uc6a9\uc790 \u00b7 \uc0c8 \ud0ed \u00b7 \uc124\uc815 \u00b7 \ub9e4\ub274\uc5bc \u00b7 \uac1c\uc120 \uc694\uccad), \uacbd\ub85c\u00b7\ub4a4\ub85c \ub2e8\ucd94 \uc5c6\uc74c
+  // 2\uc904 = [Process \u25be] \ubb36\uc74c \ud0ed \u2026 \u2605 \uc990\uaca8\ucc3e\uae30 \u25be \u00b7 \uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u25be
   var N = C.nav || null;
   var h = el('div', 'pgb-hdr'); h.id = 'pgbHdr';
   var row = el('div', 'pgb-row');
-  var mb = el('button', 'pgb-menu', '\u2630'); mb.type = 'button'; mb.id = 'pgbMenuBtn'; mb.title = '\uba54\ub274'; mb.setAttribute('aria-label', '\uba54\ub274');
+  var logo = link('C.PKG', hub + '#/', 'pgb-logo'); logo.id = 'pgbLogo'; logo.title = '\ud648';
   var home = link('Conventional Package Process Guide Book', hub + '#/', 'pgb-brand'); home.id = 'pgbHome';
+  if (C.ver) home.title = '\uc6d0\ubcf8 v' + C.ver;
   var gv = el('span', 'pgb-gv', C.gb ? 'v' + C.gb : '');
   var q = el('input', 'pgb-q'); q.type = 'search'; q.placeholder = '\uac80\uc0c9 (\uba54\ub274\u00b7\uc9c0\uc2dd\u00b7\ubd88\ub7c9\u00b7\uc6a9\uc5b4\u00b7\ubb38\ud5cc)'; q.id = 'pgbQ';
   q.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && q.value.trim()) location.href = hub + '#/search/' + encodeURIComponent(q.value.trim()); });
-  row.appendChild(mb); row.appendChild(home); row.appendChild(gv); row.appendChild(q); row.appendChild(el('span', 'pgb-sp'));
+  row.appendChild(logo); row.appendChild(home); row.appendChild(gv); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
   var U = null;
   try { U = JSON.parse(localStorage.getItem('pgb.user') || 'null'); } catch (e) { U = null; }
-  if (U && U.id) row.appendChild(el('span', 'pgb-user', (U.name || '') + ' \u00b7 \ub2f4\ub2f9 ' + (U.process === 'ALL' ? '\uc804\uccb4' : (U.process || '-'))));
-  row.appendChild(link('\uc124\uc815', hub + '#/settings/look')); row.appendChild(link('\ub9e4\ub274\uc5bc', hub + '#/manual')); row.appendChild(link('\uac1c\uc120 \uc694\uccad', hub + '#/feedback'));
+  var ut = link('\ub3c4\uad6c', hub + '#/com/util', 'pgb-btn'); ut.id = 'pgbUtil'; ut.title = 'Utilities'; row.appendChild(ut);
+  var ub = link(U && U.name ? U.name + (U.id ? ' (' + U.id + ')' : '') + ' \u00b7 ' + (U.process && U.process !== 'ALL' ? U.process + ' \uacf5\uc815' : '\uc804\uccb4 \uacf5\uc815') : '\uc0ac\uc6a9\uc790 \uc815\ubcf4', hub + '#/settings/user', 'pgb-user');
+  ub.id = 'pgbUser'; ub.title = '\uc124\uc815 \u203a \uc0ac\uc6a9\uc790'; row.appendChild(ub);
+  var nt = link('\uc0c8 \ud0ed', location.href, 'pgb-btn'); nt.id = 'pgbNewTab'; nt.target = '_blank'; nt.rel = 'noopener'; nt.title = '\uc774 \ud654\uba74\uc744 \uc0c8 \ud0ed\uc73c\ub85c';
+  row.appendChild(nt);
+  row.appendChild(link('\uc124\uc815', hub + '#/settings/user')); row.appendChild(link('\ub9e4\ub274\uc5bc', hub + '#/manual')); row.appendChild(link('\uac1c\uc120 \uc694\uccad', hub + '#/feedback'));
   h.appendChild(row);
-  // \uacbd\ub85c \uc904: \ub4a4\ub85c\ub294 \uacbd\ub85c \ub9e8 \uc55e (\ud5c8\ube0c\uc640 \uac19\uc740 \uc790\ub9ac)
-  var cr = el('div', 'pgb-crumb'); cr.id = 'pgbCrumb';
-  var back = el('button', 'pgb-back', '\u2190'); back.type = 'button'; back.id = 'pgbBack'; back.title = '\ubc14\ub85c \uc804 \ud654\uba74 (Alt+\u2190)'; back.setAttribute('aria-label', '\ub4a4\ub85c');
-  // \ud5c8\ube0c \uce78\uc5d0\uc11c \uc5f4\uc5c8\uc73c\uba74(?from=hub) \ube0c\ub77c\uc6b0\uc800 \ub4a4\ub85c, \ubc14\ub85c \uc5f4\uc5c8\uc73c\uba74 \ud5c8\ube0c\uc758 \uadf8 \uce78\uc73c\ub85c
-  var fromHub = /[?&]from=hub\b/.test(location.search);
-  back.addEventListener('click', function () { if (fromHub && history.length > 1) history.back(); else location.href = hub + (C.home || C.back || '#/'); });
-  cr.appendChild(back);
-  var trail = el('span', 'pgb-trail');
-  trail.appendChild(link('\ud648', hub + '#/', 'pgb-c'));
-  if (N) {
-    trail.appendChild(el('i', 'pgb-gt', '\u203a')); trail.appendChild(link(N.P, hub + '#/' + N.p, 'pgb-c'));
-    trail.appendChild(el('i', 'pgb-gt', '\u203a'));
-    var mn = link(N.mname || '', hub + '#/' + N.p + '/' + N.menu, 'pgb-c'); mn.id = 'pgbMname'; trail.appendChild(mn);
+  var nv = el('div', 'pgb-nav'); nv.id = 'pgbNav';
+  var pb = el('button', 'pgb-proc', 'Process' + (N ? ' ' + N.P : '') + ' \u25be'); pb.type = 'button'; pb.id = 'pgbProcBtn'; pb.title = 'Process'; pb.setAttribute('aria-expanded', 'false');
+  var pop = el('div', 'pgb-pop'); pop.id = 'pgbProcPop'; pop.hidden = true;
+  ((N && N.procs) || []).forEach(function (pp) {
+    var a = link('', hub + '#/' + pp[0].toLowerCase(), 'pgb-pi' + (N && pp[0] === N.P ? ' on' : ''));
+    a.appendChild(el('b', '', pp[0])); a.appendChild(el('small', '', pp[1])); pop.appendChild(a);
+  });
+  function popOn(on) { pop.hidden = !on; pb.classList.toggle('on', on); pb.setAttribute('aria-expanded', String(on)); }
+  pb.addEventListener('click', function (ev) { ev.stopPropagation(); popOn(pop.hidden); });
+  document.addEventListener('click', function (ev) { if (!pop.hidden && !pop.contains(ev.target)) popOn(false); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !pop.hidden) popOn(false); });
+  var tabs = el('div', 'pgb-tabs'); tabs.id = 'pgbTabs';
+  ((N && N.groups) || []).forEach(function (g, gi) {
+    var a = link((gi + 1) + '. ' + g[1], hub + '#/' + N.p + '/g/' + g[0], 'pgb-tab' + (g[0] === N.group ? ' on' : '')); a.setAttribute('data-g', g[0]); tabs.appendChild(a);
+  });
+  nv.appendChild(pb); nv.appendChild(pop); nv.appendChild(tabs); nv.appendChild(el('span', 'pgb-sp'));
+  var root = hub.replace(/index\.html$/, '');
+  function favs() { try { var f = JSON.parse(localStorage.getItem('pgb.fav') || '{}') || {}; return Array.isArray(f.items) ? f.items : []; } catch (e) { return []; } }
+  var me = (function () { var i = location.pathname.indexOf('/apps/'); return i < 0 ? '' : location.pathname.slice(i + 1); })();
+  function isMe(u) { return me && String(u || '').split('?')[0] === me; }
+  // \ud3bc\uce68 \ud558\ub098 \ub9cc\ub4e4\uae30 (\u2605 \uc990\uaca8\ucc3e\uae30 \u00b7 \uc5c5\ubb34 \uc0ac\uc774\ud2b8): \ub9c8\uc6b0\uc2a4\ub97c \uc62c\ub9ac\uba74 \uc5f4\ub9bc (\ud5c8\ube0c\uc640 \uac19\uc74c)
+  function hoverPop(label, id, filler) {
+    var w = el('span', 'pgb-fw'); w.id = id + 'Wrap';
+    var b = el('button', '', label); b.type = 'button'; b.id = id; b.setAttribute('aria-expanded', 'false');
+    var p = el('div', 'pgb-pop pgb-favpop'); p.id = id + 'Pop'; p.hidden = true;
+    function on(v) { if (v) filler(p); p.hidden = !v; b.setAttribute('aria-expanded', String(v)); }
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); on(p.hidden); });
+    w.addEventListener('mouseenter', function () { clearTimeout(w.tm); on(true); });
+    w.addEventListener('mouseleave', function () { w.tm = setTimeout(function () { on(false); }, 250); });
+    document.addEventListener('click', function (ev) { if (!p.hidden && !w.contains(ev.target)) on(false); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !p.hidden) on(false); });
+    w.appendChild(b); w.appendChild(p); nv.appendChild(w);
   }
-  var path = el('b', 'pgb-path', C.leaf != null ? C.leaf : (C.path || '')); path.id = 'pgbPath'; path.title = C.path || '';
+  function cap(p, t, lt, lh) { var c = el('div', 'pgb-fcap'); c.appendChild(el('b', '', t)); if (lt) c.appendChild(link(lt, lh, 'pgb-c')); p.appendChild(c); }
+  function webLink(p, t, u) { var a = link(t || u, u, 'pgb-fi'); a.target = '_blank'; a.rel = 'noopener'; p.appendChild(a); }
+  hoverPop('\u2605 \uc990\uaca8\ucc3e\uae30 \u25be', 'pgbFav', function (fp) {
+    fp.innerHTML = '';
+    var items = favs();
+    cap(fp, '\uba54\ub274', '\uc804\uccb4 \ubcf4\uae30 \u203a', hub + '#/fav');
+    var st = items.filter(function (x) { return x.kind === 'app' && /^(#\/|apps\/)/.test(String(x.url || '')); });
+    if (!st.length) fp.appendChild(el('p', 'pgb-fnone', '\ud654\uba74 \uc81c\ubaa9 \uc606\uc758 \u2606 \ub97c \ub204\ub974\uba74 \uc5ec\uae30\uc5d0 \ubaa8\uc785\ub2c8\ub2e4.'));
+    st.forEach(function (x) { fp.appendChild(link('\u2605 ' + (x.title || x.url), (String(x.url).charAt(0) === '#' ? hub : root) + x.url, 'pgb-fi')); });
+    cap(fp, '\uc0ac\uc774\ud2b8', '+ \ub354\ud558\uae30 \u203a', hub + '#/settings/fav');
+    var ws = items.filter(function (x) { return x.kind !== 'app' && /^https?:\/\//i.test(String(x.url || '')); });
+    if (!ws.length) fp.appendChild(el('p', 'pgb-fnone', '\uc124\uc815 \u203a \uc990\uaca8\ucc3e\uae30 \u00b7 \uc5c5\ubb34 \uc0ac\uc774\ud2b8\uc5d0\uc11c \ub354\ud569\ub2c8\ub2e4.'));
+    ws.forEach(function (x) { webLink(fp, x.title, String(x.url)); });
+  });
+  // \uc5c5\ubb34 \uc0ac\uc774\ud2b8: \ud5c8\ube0c\uac00 \ub370\uc774\ud130 \ud3f4\ub354\uc5d0\uc11c \uc77d\uc740 \ubaa9\ub85d(pgb.work.cache)\uc744 \uadf8\ub300\ub85c \ubcf4\uc5ec \uc900\ub2e4 (\uc571\uc740 \ud3f4\ub354\ub97c \uc77d\uc9c0 \uc54a\uc74c)
+  hoverPop('\uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u25be', 'pgbWork', function (wp) {
+    wp.innerHTML = '';
+    var W = []; try { W = JSON.parse(localStorage.getItem('pgb.work.cache') || '[]') || []; } catch (e) { W = []; }
+    cap(wp, '\uc5c5\ubb34 \uc0ac\uc774\ud2b8', '\uad00\ub9ac \u203a', hub + '#/settings/fav');
+    if (!W.length) { wp.appendChild(el('p', 'pgb-fnone', '\ud5c8\ube0c \ud654\uba74\uc5d0\uc11c \ud55c \ubc88 \uc5f4\uba74 \ubaa9\ub85d\uc774 \uc5ec\uae30\uc5d0\ub3c4 \ubcf4\uc785\ub2c8\ub2e4. (\ub370\uc774\ud130 \ud3f4\ub354 links/work-sites.json)')); return; }
+    var last = null;
+    W.forEach(function (x) {
+      if (!/^https?:\/\//i.test(String(x.url || ''))) return;
+      if ((x.category || '') !== last) { last = x.category || ''; if (last) wp.appendChild(el('div', 'pgb-fsub', last)); }
+      webLink(wp, x.title, String(x.url));
+    });
+  });
+  h.appendChild(nv);
+  // \ubcf8\ubb38 \uba38\ub9ac: \uba54\ub274 \uc774\ub984 \u00b7 \u2606 \u2026 \uacbd\ub85c (\uacf5\uc815 \u203a \ubb36\uc74c \u203a \uba54\ub274). \ud5c8\ube0c #phead \uc640 \uac19\uc740 \ubaa8\uc591
+  var rowL = (N && N.row) || [];
+  function abs(u) { return u.charAt(0) === '#' ? hub + u : root + u; }
+  function base(u) { return String(u).split('#')[0].split('?')[0]; }
+  var onIx = -1;
+  rowL.forEach(function (it, k) {
+    if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
+    var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
+    if (onIx < 0 || (hs && location.hash.indexOf(hs) === 0)) onIx = k;
+  });
+  var title = onIx >= 0 ? rowL[onIx][0] : (C.leaf || (N && N.mname) || (C.path || '').split(' \u203a ').pop() || '');
+  var hd = el('div', 'pgb-head'); hd.id = 'pgbHead';
+  var tt = el('h2', 'pgb-title', title); tt.id = 'pgbTitle'; hd.appendChild(tt);
+  var star = el('button', 'pgb-star', '\u2606'); star.type = 'button'; star.id = 'pgbStar'; star.title = '\uc774 \ud654\uba74\uc744 \uc990\uaca8\ucc3e\uae30';
+  function starSync() { var on = favs().some(function (x) { return isMe(x.url); }); star.textContent = on ? '\u2605' : '\u2606'; star.classList.toggle('on', on); }
+  star.addEventListener('click', function () {
+    var f = {}; try { f = JSON.parse(localStorage.getItem('pgb.fav') || '{}') || {}; } catch (e) { f = {}; }
+    if (!Array.isArray(f.items)) f.items = [];
+    if (!Array.isArray(f.pins)) f.pins = [];
+    var i = -1; f.items.forEach(function (x, k) { if (isMe(x.url)) i = k; });
+    if (i >= 0) f.items.splice(i, 1);
+    else f.items.push({ title: (N ? N.P + ' \u203a ' : '') + title, url: me + '?from=hub' + location.hash, kind: 'app', description: '', process: N ? [N.P] : [], category: '' });
+    try { localStorage.setItem('pgb.fav', JSON.stringify(f)); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+    starSync();
+  });
+  if (me) { starSync(); hd.appendChild(star); }
+  var crw = el('span', 'pgb-crumb'); crw.id = 'pgbCrumb';
+  var trail = el('span', 'pgb-trail'); crw.appendChild(trail);
+  if (N) {
+    trail.appendChild(link(N.P, hub + '#/' + N.p, 'pgb-c'));
+    if (N.gname) { trail.appendChild(el('i', 'pgb-gt', '\u203a')); var gl = link(N.gname, hub + '#/' + N.p + '/g/' + N.group, 'pgb-c'); gl.id = 'pgbGname'; trail.appendChild(gl); }
+    // \ubb36\uc74c \uc904\uc5d0 \uc5c6\ub294 \ud654\uba74(\uc2e4\ud5d8\uc2e4 \uc571 \ub4f1)\uc740 \uba54\ub274 \uc774\ub984\uc744 \ud55c \uce78 \ub354 \ub454\ub2e4
+    if (onIx < 0 && N.mname && N.mname !== title) { trail.appendChild(el('i', 'pgb-gt', '\u203a')); var mn = link(N.mname, hub + '#/' + N.p + '/' + N.menu, 'pgb-c'); mn.id = 'pgbMname'; trail.appendChild(mn); }
+  }
+  var path = el('b', 'pgb-path', title); path.id = 'pgbPath'; path.title = C.path || '';
   trail.appendChild(path);
-  cr.appendChild(trail);
+  hd.appendChild(crw);
+  h.appendChild(hd);
+  // \uac19\uc740 \ubb36\uc74c \uba54\ub274 \ud55c \uc904 (\ud5c8\ube0c #stabs \uc640 \uac19\uc740 \uaddc\uce59, build.mjs rowFor)
+  if (rowL.length > 1) {
+    var sr = el('div', 'pgb-sibs'); sr.id = 'pgbRow';
+    rowL.forEach(function (it, k) {
+      var a = link(it[0], abs(it[1]), 'pgb-sib' + (k === onIx ? ' on' : '') + (it[2] !== 'active' ? ' off' : ''));
+      sr.appendChild(a);
+    });
+    h.appendChild(sr);
+  }
+  // 3\uc904 (\uc571 \uc548\uc5d0\uc11c\ub9cc): \uc571\uc758 \ud0ed \u2026 \uc571 \ubc84\ud2bc(\u2699). \ub458 \ub2e4 \ube44\uba74 \uc228\ub294\ub2e4
+  var cr = el('div', 'pgb-app'); cr.id = 'pgbAppRow';
   var sub = el('span', 'pgb-sub'); sub.id = 'pgbSub'; cr.appendChild(sub);
   cr.appendChild(el('span', 'pgb-sp'));
   var tools = el('span', 'pgb-tools'); tools.id = 'pgbTools'; cr.appendChild(tools);
-  cr.appendChild(el('span', 'pgb-v', C.ver ? '\uc6d0\ubcf8 v' + C.ver : ''));
   h.appendChild(cr);
-  // \u2630 \uc67c\ucabd \uba54\ub274: \ud5c8\ube0c \uc67c\ucabd \uba54\ub274\uc640 \uac19\uc740 \ub0b4\uc6a9, \uc9c0\uae08 \uacf5\uc815\uc740 \uba54\ub274\uae4c\uc9c0 \ud3bc\uce68
-  var dr = el('nav', 'pgb-drawer'); dr.id = 'pgbDrawer'; dr.hidden = true;
-  dr.appendChild(link('\ud648', hub + '#/', 'pgb-di')); dr.appendChild(link('\u2605 \uc990\uaca8\ucc3e\uae30', hub + '#/fav', 'pgb-di'));
-  dr.appendChild(el('div', 'pgb-dcap', '\uacf5\uc815'));
-  ((N && N.procs) || []).forEach(function (pp) {
-    var cur = N && pp[0] === N.P;
-    var a = link('', hub + '#/' + pp[0].toLowerCase(), 'pgb-di' + (cur ? ' on' : ''));
-    a.appendChild(el('b', '', pp[0])); a.appendChild(el('small', '', pp[1])); dr.appendChild(a);
-    if (cur) {
-      var tabs = el('div', 'pgb-tabs'); tabs.id = 'pgbTabs';
-      N.menus.forEach(function (m) { tabs.appendChild(link(m[1], hub + '#/' + N.p + '/' + m[0], 'pgb-tab' + (m[0] === N.menu ? ' on' : ''))); });
-      dr.appendChild(tabs);
-    }
-  });
-  dr.appendChild(el('div', 'pgb-dcap', '\uacf5\ud1b5'));
-  ((N && N.com) || []).forEach(function (m) { dr.appendChild(link(m[1], hub + '#/com/' + m[0], 'pgb-di sm')); });
-  function drawer(on) { dr.hidden = !on; mb.classList.toggle('on', on); }
-  mb.addEventListener('click', function (ev) { ev.stopPropagation(); drawer(dr.hidden); });
-  document.addEventListener('click', function (ev) { if (!dr.hidden && !dr.contains(ev.target)) drawer(false); });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !dr.hidden) drawer(false); });
-  h.appendChild(dr);
+  var hh0 = hh;
+  hh = function () { cr.hidden = !sub.firstChild && !tools.firstChild; hh0(); };
   // \uc571 \uc790\uccb4 \ud0ed \uc904(\uc124\ube44 \uad6c\uc870\ub3c4\uc758 \ud0ed \ub4f1)\uc740 \uacbd\ub85c \uc904 \uc548\uc73c\ub85c \uc62e\uaca8 \uc904 \uc218\ub97c \uc904\uc778\ub2e4
   window.PGB_SUB = function (node) { if (node) sub.appendChild(node); hh(); };
   window.PGB_TOOL = function (node) { if (node) tools.appendChild(node); hh(); };
   document.body.insertBefore(h, document.body.firstChild);
-  hh(); window.addEventListener('resize', hh);
+  hh(); window.addEventListener('resize', function () { hh(); });
   var P = window.PGB_BRAND;
   if (P.mark || P.right) {
     var f = el('div', 'pgb-foot'); f.id = 'pgbFoot';

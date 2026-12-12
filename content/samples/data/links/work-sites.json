@@ -1,0 +1,51 @@
+{
+ "type": "favorites",
+ "schema": 1,
+ "id": "work-sites",
+ "title": "업무 사이트 (예시)",
+ "version": "1.0",
+ "updated": "2026-12-12",
+ "updated_by": "test01",
+ "origin": "sample",
+ "categories": [
+  {
+   "code": "sys",
+   "name": "사내 시스템",
+   "children": []
+  },
+  {
+   "code": "qa",
+   "name": "품질",
+   "children": []
+  }
+ ],
+ "items": [
+  {
+   "title": "생산 이력 조회",
+   "url": "https://mes.example/lot",
+   "description": "가상 예시",
+   "category": "sys",
+   "process": [],
+   "kind": "web",
+   "order": 10
+  },
+  {
+   "title": "계측 데이터",
+   "url": "https://spc.example/",
+   "description": "가상 예시",
+   "category": "sys",
+   "process": [],
+   "kind": "web",
+   "order": 20
+  },
+  {
+   "title": "품질 이슈 관리",
+   "url": "https://qms.example/issues",
+   "description": "가상 예시",
+   "category": "qa",
+   "process": [],
+   "kind": "web",
+   "order": 30
+  }
+ ]
+}

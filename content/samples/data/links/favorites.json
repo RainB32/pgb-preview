@@ -13,7 +13,6 @@
     { "title": "시스템 A", "url": "https://system-a.example/", "description": "계측값 조회 (예시)", "category": "sys-measure", "process": ["SBA", "SS"], "kind": "web", "order": 10, "pinned": true },
     { "title": "시스템 B", "url": "https://system-b.example/issues", "description": "이슈 관리 (예시)", "category": "collab-issue", "process": [], "kind": "web", "order": 20, "pinned": true },
     { "title": "시스템 C", "url": "https://system-c.example/lot", "description": "생산 이력 조회 (예시)", "category": "sys-prod", "process": [], "kind": "web", "order": 30, "pinned": false },
-    { "title": "공유 폴더 D", "url": "\\\\share-d\\blade", "description": "블레이드 자료 (예시)", "category": "collab-doc", "process": ["SS"], "kind": "share", "order": 40, "pinned": false },
     { "title": "규격 문서함", "url": "https://docs.example/std", "description": "사내 규격 문서 (예시)", "category": "doc-std", "process": [], "kind": "web", "order": 50, "pinned": true },
     { "title": "설비 업체 E 지원", "url": "https://vendor-e.example/support", "description": "볼 어태치 설비 기술 지원 (예시)", "category": "vendor-eqp", "process": ["SBA"], "kind": "web", "order": 60, "pinned": false },
     { "title": "자재 업체 F", "url": "https://vendor-f.example/", "description": "솔더 볼 자료 (예시)", "category": "vendor-mat", "process": ["SBA"], "kind": "web", "order": 70, "pinned": false },
