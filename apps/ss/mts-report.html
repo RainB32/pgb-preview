@@ -110,6 +110,19 @@ document.documentElement.setAttribute('data-theme',t);})();
 .pgb-hdr .pgb-sib.on { background: var(--pgbh-accent); color: var(--pgbh-accent-ink); border-color: var(--pgbh-accent); }
 .pgb-hdr .pgb-sib.off { color: var(--pgbh-muted); }
 .pgb-hdr .pgb-fsub { padding: 4px 8px 0; color: var(--pgbh-muted); font-size: 11px; }
+/* alpha.16: 관계도 엔진의 앱 탭 줄은 숨김 (메뉴 줄이 대신) */
+[data-pgb-solo] #view-apps .ap-tabs { display: none !important; }
+/* alpha.16: 공정 표시 · 제목 크기 · 간격은 허브 본문(#phead · #stabs)과 같게 */
+.pgb-hdr .pgb-pchip { all: unset; cursor: pointer; padding: 2px 10px; border-radius: 999px; background: var(--pgbh-accent); color: var(--pgbh-accent-ink); font-weight: 700; font-size: 13px; }
+.pgb-hdr .pgb-head { padding: 18px 24px 4px; }
+.pgb-hdr .pgb-title { font-size: 19px; }
+.pgb-hdr .pgb-sibs { padding: 4px 24px 10px; }
+.pgb-hdr .pgb-gtw { position: relative; display: inline-block; }
+.pgb-hdr .pgb-tab { cursor: default; }
+.pgb-hdr .pgb-gpop { display: none; position: absolute; left: 0; top: 100%; z-index: 2147483001; padding: 8px; gap: 6px; flex-wrap: wrap; width: max-content; max-width: 520px;
+  background: var(--pgbh-card); border: 1px solid var(--pgbh-line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.pgb-hdr .pgb-gtw:hover .pgb-gpop { display: flex; }
+.pgb-hdr .pgb-tabs { overflow: visible; }
 
 :root { --bg: #f6f7f9; --card: #fff; --ink: #1d232b; --muted: #56606c; --line: #d9dee5; --accent: #2457a6; --accent-ink: #fff; --accent-bg: #e8effa; --off: #eceff3; --offink: #6b7480; --err: #b3261e; --ok: #1e7b3a; }
 * { box-sizing: border-box; }
@@ -233,25 +246,25 @@ table.st input.n { max-width: 90px; }
 </style>
 <script>
 (function () {
-  var shown = false, EXP = { n: 615103, c: 1024, h: '35ae33e2741cc7c6a29ad42252b23d29e8b0878d51ef12150f93530d1dcabe7eff7256a2ca631c084e821ad7a5fdd82d1de69029cd2830d726fd677c76045d55abec498f220c491a76311bd72bcb83831572912916fede606c9844eeec9ddf1784e3c2aeeb1c194797dc70ca6b0ead0925d9ff7e5a2b4ed94d81a1c3d6457442' +
-    'dfa65e1216f4b4f01935b2a53f9ab6968c9a89be1724d2ffc6965e7b05f91836a3c7a2f69060f6a0e03a039248ddbadfb0417b4aa4c720a156006d0e3922715ab1d7504ce0352f8bfca7d4e9c5ace59f499dc11de7a00e5f8d6dd604e91a3dca9d47a95ce85092d3d8965547f46c740e0522515a6c8a7e9709da21bdb018cc0d' +
-    '9752f48d8a0676cc0972a19dca72550a43e1b91f587604b255bafc582e5897f130cd94c3062ad0703f4fe4b9e3a9824c41f6f3ac25b13829b70026b2dc4796dbfe6e17f4257609f930c0a9b97b53db32b8e6c84d769403221979f9bfaa7ba40f111b41334f01c019aff8c5948f2a2ae312153c86694ff6e19520234623f392c8' +
-    '2441158273e3eaed03004a0ecd55e0781737c2e21b097eb7031830d9d9f7c2ef337548911bf3f3b8e3315e77eb0b71704378607b333c4a8b3d20c7611ba05b29cacc96ba4bde62c3b7b950dde02e10f27b81df9f021bd0957c0be7d8e6e6fcdad029a815404abc26b3641596caddd5eb2c034dece50c9d51bfd646d19ca0d05d' +
-    '033cbb397d34e7e7aa384353ca01560487f14d743da6fbb6a5e9eb2cf7aa3465548846167756979907e1c8e21a251e7da28d03a45805e5283191bc40306147d0e42f393c20583d5bb885339c8795a06730f383cd90d57959832105aa67ad1bdc3312ef5fa781f65e83576dc7012c5151c924e6ed4660988ec65e631efef67c9d' +
-    '9233c32e0970721083ccb2a67470f7d97d0cb76f7498b4cb51473fd647eb63c6c98a19c1b7ed5bd45c3a9d532e922ccd28145e76f2d72d72cf364d4687069b5ea4e258dee6d516bb47b6e2fa6401676a03f20ecee1754c2f11cd9f88303b8b76d1ddeec3c7d52ec62dc211956f7f3a91f32b2d3114b37cd949ffce2aae0fc67b' +
-    'c2e41b37ab765effb9021c6736a53b1aff55ab3ba4370032e3bc3e23a26669b3959adade474b35de3ffe4a5be06105124d6925472cf59584a2da001e02f66a3bb78873293002bb17aef0a22d23ce9bc16ebba69c3fab63086e50aeb925d08e79ce318e9107b282a284251a610833dfd5c16474fb1dd1baac2b20e24a9b2caf36' +
-    '973b60965fb631b68ec6905987f48f3aecbc3b579150551247b2089fb7eac7f1ba440276eaf58d9a8e2c77def98f648d6bd1ba00ec24c5217764d985fcf86fa024d956af9ab4660efd6f21f79b9ad30a0059f0f5baf66911407339e31cd792592fe27ece7680353401d3fd31b87bbc4f3bed1827b23de29ace58aca4a4cc230f' +
-    'a685418bdfc264ccc1f109c8a7a9a848e5fc139db2328b6c784f00441f986df29a9e6d782c22e9941ebddd88b4c0d1711d36a69a50fb356d96254e8cd76c8bc95c2f9f6cef75dbba3b780ada23a772d31e898a2a86b8f8e3aaa961ba521dea17621bbc5d46c405dc0fe369a1424e36988f186949394439c76ffd1233f4d98a76' +
-    'ca7d32968dfff3304fef94a95e79ce088a3e8e19eb8204fea2b65fc2d01d2b3508b0e0583a68529cf97ef1bbc25d96838564b58347e1550ed56d8448b88e820b403f59de1c7e796cd03218f81b9564e4e82b434c82b683a0a91fb25418ce61688aa003c9f0cf9c7672f798be0f810b0156b0a6c2eeed4ef690076ed0be2daaf5' +
-    '620ae03b7e50c68c3777e72dc7049daa5798dd14c681343c0b68b65f1385ad640bd3259226ef4427f0c14864bbcfa5a7b31a14db96657eed768a693aad4e719d2486232cce300e0027da55920fba851d0115f03f62a1b0b1b7d0e47cec2465413a4dc054a3e42c9b085f731010feace5bd77006cdc0d2ee1b5c31da6137e9522' +
-    'b35a5cd05ab25ee665c2b3328d1cd5af210918d13bbfbf1b13f7dd35ec5cf9287d5f6f59fe06cbbe40a7b967c98fc55f95caa41519ca57bde05696701de4afa00785a2aa2bd3e9c8c9fc69a6e3404d04d997c325a24114f6d28fa4b7c90520246ff30e9992f35063e0ff10fa510e5b8de6b928051cefbeb2918a4844c5197f48' +
-    'a8b77a991dc718f728f60c372e375222cd4b3b54c1037fa7abc2798398bdf24ca2a42e7e674d5cd0058ffadce95844e9945199283a9439b621fcdbf333ac61c1b60231cdbf98ac63fc63db59f319a041dd332f8f05aef88430db83ee78354814fb319830b854c44d538d1b5e4272e01a6ebe2be4ef71cf333b3e9ba6bb31ef05' +
-    '7f08f46140752678358c45e24ce4b235f9b2fb682204d6737fd1fa64b1af437740e5fbf589075848a4d4498c428322c1f687c62b1ba6d2006931f928996eadceca121bc11fd1681269de71e82ea14c055ccc90d69745f20ec7dfa2fd8892a2f2e17115a19a4cbb2463a70f08176b5608f7cb6eb5b754d92fa855db1218c0b586' +
-    'b8638a8cc844f0f180f8a46858ea68e89160878b641fe3f9368b875958523b133643f513303c104afc8aa10fda7cfd92a3f9af24c19f49410d94fbdc4d3d119e6ac090e10b48510a1e5712471efef6033d9f9fa5415ec5b748c6745ab2340c2f7fd082337afc2cd8634a5c9f27789338cea9f2b7e04d4762f84d4c196a57a368' +
-    'fa5fcfce32d51a2e284ececf0e2475eb70ce83f9fd9b286895ea37d51e780d25ede5f0fe7c209ba074f458ecff832b33a49687306682b0303bbdc7b31396d74f8916d0f101132294f46f03fc7ff5e21a70c8e06f8f075ec64880591f9dc8c030bb86c9ae3bcea7ee64332777e02f78318acf0f9de6b0cba13744e6cd6840afe7' +
-    '82327e975b4c3566cff5b871d31a8870ef7310a0c370e23e76cefb849008e488ede54611972b3ad757e5665677a785584c8291ef4d9a5708f4b1a44639946ca49482ad7c6fa5bbbe45103e864a1f9afbc269bf065a5697375abca0f4512ac2a28c493db6c0dcb230624de372c4354b31cbb3d150904e0cf69c5de7e5ede6f061' +
-    'bd9840326abe533aee60cfc9b69dcc73e7fb427d92b71cd5a5e1bcd3919937bdcf37d5af79ef4492d489379711a0a8bcc7e171bbff9f3ae6e7249c46d4e59e944f1bb99e12aefb9aa073086e57bed03159e79dfb8380f40d9ad1c7330bb08c91cfe7d18c1d8675df50432ad058dff30615af22e666e025b391b65926eaa1e39e' +
-    'f89c4ade7b90427d3bd681c8675781808abe2af5d9c38a91a516c674110d35c4cde0cb1891fbe00662a1d066be5cf03f81e5e3714c52c37fb20333cf849d2a9d33c8483c7f8541963933a1254d1cbf2dedf735b085652950320ccfea69d7771ef2612f7f' };
+  var shown = false, EXP = { n: 619120, c: 1024, h: 'd76920ae741cc7c6a29ad422e566d17cde5aec849ccf8e8b7d49c1261841d2a2979f950d6fd5c47c85ebd6538e175ac1376613620bc156e7f7612c9a0bc2d53253a91f2851355db84b23b61e01a22715f36858b29b7c9ccef222cdb0d9688345b820026d366a61dc7fad449e6e2a812238995a9dc71c7291867ef3ed2c0bd271' +
+    '4f21927583cbec4500230b01e2ca09889a7ef4850b30dbd8b1d603f53c1d87107f328e299b700b994c305ecb00904fcc85c2f2bee4231041d6cb8e3b59e2961bd5900074953718a0beaa8068b9e0ba0d1a4969380a73d49d9f63331b7a9382920bd3132cf66837a28113480f2396152ca78ce88b6ff599a01869382e91efdf8c' +
+    '334e698a27e7cd8ade6f1a5dc870025806d59f05dba8114703bbc878fcabe4c46a78794c87189e6389d4f1530548d3f68066795ce4db25b1b65bf7170f94b17e59cdaff9f095832b31e7be3e0a84261505df244a4e9b15f4f3043b3fd62cd8027d023691844e1734987a10db88de123810a8f878dabc7ddc06cc57fdb76fc6cd' +
+    '39e53b50112d3a8af74220b8eabeb59898d01761d2cd67a25add7bf769a3efe8078d8ae94fe38e33e79cea4b3273584461e30bde4c4c3c68a7987a743ee305cda6ded741684418efffd6cff6ca86996af638793a37db4ce1eb4235659cbe4b7fb0fa4ea83d5fc8e7a2025c8ebe3ba45e3fd45e20c1a230fefd3747e74245d37a' +
+    '6c9e45eebdf319487046602313cd6fc881df632daaa9265cd3b71de772b1e861e785a3c105d6b5a2ef4a112804bd22b4936a09962978cfbc78a34dd355c23348ed38d4d5a37ec385645e2ea7321ec8f7576c1d480142ebc38b1df9a8e07eb97481cfd0bc81a46ccab7a2fed564adca0a3dc146e6948d61dee711a76e7589ca6c' +
+    '937ee2583470f7cf46162bf2760df561d6961918f7ebd8de6d125d3dd4cfb95acc352a771a10d22923770758167165560bec56eef3dc1e18d39c98ba75d165b3b8e1303804480d1ed62453e899e56fbd869193aee480edca3776a6b266dcb5a3c516c3c002611914d6e54da4c5ff7c3453511e7f98622bd7e721e6bbfdd2a75d' +
+    'fa4a9bbf280b36e44d4038cefe41837196ae9207c754264515539fe98001c295cece1aa5998efc0142209155c88384d738cb6d6acaf1608306510115a664008a3377de4a354a2f6d97c5760f6409773be4340d513f7f6d13b6ce77a2fe82b5ab9256eb00c9724066f9c17b37f5def22570aa3ad85a857696a7abd22c8264f2ff' +
+    '8bfd4707c76154f3c074a9830a51fa1ddc3441c5d2b65159947e3d75b166e6f47f1bd6311a71ef45eb70d2180444cb080df989985d5f105c824ac2d5bef5d44c5e4103aae8aaa1cc53f7170fe4b657d6da6ae0d967cd4d17da6fb6f978ef6d6cde76c6512ef9b751f5cbe9f384fef733a5b9936873be319f7ca8a6d24c7361cd' +
+    '73178e7e621e1ae65690318fedf33f35494a29410b9b63cad3b201dfdbbdc9de256066588e55379c364c570a4e36b770b3e0596831277a58d7d250807a10ce0ee473c2d4beeb9b6b4a5e6be54f98744105ccf5281483f166fb6b994956fddd679d093ccf188a400194edd50eac33f821b0fb6890e727f47cc6a38ca30f73baed' +
+    '96622e2f8db14205bbdabfc97c77a92b794cc0164e23276666d26f5483e7bdf1fac40d03073bf73e7ff93efe65d97d4b163884d6e5e1ac8a1a1ef4fd618bb9ea4d21a27b136958390d4de2c1bff1f4963cdb242797af42b74ccce183daa5e445759690aeb6dfff4f796b8c2d0ce61777b177e089b471604ecff8b9ff890bd81e' +
+    'ce92082dad5c6fd09642c61fbed25c869df7ad8cea60d18cdfa1aa334bfbb795730667342b04b14899c68fbae32ccfa61d5f06f4c9b6e077eeda84d14d6e087f983d6a826e1540281e3afbb5f299507d12734670b6ed90873fdb2e30acbb2d840e10ae939f91387272c3ccac6554a45260286145fd5362dcae841b02d67cde02' +
+    'a52f0341be39a8e9ff208334c97986b0ecb93ec1ef7dcd2d21b9131a6ee8f281fadbedfc9e883e76730c55570ad2321c20a2961958d235c7db20b2d190f452a483b11a55ff00e1578ee74214f672fb77f64773439a430f5f7c8e9f74548b66ec8b79574b7f0254264798e7d2e3eb4794b2c9ed650335e1a7b1e257c03ace1b92' +
+    '74affa6e287f0f79e97cce0be45cf0b227f893fd6f43e80d6805e4551bce359560e2e42a118bfc31b6e656feee3fe064c25c49148bac46205833db93fae140b118261d045480a7a5a1b7082de6cecace55b8971553ce91d2f83dd345e6b7c232ae4d21e3caa525f97d2ab102afd86cb3ccd9ae8a2ee7c0adca724ad0fd574641' +
+    '226383127825b8869a2f73a39284340f7a5db32d1b5f5ae06b3d29958c90dd29e0a7c6c9be3f688e6e946bd3eb95b3331901462ce8882fe329b38b9695bb50970c06ecedd09982412dedf7609adcec56317c7030895f401f2a6da7f1fcb79849ec67759740aab07e90f91781743d39489ad8338aade1351ad189d0d17dc370e8' +
+    'ed1318e3483ec486792a0de46e41cfdddc8ec4e15c217d73cd4aeb33c359f78fb9ef29cca6eb5abb586696ef556b1e6a5824bb70254a6cca4beb557848c11a3b48d35e9fc314e0aeb2478657c6c43257c300d4bc8b4f29d07ba08b39252e97db72d1e0d887bf5b3a87c4acb84b2e4d70832a2e95bb59d8b123761cc47e5d7f13' +
+    '171dc9a044b44ba560da40de8d03036afc56a855de5ed1e5ac86d0d9582e5cfd30a68b8a36f694e3f3333373b07aaf30e5fc70cadbddc01243f6d051ee57c95e66670681f589bffed11e7454f610724ff62aa814997bceddc41250f80554a783c17df9c085c60e09667ed18f165c5e0a43f22f6e9136dc42a78081a61f65ca41' +
+    '908ce24c27e206f50f9b034eae1a5f9829789c63ce3c2add739e0e288078a6174f4ec4ee5cf168389bb9222963d84c2dd6853b92e7aafccba8609095ab617620d15ee8877d59426043f3315c8fe1bd0c5ebc68a060330931d318e7e5f320c0a0c3efa3e47d0fa0c6fe4b928787aedefd0f2f203af7f4d9fe8426bf4296333da9' +
+    'dbfc275b4851084e8a45e015505f2d8ec8b86f6130b419a8a55bd1940bdae0e8fd513c75e10c4a7b601f8ceea1ede5110a97f110517a2336c09973594cb908eed06a426e1c63de1d524ee48574fbd99daf6fc091b3c4b30ec99d873eaa401f92266a21d95fb6b7527d8465c1771b908072250cfbe7fa9350fcf2fc4e4bddd917' +
+    '7a6287b9945667678fb08e94c62758fc69e7ab3f36a947018b7299519ba27f5d4088726eafbd17720de7e3c21a298db75a215e55e1e8c9e8ad0da7c530d41e448b99f4e246e64dbcc360e7d273ed558bf9705a04fcc9e63376fb9b9b1dfcb686946eab711dac06e66446f2d8545320542ba5bdcd' };
   function show(title, detail, extra) {
     if (shown) return; shown = true;
     var box = document.getElementById('bootMsg');
@@ -469,7 +482,7 @@ table.st input.n { max-width: 90px; }
 }
 </script>
 <script data-main>
-window.PGB_APP = {"path":"SS \u203a MTS Report","leaf":"","ver":"0.2","back":"#/ss/report","keys":[],"hub":"../../index.html","gb":"2.4.0-alpha.15","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg"
+window.PGB_APP = {"path":"SS \u203a MTS Report","leaf":"","ver":"0.2","back":"#/ss/report","keys":[],"hub":"../../index.html","gb":"2.4.0-alpha.19","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg"
 :"#e8effa","off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128","ink":"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8","accent-ink":"#0b1220","accent-bg":"#223147","off":"#232931","offink":"#8a939e"
 ,"err":"#f2b8b5","ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea","accent":"#1f3c88","accent-ink":"#ffffff","accent-bg":"#dde5f6","off":"#e6ebf5","offink":"#6a7489","err":"#b3261e","ok":"#1e7b3a","top":"#1f3c88"
 ,"topink":"#ffffff"},"mono-hi":{"bg":"#ffffff","card":"#ffffff","ink":"#000000","muted":"#303030","line":"#000000","accent":"#000000","accent-ink":"#ffffff","accent-bg":"#e0e0e0","off":"#f0f0f0","offink":"#555555","err":"#000000","ok":"#000000","top":"#000000","topink":"#ffffff"},"mono-lo":{"bg":"#efefef"
@@ -481,7 +494,14 @@ window.PGB_APP = {"path":"SS \u203a MTS Report","leaf":"","ver":"0.2","back":"#/
 ],["commonality","Commonality","Failure Analysis"],["ref","\ucc38\uace0\uc790\ub8cc","Reference"]],"com":[["product","\uc81c\ud488\uc815\ubcf4"],["standard","\ud45c\uc900\uc815\ubcf4"],["sop","SOP"],["term","\uc6a9\uc5b4 \uc0ac\uc804"],["refs","\ubb38\ud5cc"],["util","Utilities"]],"procs":[["BL","Back Lap"
 ],["SAW","Wafer Saw"],["SMT","MLCC SMT"],["DA","Die Attach"],["WB","Wire Bonding"],["FCM","Flip Chip Mount"],["UF","Under Fill"],["C-MD","Compression Mold"],["T-MD","Transfer Mold"],["MK","Marking"],["SBA","Solder Ball Attach"],["SS","Saw Sorter"],["SHD","EMI Shield"]],"groups":[["process","Process"]
 ,["equip","Equipment"],["product","Product"],["material","Material"],["data","Data Analysis"],["defect","Failure Analysis"],["ref","Reference"]],"group":"data","gname":"Data Analysis","mg":{"concept":"process","atlas":"process","newcheck":"product","equipment":"equip","report":"data","defect":"defect"
-,"commonality":"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"row":[["MTS Report","apps/ss/mts-report.html?from=hub","active"]]},"skin":"hub","home":"#/ss"};
+,"commonality":"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"rows":{"process":[["\uacf5\uc815 \uc0c1\uc138","apps/ss/concept.html?from=hub","active"],["\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998","#/ss/atlas","active"],["\ub9c8\uc778\ub4dc\ub9f5","apps/ss/lab.html?solo=1&from=hub#mindmap"
+,"active"],["\uba54\ucee4\ub2c8\uc998 \ud750\ub984\ub3c4","apps/ss/lab.html?solo=1&from=hub#mechanism","active"],["\ube14\ub808\uc774\ub4dc \uadf8\ub9bc","apps/ss/lab.html?solo=1&from=hub#blade","active"],["\uc5f0\uacc4","apps/ss/lab.html?solo=1&from=hub#linkage","active"],["\uc124\ube44 \u00b7 \uc2a4\ud15d"
+,"apps/ss/lab.html?solo=1&from=hub#steps","active"],["DB (\uc5c5\uccb4 \uc790\ub8cc)","apps/ss/lab.html?solo=1&from=hub#db","active"],["\uc6a9\uc5b4 \uc0ac\uc804","#/ss/atlas/term","active"]],"equip":[["\uc124\ube44 \uc815\ubcf4","#/ss/equipment","active"],["Saw \uc0c1\uc138","apps/ss/tools.html?from=hub#detail"
+,"active"],["Unit \ud578\ub4e4\ub9c1","apps/ss/tools.html?from=hub#handling","active"],["Tool","apps/ss/tools.html?from=hub#contact","active"]],"product":[["Blade RI (Blade \uc120\uc815)","apps/ss/blade.html?from=hub","active"],["\ube14\ub808\uc774\ub4dc \ucf54\ub4dc \ud574\ub3c5\uae30","apps/ss/lab.html?m=newcheck&from=hub#apps/a1"
+,"active"],["\uc0c1\ud638\uc791\uc6a9 \uc9c0\ub3c4 (Risk Index)","apps/ss/lab.html?m=newcheck&from=hub#apps/a3","active"],["\ud615\uc0c1 \u00b7 \uc218\uba85","apps/ss/lab.html?m=newcheck&from=hub#apps/a8","active"],["\ubc29\uc2dd \uc120\ud0dd","apps/ss/lab.html?m=newcheck&from=hub#apps/a11","active"]
+],"material":[["Material Information","#/ss/material","active"],["Simulator","#/ss/material/sim","active"]],"data":[["MTS Report","apps/ss/mts-report.html?from=hub","active"]],"defect":[["\ubd88\ub7c9 \uc720\ud615","#/ss/defect","active"],["\uc601\ud5a5\uc778\uc790","#/ss/defect/f","active"],["\uc5f0\uacb0\uad00\uacc4"
+,"#/ss/defect/r","active"],["\uc9c4\ub2e8 \ub3c4\uad6c","#/ss/defect/t","active"],["Commonality","#/ss/commonality","active"]],"ref":[["\ud45c\uc900\uc815\ubcf4","#/ss/ref/std","active"],["SOP","#/ss/ref/sop","active"],["\uc571","#/ss/ref/apps","active"],["Reference","#/ss/ref","active"]]}},"skin":"hub"
+,"home":"#/ss"};
 // \uacf5\ud1b5 \uba38\ub9ac\uae00 \u00b7 \uc544\ub798\ucabd \ub760 \u00b7 \uc18c\uc18d \ud45c\uc2dc \u00b7 \uc800\uc7a5 \ud0a4 \uc774\uc804 (\uc774\uc2dd \uc571 \uacf5\ud1b5, spec/52 \uacb0\uc815 D\u00b7I\u00b7L).
 // \ube4c\ub4dc\uac00 window.PGB_APP = { path, ver, back, keys, hub } \ub97c \uc55e\uc5d0 \ub123\ub294\ub2e4.
 (function () {
@@ -534,6 +554,10 @@ window.PGB_APP = {"path":"SS \u203a MTS Report","leaf":"","ver":"0.2","back":"#/
   // 1\uc904 = \uac00\uc774\ub4dc\ubd81 \uae30\ub2a5\ub9cc (\ub85c\uace0 \u00b7 \uc774\ub984 \u00b7 \uac80\uc0c9 \u00b7 \uc0ac\uc6a9\uc790 \u00b7 \uc0c8 \ud0ed \u00b7 \uc124\uc815 \u00b7 \ub9e4\ub274\uc5bc \u00b7 \uac1c\uc120 \uc694\uccad), \uacbd\ub85c\u00b7\ub4a4\ub85c \ub2e8\ucd94 \uc5c6\uc74c
   // 2\uc904 = [Process \u25be] \ubb36\uc74c \ud0ed \u2026 \u2605 \uc990\uaca8\ucc3e\uae30 \u25be \u00b7 \uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u25be
   var N = C.nav || null;
+  // \ud55c \ud30c\uc77c\uc774 \uc5ec\ub7ec \uba54\ub274\ub97c \ub9e1\ub294 \uc571(\uad00\uacc4\ub3c4 \uc5d4\uc9c4 lab.html ?m=newcheck \ub4f1)\uc740 \uc8fc\uc18c\uc758 \uba54\ub274\ub85c \ubb36\uc74c\uc744 \uace0\ub978\ub2e4 (alpha.16)
+  var MEN = (/[?&]m=([a-z]+)/.exec(location.search) || [])[1] || (N && N.menu) || '';
+  var GRP = (N && N.mg && N.mg[MEN]) || (N && N.group) || '';
+  if (N) { var mm = (N.menus || []).filter(function (x) { return x[0] === MEN; })[0]; if (mm) N.mname = mm[1]; N.group = GRP; N.gname = ((N.groups || []).filter(function (g) { return g[0] === GRP; })[0] || [])[1] || N.gname; }
   var h = el('div', 'pgb-hdr'); h.id = 'pgbHdr';
   var row = el('div', 'pgb-row');
   var logo = link('C.PKG', hub + '#/', 'pgb-logo'); logo.id = 'pgbLogo'; logo.title = '\ud648';
@@ -542,7 +566,8 @@ window.PGB_APP = {"path":"SS \u203a MTS Report","leaf":"","ver":"0.2","back":"#/
   var gv = el('span', 'pgb-gv', C.gb ? 'v' + C.gb : '');
   var q = el('input', 'pgb-q'); q.type = 'search'; q.placeholder = '\uac80\uc0c9 (\uba54\ub274\u00b7\uc9c0\uc2dd\u00b7\ubd88\ub7c9\u00b7\uc6a9\uc5b4\u00b7\ubb38\ud5cc)'; q.id = 'pgbQ';
   q.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && q.value.trim()) location.href = hub + '#/search/' + encodeURIComponent(q.value.trim()); });
-  row.appendChild(logo); row.appendChild(home); row.appendChild(gv); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
+  var pch = link(N ? N.P : '', hub + '#/' + (N ? N.p : ''), 'pgb-pchip'); pch.id = 'pgbProc';
+  row.appendChild(logo); row.appendChild(home); if (N) row.appendChild(pch); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
   var U = null;
   try { U = JSON.parse(localStorage.getItem('pgb.user') || 'null'); } catch (e) { U = null; }
   var ut = link('\ub3c4\uad6c', hub + '#/com/util', 'pgb-btn'); ut.id = 'pgbUtil'; ut.title = 'Utilities'; row.appendChild(ut);
@@ -551,6 +576,7 @@ window.PGB_APP = {"path":"SS \u203a MTS Report","leaf":"","ver":"0.2","back":"#/
   var nt = link('\uc0c8 \ud0ed', location.href, 'pgb-btn'); nt.id = 'pgbNewTab'; nt.target = '_blank'; nt.rel = 'noopener'; nt.title = '\uc774 \ud654\uba74\uc744 \uc0c8 \ud0ed\uc73c\ub85c';
   row.appendChild(nt);
   row.appendChild(link('\uc124\uc815', hub + '#/settings/user')); row.appendChild(link('\ub9e4\ub274\uc5bc', hub + '#/manual')); row.appendChild(link('\uac1c\uc120 \uc694\uccad', hub + '#/feedback'));
+  row.appendChild(gv);
   h.appendChild(row);
   var nv = el('div', 'pgb-nav'); nv.id = 'pgbNav';
   var pb = el('button', 'pgb-proc', 'Process' + (N ? ' ' + N.P : '') + ' \u25be'); pb.type = 'button'; pb.id = 'pgbProcBtn'; pb.title = 'Process'; pb.setAttribute('aria-expanded', 'false');
@@ -565,7 +591,12 @@ window.PGB_APP = {"path":"SS \u203a MTS Report","leaf":"","ver":"0.2","back":"#/
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !pop.hidden) popOn(false); });
   var tabs = el('div', 'pgb-tabs'); tabs.id = 'pgbTabs';
   ((N && N.groups) || []).forEach(function (g, gi) {
-    var a = link((gi + 1) + '. ' + g[1], hub + '#/' + N.p + '/g/' + g[0], 'pgb-tab' + (g[0] === N.group ? ' on' : '')); a.setAttribute('data-g', g[0]); tabs.appendChild(a);
+    // alpha.16: \ud0ed\uc740 \ub204\ub974\uc9c0 \uc54a\uace0, \ub9c8\uc6b0\uc2a4\ub97c \uc62c\ub9ac\uba74 \uadf8 \ubb36\uc74c \uba54\ub274\uac00 \ud3bc\uccd0\uc9c4\ub2e4 (\ud5c8\ube0c\uc640 \uac19\uc74c)
+    var w = el('span', 'pgb-gtw');
+    var a = el('span', 'pgb-tab' + (g[0] === GRP ? ' on' : ''), (gi + 1) + '. ' + g[1]); a.setAttribute('data-g', g[0]); w.appendChild(a);
+    var gp = el('span', 'pgb-gpop');
+    ((N.rows || {})[g[0]] || []).forEach(function (it) { gp.appendChild(link(it[0], (it[1].charAt(0) === '#' ? hub : hub.replace(/index\.html$/, '')) + it[1], 'pgb-sib' + (it[2] !== 'active' ? ' off' : ''))); });
+    w.appendChild(gp); tabs.appendChild(w);
   });
   nv.appendChild(pb); nv.appendChild(pop); nv.appendChild(tabs); nv.appendChild(el('span', 'pgb-sp'));
   var root = hub.replace(/index\.html$/, '');
@@ -614,15 +645,20 @@ window.PGB_APP = {"path":"SS \u203a MTS Report","leaf":"","ver":"0.2","back":"#/
   });
   h.appendChild(nv);
   // \ubcf8\ubb38 \uba38\ub9ac: \uba54\ub274 \uc774\ub984 \u00b7 \u2606 \u2026 \uacbd\ub85c (\uacf5\uc815 \u203a \ubb36\uc74c \u203a \uba54\ub274). \ud5c8\ube0c #phead \uc640 \uac19\uc740 \ubaa8\uc591
-  var rowL = (N && N.row) || [];
+  var rowL = (N && N.rows && N.rows[GRP]) || [];
   function abs(u) { return u.charAt(0) === '#' ? hub + u : root + u; }
   function base(u) { return String(u).split('#')[0].split('?')[0]; }
-  var onIx = -1;
-  rowL.forEach(function (it, k) {
-    if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
-    var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
-    if (onIx < 0 || (hs && location.hash.indexOf(hs) === 0)) onIx = k;
-  });
+  function findOn() {
+    var on = -1, best = -1;
+    rowL.forEach(function (it, k) {
+      if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
+      var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
+      var sc = hs ? (location.hash.indexOf(hs) === 0 ? 2 : -1) : 1;
+      if (sc > best) { best = sc; on = k; }
+    });
+    return on;
+  }
+  var onIx = findOn();
   var title = onIx >= 0 ? rowL[onIx][0] : (C.leaf || (N && N.mname) || (C.path || '').split(' \u203a ').pop() || '');
   var hd = el('div', 'pgb-head'); hd.id = 'pgbHead';
   var tt = el('h2', 'pgb-title', title); tt.id = 'pgbTitle'; hd.appendChild(tt);
@@ -660,6 +696,15 @@ window.PGB_APP = {"path":"SS \u203a MTS Report","leaf":"","ver":"0.2","back":"#/
     });
     h.appendChild(sr);
   }
+  // \uc8fc\uc18c\uc758 #\ubcf4\uae30 \uac00 \ubc14\ub00c\uba74 (\uc5d4\uc9c4 \uc548\uc5d0\uc11c \uc571 \u00b7 \ubcf4\uae30\ub97c \ubc14\uafc0 \ub54c) \uc81c\ubaa9 \u00b7 \uac15\uc870\ub97c \ub2e4\uc2dc \ub9de\ucd98\ub2e4
+  window.PGB_SYNC = function (name) {
+    onIx = findOn();
+    var t = onIx >= 0 ? rowL[onIx][0] : (name || title);
+    tt.textContent = t; path.textContent = t;
+    var ls = document.querySelectorAll('#pgbRow .pgb-sib');
+    for (var i = 0; i < ls.length; i++) ls[i].classList.toggle('on', i === onIx);
+  };
+  window.addEventListener('hashchange', function () { window.PGB_SYNC(); });
   // 3\uc904 (\uc571 \uc548\uc5d0\uc11c\ub9cc): \uc571\uc758 \ud0ed \u2026 \uc571 \ubc84\ud2bc(\u2699). \ub458 \ub2e4 \ube44\uba74 \uc228\ub294\ub2e4
   var cr = el('div', 'pgb-app'); cr.id = 'pgbAppRow';
   var sub = el('span', 'pgb-sub'); sub.id = 'pgbSub'; cr.appendChild(sub);

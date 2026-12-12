@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
-<title>SBA Ball Mount 인터랙티브</title>
+<title>Ball Mount Type</title>
 <script>
 (function(){var t='light';try{var l=JSON.parse(localStorage.getItem('pgb.look')||'null');
 if(l&&(l.theme==='dark'||l.theme==='night'))t='dark';}catch(e){}
@@ -110,9 +110,22 @@ document.documentElement.setAttribute('data-theme',t);})();
 .pgb-hdr .pgb-sib.on { background: var(--pgbh-accent); color: var(--pgbh-accent-ink); border-color: var(--pgbh-accent); }
 .pgb-hdr .pgb-sib.off { color: var(--pgbh-muted); }
 .pgb-hdr .pgb-fsub { padding: 4px 8px 0; color: var(--pgbh-muted); font-size: 11px; }
+/* alpha.16: 관계도 엔진의 앱 탭 줄은 숨김 (메뉴 줄이 대신) */
+[data-pgb-solo] #view-apps .ap-tabs { display: none !important; }
+/* alpha.16: 공정 표시 · 제목 크기 · 간격은 허브 본문(#phead · #stabs)과 같게 */
+.pgb-hdr .pgb-pchip { all: unset; cursor: pointer; padding: 2px 10px; border-radius: 999px; background: var(--pgbh-accent); color: var(--pgbh-accent-ink); font-weight: 700; font-size: 13px; }
+.pgb-hdr .pgb-head { padding: 18px 24px 4px; }
+.pgb-hdr .pgb-title { font-size: 19px; }
+.pgb-hdr .pgb-sibs { padding: 4px 24px 10px; }
+.pgb-hdr .pgb-gtw { position: relative; display: inline-block; }
+.pgb-hdr .pgb-tab { cursor: default; }
+.pgb-hdr .pgb-gpop { display: none; position: absolute; left: 0; top: 100%; z-index: 2147483001; padding: 8px; gap: 6px; flex-wrap: wrap; width: max-content; max-width: 520px;
+  background: var(--pgbh-card); border: 1px solid var(--pgbh-line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.pgb-hdr .pgb-gtw:hover .pgb-gpop { display: flex; }
+.pgb-hdr .pgb-tabs { overflow: visible; }
 
 
-/* SBA Ball Mount 인터랙티브 (spec/60 SBA): 방식 비교 2D · 조건 시뮬레이터 · 정렬 오차 계산기.
+/* SBA Ball Mount Type (spec/60 SBA): Type 비교 2D · 조건 Simulator · 정렬 오차 계산.
    색은 허브 테마 변수 (shell.js skin 'hub'). 아래 값은 바로 열었을 때 쓰는 기본값. */
 :root { --bg: #f6f7f9; --card: #fff; --ink: #1d232b; --muted: #56606c; --line: #d9dee5; --accent: #2457a6; --accent-ink: #fff;
   --accent-bg: #e8effa; --off: #eceff3; --offink: #6b7480; --err: #b3261e; --ok: #1e7b3a;
@@ -160,7 +173,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; }
 table.cmp th, table.cmp td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
 table.cmp th { color: var(--muted); font-weight: 600; white-space: nowrap; }
-table.cmp td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.cmp th.n, table.cmp td.n { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.cmp tr.cur td { background: var(--accent-bg); }
 .note { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
 .wrapx { overflow-x: auto; }
@@ -197,9 +210,9 @@ details.cols label { display: block; margin: 3px 0; }
 </style>
 <script>
 (function () {
-  var shown = false, EXP = { n: 78439, c: 1024, h: '5c47b6b1180279afb106df83b3cdf0530d58e275cdbe262a7d3aa2896d63b8d37a728fb7dc9288a0fdc8b2c4a896de17e641fd57476909eb52936a05ada7cb6b556125b84679285661ca4e4c953ce21e1ec82b6abe7d3e3822cc99ce4cfbca4188807b1eefe5fdf8d9c31a9c3251941f6e692f3e5105051dbf93a555e47e1c95' +
-    'dc2c5919c93cda4af66bf3f14fe04860735d29529dc237c4f361144dd916dee8307ee4054d72f518bbef2f836401a95883f1d55f3ee357b54bb7345d4725d6906cf09716fdc8fad2b8ee5f91fec0dcd27c5cf1f01308f37c847c065f7de5047fb08e458ef5a3c533da2c04d2eac668469cc6b6d567feaa36b5f8e6e812120bcb' +
-    '2ee8801e4c0f5a164bc97931b7ff992e5c04f189e9903270e2e4b51de5270244b4fc04cb4f3878161a49593a75e154b1cef132a8' };
+  var shown = false, EXP = { n: 81264, c: 1024, h: 'c0b118d5180279afb106df8397fd1cdb66ddbb8ef52b9219aa95368a624261a90a1095a2e5a8d3394f5ac716ed15b9f5bdd581647849462339cac425b1ac91f28ce8fd19665d695595a8afe5aa2380f97723319dc3b4e00a733f43b908c55e9f854adb6d7275d1cddf1794e337578b004f83b953e2f0932601607a20b47360b8' +
+    '57746b09942bb3b33116a34df22588beee75f3f79e7f2ebbb270180218877df24b044cf7cabf0941f2f355e993cddf228ccdb2547e52d51f6beba60bd1ac545927464e15ddefed093a4b8a7ac8161bca3854a2dba6d92e9b42c601e53ff2b903fda104d7872c1e9f5e14276007a0a3caa83aed05101127b09923812dcc9e0aed' +
+    'e9a3c3d5de409483ac8836979b7898e50f6f352b7200107d1384bb20437aaefd77dc2bb8b40a3b44fb9d0ac1dec922236db66463b72638840109d7fca3e4634a' };
   function show(title, detail, extra) {
     if (shown) return; shown = true;
     var box = document.getElementById('bootMsg');
@@ -240,13 +253,13 @@ details.cols label { display: block; margin: 3px 0; }
 <div class="bm" id="bm">
   <div class="bm-top">
     <div>
-      <h1>Ball Mount(볼 마운트) 인터랙티브</h1>
-      <p>방식 3가지를 2D로 비교하고, 조건에 따른 불량 위험과 정렬 오차를 가상 모델로 살펴본다. 숫자는 모두 가상 값.</p>
+      <h1>Ball Mount Type</h1>
+      <p>Ball Mount Type 3가지의 동작 비교, 조건별 불량 위험, 정렬 오차 (가상 모델 · 가상 값).</p>
     </div>
     <div class="seg" id="tabs" role="tablist">
-      <button type="button" data-tab="mount" role="tab">방식 비교</button>
-      <button type="button" data-tab="sim" role="tab">조건 시뮬레이터</button>
-      <button type="button" data-tab="align" role="tab">정렬 오차 계산기</button>
+      <button type="button" data-tab="mount" role="tab">Type 비교</button>
+      <button type="button" data-tab="sim" role="tab">조건 Simulator</button>
+      <button type="button" data-tab="align" role="tab">정렬 오차 계산</button>
     </div>
   </div>
 
@@ -258,10 +271,10 @@ details.cols label { display: block; margin: 3px 0; }
     <div class="grid">
       <div class="card">
         <div class="stage">
-          <svg id="side" viewBox="0 0 1400 380" role="img" aria-label="Ball Mount 옆에서 본 그림"></svg>
+          <svg id="side" viewBox="0 0 1500 380" role="img" aria-label="Ball Mount 옆에서 본 그림"></svg>
           <span class="badge" id="badge">[01/07]</span>
         </div>
-        <svg id="top" viewBox="0 0 1400 190" role="img" aria-label="위에서 본 배치"></svg>
+        <svg id="top" viewBox="0 0 1500 190" role="img" aria-label="위에서 본 배치"></svg>
         <div class="prog"><i id="prog"></i></div>
         <div class="ctrl">
           <button type="button" class="btn" id="bPrev" title="이전 스텝 (←)">◀ 이전</button>
@@ -274,7 +287,7 @@ details.cols label { display: block; margin: 3px 0; }
           <span class="exp"><label><input type="checkbox" id="expBg" checked> PNG 배경 빼기 (PPT용)</label></span>
           <button type="button" class="btn" id="bPngSide">옆 그림 PNG</button>
           <button type="button" class="btn" id="bPngTop">위 그림 PNG</button>
-          <button type="button" class="btn" id="bGif" title="이 방식 전체 스텝을 움직이는 그림(GIF)으로 저장">GIF로 만들기</button>
+          <button type="button" class="btn" id="bGif" title="이 Type 전체 스텝을 움직이는 그림(GIF)으로 저장">GIF로 만들기</button>
         </div>
         <div class="steps" id="steps"></div>
       </div>
@@ -288,13 +301,13 @@ details.cols label { display: block; margin: 3px 0; }
       </div>
     </div>
     <div class="card" style="margin-top:10px">
-      <div class="cmp-head"><h2>방식 비교표</h2>
+      <div class="cmp-head"><h2>Type 비교표</h2>
         <details class="cols" id="colsBox"><summary>⚙ 표 설정</summary>
           <div id="cols"></div>
         </details>
       </div>
       <div class="wrapx"><table class="cmp" id="cmp"></table></div>
-      <p class="note" id="cmpNote">Cycle = 이 화면 스텝별 가상 시간의 합, UPH = 3600 ÷ Cycle (Strip/h). 끝 Ball 신축 오차는 [정렬 오차 계산기] 탭 기본값(신축 0.030 %, Strip 216.8 mm)으로 계산한 예시. 실제 설비 값은 사내 자료로 확인.</p>
+      <p class="note" id="cmpNote">Cycle = 이 화면 스텝별 가상 시간의 합, UPH = 3600 ÷ Cycle (Strip/h). 끝 Ball 신축 오차는 [정렬 오차 계산] 탭 기본값(신축 0.030 %, Strip 216.8 mm)으로 계산한 예시. 실제 설비 값은 사내 자료로 확인.</p>
     </div>
   </section>
 
@@ -302,22 +315,22 @@ details.cols label { display: block; margin: 3px 0; }
     <div class="row2">
       <div class="card">
         <h2>조건</h2>
-        <div class="fld"><label for="sD">Ball 지름(볼 지름) <output id="oD"></output></label><input type="range" id="sD" min="150" max="500" step="10"><small>µm, 작을수록 가볍고 정전기·점착에 민감</small></div>
-        <div class="fld"><label for="sP">Ball Pitch(볼 간격) <output id="oP"></output></label><input type="range" id="sP" min="200" max="800" step="10"><small>µm, Ball 중심 사이 거리 (Pitch는 Ball 지름보다 커야 함)</small></div>
-        <div class="fld"><label for="sF">Flux 양(플럭스 양) <output id="oF"></output></label><input type="range" id="sF" min="30" max="180" step="5"><small>적정량 = 100 %</small></div>
-        <div class="fld"><label for="sH">Tool 높이(낙하 높이) <output id="oH"></output></label><input type="range" id="sH" min="10" max="400" step="10"><small>µm, 놓을 때 Nozzle 끝 Ball 아래 ~ Pad 사이 틈</small></div>
+        <div class="fld"><label for="sD">Ball Diameter <output id="oD"></output></label><input type="range" id="sD" min="150" max="500" step="10"><small>µm, 작을수록 가볍고 정전기·점착에 민감</small></div>
+        <div class="fld"><label for="sP">Ball Pitch <output id="oP"></output></label><input type="range" id="sP" min="200" max="800" step="10"><small>µm, Ball 중심 사이 거리 (Pitch는 Ball 지름보다 커야 함)</small></div>
+        <div class="fld"><label for="sF">Flux Volume <output id="oF"></output></label><input type="range" id="sF" min="30" max="180" step="5"><small>적정량 = 100 %</small></div>
+        <div class="fld"><label for="sH">Drop Height <output id="oH"></output></label><input type="range" id="sH" min="10" max="400" step="10"><small>µm, 놓을 때 Nozzle 끝 Ball 아래 ~ Pad 사이 틈</small></div>
         <button type="button" class="btn" id="simReset">기준값으로</button>
       </div>
       <div class="card">
-        <h2>위험도 (가상 모델)</h2>
+        <h2>불량 위험도 (가상 모델)</h2>
         <div class="risks" id="risks"></div>
         <svg id="simFig" viewBox="0 0 600 240" role="img" aria-label="조건 단면" style="width:100%;max-width:640px;display:block;margin-top:10px"></svg>
         <details class="basis" open>
           <summary>모델 근거 (공개 문헌 수준의 일반 원리)</summary>
           <ul>
-            <li><b>Missing Ball(볼 빠짐)</b>: Flux 점착력이 Ball을 Pad에 붙잡는다. Flux가 적거나, 낙하 높이가 높아 충격으로 튀거나, Ball이 작아 Nozzle에 정전기·진공 잔압으로 붙어 남으면 늘어난다.</li>
-            <li><b>Bridge(브리지·볼 붙음)</b>: Ball 사이 틈(Pitch − 지름)이 좁을수록, Flux가 많아 옆으로 퍼질수록 Reflow 때 이웃 Ball이 녹아 붙기 쉽다. 낙하 높이가 높으면 Ball이 굴러 옆으로 밀린다.</li>
-            <li><b>Extra Ball(여분 볼)</b>: Tool이 너무 낮으면 Nozzle 면이 Flux에 닿아 Flux가 묻고, 묻은 Flux에 다음 Ball이 엉뚱한 자리에 붙어 떨어진다. Flux가 많거나 Pitch가 좁으면 흘린 Ball이 Pad 사이에 남기 쉽다.</li>
+            <li><b>Missing Ball</b>: Flux 점착력이 Ball을 Pad에 붙잡는다. Flux가 적거나, 낙하 높이가 높아 충격으로 튀거나, Ball이 작아 Nozzle에 정전기·진공 잔압으로 붙어 남으면 늘어난다.</li>
+            <li><b>Bridge</b>: Ball 사이 틈(Pitch − 지름)이 좁을수록, Flux가 많아 옆으로 퍼질수록 Reflow 때 이웃 Ball이 녹아 붙기 쉽다. 낙하 높이가 높으면 Ball이 굴러 옆으로 밀린다.</li>
+            <li><b>Extra Ball</b>: Tool이 너무 낮으면 Nozzle 면이 Flux에 닿아 Flux가 묻고, 묻은 Flux에 다음 Ball이 엉뚱한 자리에 붙어 떨어진다. Flux가 많거나 Pitch가 좁으면 흘린 Ball이 Pad 사이에 남기 쉽다.</li>
             <li>점수 = 위 요인을 더한 값을 0~100 % 곡선(로지스틱)에 넣은 상대 지표. 실측 불량률이 아니다. 사내 조건 비교용으로만 쓰고, 실제 기준은 사내 자료로 맞춘다.</li>
           </ul>
         </details>
@@ -335,8 +348,8 @@ details.cols label { display: block; margin: 3px 0; }
         <button type="button" class="btn" id="alignReset">기준값으로</button>
       </div>
       <div class="card">
-        <h2>방식별 끝 Ball 위치 오차</h2>
-        <svg id="alignFig" viewBox="0 0 640 230" role="img" aria-label="방식별 오차 막대" style="width:100%;max-width:720px;display:block"></svg>
+        <h2>Type별 끝 Ball 위치 오차</h2>
+        <svg id="alignFig" viewBox="0 0 640 230" role="img" aria-label="Type별 오차 막대" style="width:100%;max-width:720px;display:block"></svg>
         <p class="note">정렬은 놓는 영역의 가운데를 기준으로 맞춘다. 신축은 기준에서 멀수록 커지므로 끝 Ball 오차 ≈ (정렬 기준 길이 ÷ 2) × 신축률. 1Up-1Step은 Strip 전체, 1Up-2Step·2Up-2Step은 절반 길이로 맞춰 오차가 절반쯤이 된다 (단순 선형 모델, Tool 열팽창·회전 보정 오차는 뺌).</p>
         <div class="wrapx"><table class="cmp" id="alignTbl"></table></div>
       </div>
@@ -347,7 +360,7 @@ details.cols label { display: block; margin: 3px 0; }
 
 
 <script data-main>
-window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball Mount Type","ver":"0.1","back":"#/sba/tools","keys":[],"hub":"../../index.html","gb":"2.4.0-alpha.15","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5","accent":"#2457a6"
+window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball Mount Type","ver":"0.1","back":"#/sba/tools","keys":[],"hub":"../../index.html","gb":"2.4.0-alpha.19","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5","accent":"#2457a6"
 ,"accent-ink":"#ffffff","accent-bg":"#e8effa","off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128","ink":"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8","accent-ink":"#0b1220","accent-bg":"#223147"
 ,"off":"#232931","offink":"#8a939e","err":"#f2b8b5","ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea","accent":"#1f3c88","accent-ink":"#ffffff","accent-bg":"#dde5f6","off":"#e6ebf5","offink":"#6a7489","err":"#b3261e"
 ,"ok":"#1e7b3a","top":"#1f3c88","topink":"#ffffff"},"mono-hi":{"bg":"#ffffff","card":"#ffffff","ink":"#000000","muted":"#303030","line":"#000000","accent":"#000000","accent-ink":"#ffffff","accent-bg":"#e0e0e0","off":"#f0f0f0","offink":"#555555","err":"#000000","ok":"#000000","top":"#000000","topink":
@@ -359,8 +372,13 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
 ],["defect","\ubd88\ub7c9 \ubd84\uc11d","Failure Analysis"],["commonality","Commonality","Failure Analysis"],["ref","\ucc38\uace0\uc790\ub8cc","Reference"]],"com":[["product","\uc81c\ud488\uc815\ubcf4"],["standard","\ud45c\uc900\uc815\ubcf4"],["sop","SOP"],["term","\uc6a9\uc5b4 \uc0ac\uc804"],["refs"
 ,"\ubb38\ud5cc"],["util","Utilities"]],"procs":[["BL","Back Lap"],["SAW","Wafer Saw"],["SMT","MLCC SMT"],["DA","Die Attach"],["WB","Wire Bonding"],["FCM","Flip Chip Mount"],["UF","Under Fill"],["C-MD","Compression Mold"],["T-MD","Transfer Mold"],["MK","Marking"],["SBA","Solder Ball Attach"],["SS","Saw Sorter"
 ],["SHD","EMI Shield"]],"groups":[["process","Process"],["equip","Equipment"],["product","Product"],["material","Material"],["data","Data Analysis"],["defect","Failure Analysis"],["ref","Reference"]],"group":"equip","gname":"Equipment","mg":{"concept":"process","atlas":"process","newcheck":"product",
-"equipment":"equip","report":"data","defect":"defect","commonality":"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"row":[["\uc124\ube44 \uc815\ubcf4","#/sba/equipment","active"],["Contact Map","apps/sba/tools.html?from=hub#contact","active"],["Ball Mount Type"
-,"apps/sba/ball-mount.html?from=hub","active"]]},"skin":"hub"};
+"equipment":"equip","report":"data","defect":"defect","commonality":"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"rows":{"process":[["\uacf5\uc815 \uc0c1\uc138","apps/sba/concept.html?from=hub","active"],["\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998","#/sba/atlas"
+,"active"],["\ub9c8\uc778\ub4dc\ub9f5","apps/sba/lab.html?solo=1&from=hub#mindmap","active"],["\uba54\ucee4\ub2c8\uc998 \ud750\ub984\ub3c4","apps/sba/lab.html?solo=1&from=hub#mechanism","active"],["\uacf5\uc815 \ube44\uad50","apps/sba/lab.html?solo=1&from=hub#compare","active"],["\uc5f0\uacc4","apps/sba/lab.html?solo=1&from=hub#linkage"
+,"active"],["\uc6a9\uc5b4 \uc0ac\uc804","#/sba/atlas/term","active"]],"equip":[["\uc124\ube44 \uc815\ubcf4","#/sba/equipment","active"],["Contact Map","apps/sba/tools.html?from=hub#contact","active"],["Ball Mount Type","apps/sba/ball-mount.html?from=hub","active"]],"product":[["Short Risk Index","apps/sba/short-ri.html?from=hub"
+,"active"],["Ball Height Simulator","apps/sba/ball-height.html?from=hub","active"],["Pad \ub178\ucd9c Map","apps/sba/lab.html?m=newcheck&from=hub#apps/H","active"],["Scale Slider","apps/sba/lab.html?m=newcheck&from=hub#apps/B","active"],["Bond \uc218","apps/sba/lab.html?m=newcheck&from=hub#apps/F","active"
+]],"material":[["Material Information","#/sba/material","active"],["Simulator","#/sba/material/sim","active"]],"data":[["MTS Report","apps/sba/mts-report.html?from=hub","active"],["Expanding / Warpage","#/sba/warp","active"],["DB \ubd84\uc11d","#/sba/dbana","active"]],"defect":[["\ubd88\ub7c9 \uc720\ud615"
+,"#/sba/defect","active"],["\uc601\ud5a5\uc778\uc790","#/sba/defect/f","active"],["\uc5f0\uacb0\uad00\uacc4","#/sba/defect/r","active"],["\ubd84\uc11d \uc124\ube44","#/sba/defect/m","active"],["\uc9c4\ub2e8 \ub3c4\uad6c","#/sba/defect/t","active"],["Commonality","#/sba/commonality","active"]],"ref":[
+["\ud45c\uc900\uc815\ubcf4","#/sba/ref/std","active"],["SOP","#/sba/ref/sop","active"],["\uc571","#/sba/ref/apps","active"],["Reference","#/sba/ref","active"]]}},"skin":"hub"};
 // \uacf5\ud1b5 \uba38\ub9ac\uae00 \u00b7 \uc544\ub798\ucabd \ub760 \u00b7 \uc18c\uc18d \ud45c\uc2dc \u00b7 \uc800\uc7a5 \ud0a4 \uc774\uc804 (\uc774\uc2dd \uc571 \uacf5\ud1b5, spec/52 \uacb0\uc815 D\u00b7I\u00b7L).
 // \ube4c\ub4dc\uac00 window.PGB_APP = { path, ver, back, keys, hub } \ub97c \uc55e\uc5d0 \ub123\ub294\ub2e4.
 (function () {
@@ -413,6 +431,10 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
   // 1\uc904 = \uac00\uc774\ub4dc\ubd81 \uae30\ub2a5\ub9cc (\ub85c\uace0 \u00b7 \uc774\ub984 \u00b7 \uac80\uc0c9 \u00b7 \uc0ac\uc6a9\uc790 \u00b7 \uc0c8 \ud0ed \u00b7 \uc124\uc815 \u00b7 \ub9e4\ub274\uc5bc \u00b7 \uac1c\uc120 \uc694\uccad), \uacbd\ub85c\u00b7\ub4a4\ub85c \ub2e8\ucd94 \uc5c6\uc74c
   // 2\uc904 = [Process \u25be] \ubb36\uc74c \ud0ed \u2026 \u2605 \uc990\uaca8\ucc3e\uae30 \u25be \u00b7 \uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u25be
   var N = C.nav || null;
+  // \ud55c \ud30c\uc77c\uc774 \uc5ec\ub7ec \uba54\ub274\ub97c \ub9e1\ub294 \uc571(\uad00\uacc4\ub3c4 \uc5d4\uc9c4 lab.html ?m=newcheck \ub4f1)\uc740 \uc8fc\uc18c\uc758 \uba54\ub274\ub85c \ubb36\uc74c\uc744 \uace0\ub978\ub2e4 (alpha.16)
+  var MEN = (/[?&]m=([a-z]+)/.exec(location.search) || [])[1] || (N && N.menu) || '';
+  var GRP = (N && N.mg && N.mg[MEN]) || (N && N.group) || '';
+  if (N) { var mm = (N.menus || []).filter(function (x) { return x[0] === MEN; })[0]; if (mm) N.mname = mm[1]; N.group = GRP; N.gname = ((N.groups || []).filter(function (g) { return g[0] === GRP; })[0] || [])[1] || N.gname; }
   var h = el('div', 'pgb-hdr'); h.id = 'pgbHdr';
   var row = el('div', 'pgb-row');
   var logo = link('C.PKG', hub + '#/', 'pgb-logo'); logo.id = 'pgbLogo'; logo.title = '\ud648';
@@ -421,7 +443,8 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
   var gv = el('span', 'pgb-gv', C.gb ? 'v' + C.gb : '');
   var q = el('input', 'pgb-q'); q.type = 'search'; q.placeholder = '\uac80\uc0c9 (\uba54\ub274\u00b7\uc9c0\uc2dd\u00b7\ubd88\ub7c9\u00b7\uc6a9\uc5b4\u00b7\ubb38\ud5cc)'; q.id = 'pgbQ';
   q.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && q.value.trim()) location.href = hub + '#/search/' + encodeURIComponent(q.value.trim()); });
-  row.appendChild(logo); row.appendChild(home); row.appendChild(gv); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
+  var pch = link(N ? N.P : '', hub + '#/' + (N ? N.p : ''), 'pgb-pchip'); pch.id = 'pgbProc';
+  row.appendChild(logo); row.appendChild(home); if (N) row.appendChild(pch); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
   var U = null;
   try { U = JSON.parse(localStorage.getItem('pgb.user') || 'null'); } catch (e) { U = null; }
   var ut = link('\ub3c4\uad6c', hub + '#/com/util', 'pgb-btn'); ut.id = 'pgbUtil'; ut.title = 'Utilities'; row.appendChild(ut);
@@ -430,6 +453,7 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
   var nt = link('\uc0c8 \ud0ed', location.href, 'pgb-btn'); nt.id = 'pgbNewTab'; nt.target = '_blank'; nt.rel = 'noopener'; nt.title = '\uc774 \ud654\uba74\uc744 \uc0c8 \ud0ed\uc73c\ub85c';
   row.appendChild(nt);
   row.appendChild(link('\uc124\uc815', hub + '#/settings/user')); row.appendChild(link('\ub9e4\ub274\uc5bc', hub + '#/manual')); row.appendChild(link('\uac1c\uc120 \uc694\uccad', hub + '#/feedback'));
+  row.appendChild(gv);
   h.appendChild(row);
   var nv = el('div', 'pgb-nav'); nv.id = 'pgbNav';
   var pb = el('button', 'pgb-proc', 'Process' + (N ? ' ' + N.P : '') + ' \u25be'); pb.type = 'button'; pb.id = 'pgbProcBtn'; pb.title = 'Process'; pb.setAttribute('aria-expanded', 'false');
@@ -444,7 +468,12 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !pop.hidden) popOn(false); });
   var tabs = el('div', 'pgb-tabs'); tabs.id = 'pgbTabs';
   ((N && N.groups) || []).forEach(function (g, gi) {
-    var a = link((gi + 1) + '. ' + g[1], hub + '#/' + N.p + '/g/' + g[0], 'pgb-tab' + (g[0] === N.group ? ' on' : '')); a.setAttribute('data-g', g[0]); tabs.appendChild(a);
+    // alpha.16: \ud0ed\uc740 \ub204\ub974\uc9c0 \uc54a\uace0, \ub9c8\uc6b0\uc2a4\ub97c \uc62c\ub9ac\uba74 \uadf8 \ubb36\uc74c \uba54\ub274\uac00 \ud3bc\uccd0\uc9c4\ub2e4 (\ud5c8\ube0c\uc640 \uac19\uc74c)
+    var w = el('span', 'pgb-gtw');
+    var a = el('span', 'pgb-tab' + (g[0] === GRP ? ' on' : ''), (gi + 1) + '. ' + g[1]); a.setAttribute('data-g', g[0]); w.appendChild(a);
+    var gp = el('span', 'pgb-gpop');
+    ((N.rows || {})[g[0]] || []).forEach(function (it) { gp.appendChild(link(it[0], (it[1].charAt(0) === '#' ? hub : hub.replace(/index\.html$/, '')) + it[1], 'pgb-sib' + (it[2] !== 'active' ? ' off' : ''))); });
+    w.appendChild(gp); tabs.appendChild(w);
   });
   nv.appendChild(pb); nv.appendChild(pop); nv.appendChild(tabs); nv.appendChild(el('span', 'pgb-sp'));
   var root = hub.replace(/index\.html$/, '');
@@ -493,15 +522,20 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
   });
   h.appendChild(nv);
   // \ubcf8\ubb38 \uba38\ub9ac: \uba54\ub274 \uc774\ub984 \u00b7 \u2606 \u2026 \uacbd\ub85c (\uacf5\uc815 \u203a \ubb36\uc74c \u203a \uba54\ub274). \ud5c8\ube0c #phead \uc640 \uac19\uc740 \ubaa8\uc591
-  var rowL = (N && N.row) || [];
+  var rowL = (N && N.rows && N.rows[GRP]) || [];
   function abs(u) { return u.charAt(0) === '#' ? hub + u : root + u; }
   function base(u) { return String(u).split('#')[0].split('?')[0]; }
-  var onIx = -1;
-  rowL.forEach(function (it, k) {
-    if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
-    var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
-    if (onIx < 0 || (hs && location.hash.indexOf(hs) === 0)) onIx = k;
-  });
+  function findOn() {
+    var on = -1, best = -1;
+    rowL.forEach(function (it, k) {
+      if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
+      var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
+      var sc = hs ? (location.hash.indexOf(hs) === 0 ? 2 : -1) : 1;
+      if (sc > best) { best = sc; on = k; }
+    });
+    return on;
+  }
+  var onIx = findOn();
   var title = onIx >= 0 ? rowL[onIx][0] : (C.leaf || (N && N.mname) || (C.path || '').split(' \u203a ').pop() || '');
   var hd = el('div', 'pgb-head'); hd.id = 'pgbHead';
   var tt = el('h2', 'pgb-title', title); tt.id = 'pgbTitle'; hd.appendChild(tt);
@@ -539,6 +573,15 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
     });
     h.appendChild(sr);
   }
+  // \uc8fc\uc18c\uc758 #\ubcf4\uae30 \uac00 \ubc14\ub00c\uba74 (\uc5d4\uc9c4 \uc548\uc5d0\uc11c \uc571 \u00b7 \ubcf4\uae30\ub97c \ubc14\uafc0 \ub54c) \uc81c\ubaa9 \u00b7 \uac15\uc870\ub97c \ub2e4\uc2dc \ub9de\ucd98\ub2e4
+  window.PGB_SYNC = function (name) {
+    onIx = findOn();
+    var t = onIx >= 0 ? rowL[onIx][0] : (name || title);
+    tt.textContent = t; path.textContent = t;
+    var ls = document.querySelectorAll('#pgbRow .pgb-sib');
+    for (var i = 0; i < ls.length; i++) ls[i].classList.toggle('on', i === onIx);
+  };
+  window.addEventListener('hashchange', function () { window.PGB_SYNC(); });
   // 3\uc904 (\uc571 \uc548\uc5d0\uc11c\ub9cc): \uc571\uc758 \ud0ed \u2026 \uc571 \ubc84\ud2bc(\u2699). \ub458 \ub2e4 \ube44\uba74 \uc228\ub294\ub2e4
   var cr = el('div', 'pgb-app'); cr.id = 'pgbAppRow';
   var sub = el('span', 'pgb-sub'); sub.id = 'pgbSub'; cr.appendChild(sub);
@@ -601,7 +644,7 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
   function ease(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
 
   // ================= \ubc30\uce58 (\uc606\uc5d0\uc11c \ubcf8 \uadf8\ub9bc, SVG \uc88c\ud45c) =================
-  var HIGH = 135, DOWN = 300, PLATE = { x0: 20, x1: 480 }, STRIP = { x0: 720, x1: 1120, mid: 920 };
+  var HIGH = 135, DOWN = 300, PLATE = { x0: 20, x1: 480 }, STRIP = { x0: 760, x1: 1160, mid: 960 };
   var BALL_R = 7, PITCH = 20, PAD_Y = 329, HOME = 250;
   // Strip \uc808\ubc18\uc758 Pad x (10\uac1c\uc529)
   function padXs(half) { var x0 = half === 'L' ? STRIP.x0 : STRIP.mid, a = []; for (var i = 0; i < 10; i++) a.push(x0 + 10 + i * PITCH); return a; }
@@ -612,38 +655,37 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
   // sec = \uac00\uc0c1 \uc2e4\uc81c \uc2dc\uac04(\ucd08), Cycle\u00b7UPH \uacc4\uc0b0\uc5d0 \uc500
   var COMMON = {
     m1: { short: '\ub3c4\ucc29\u00b7\uace0\uc815', title: 'Strip \ub3c4\ucc29 \u00b7 \uace0\uc815', sec: 1.0,
-      what: 'Flux\uac00 \uc774\ubbf8 Pad\uc5d0 \ucc0d\ud78c(\ub3c4\ud3ec\ub41c) Strip\uc774 Mount Stage\ub85c \ub4e4\uc5b4\uc640 \uc9c4\uacf5\uc73c\ub85c \uace0\uc815\ub41c\ub2e4. Mount Head(\ub9c8\uc6b4\ud2b8 \ud5e4\ub4dc)\ub294 Ball Plate(\ubcfc \ud50c\ub808\uc774\ud2b8) \uc704 \ub300\uae30 \uc704\uce58\uc5d0 \uc788\ub2e4.'
-,
-      why: 'Flux(\ud50c\ub7ed\uc2a4)\uc758 \uc810\ucc29\ub825\uc774 \ub5a8\uc5b4\uc9c4 Ball\uc744 Pad \uc704\uc5d0 \ubd99\uc7a1\uc544 \ub450\ub294 \uc811\ucc29\uc81c \uc5ed\ud560\uc744 \ud55c\ub2e4.',
-      risk: ['Flux \ubbf8\ub3c4\ud3ec\u00b7\ubd80\uc871 \u2192 Missing Ball(\ubcfc \ube60\uc9d0)', 'Strip \ud728(Warpage) \u2192 \uc815\ub82c \uc624\ucc28'] },
+      what: 'Flux\uac00 \uc774\ubbf8 Pad\uc5d0 \ucc0d\ud78c(\ub3c4\ud3ec\ub41c) Strip\uc774 Mount Stage\ub85c \ub4e4\uc5b4\uc640 \uc9c4\uacf5\uc73c\ub85c \uace0\uc815\ub41c\ub2e4. Mount Head\ub294 Ball Plate \uc704 \ub300\uae30 \uc704\uce58\uc5d0 \uc788\ub2e4.',
+      why: 'Flux \uc810\ucc29\ub825\uc774 \ub5a8\uc5b4\uc9c4 Ball\uc744 Pad \uc704\uc5d0 \ubd99\uc7a1\uc544 \ub450\ub294 \uc811\ucc29\uc81c \uc5ed\ud560\uc744 \ud55c\ub2e4.',
+      risk: ['Flux \ubbf8\ub3c4\ud3ec\u00b7\ubd80\uc871 \u2192 Missing Ball', 'Strip \ud728(Warpage) \u2192 \uc815\ub82c \uc624\ucc28'] },
     m2: { short: 'Head \ud558\uac15', title: 'Ball Plate \uc704 \ud558\uac15 \u00b7 \uc9c4\uacf5 ON', sec: 0.8,
-      what: 'Head\uac00 Ball Plate \uc704\ub85c \ub0b4\ub824\uc640 Tool(\ud234)\uc758 Nozzle(\ub178\uc990)\uc5d0 \uc9c4\uacf5\uc744 \uac74\ub2e4. Nozzle\uc740 \uc544\uc9c1 Ball\uc5d0 \ub2ff\uc9c0 \uc54a\ub294\ub2e4.',
+      what: 'Head\uac00 Ball Plate \uc704\ub85c \ub0b4\ub824\uc640 Tool Nozzle\uc5d0 \uc9c4\uacf5\uc744 \uac74\ub2e4. Nozzle\uc740 \uc544\uc9c1 Ball\uc5d0 \ub2ff\uc9c0 \uc54a\ub294\ub2e4.',
       why: 'Ball \ubc14\ub85c \uc704\uc5d0\uc11c \uc9c4\uacf5\uc744 \uac78\uc5b4\uc57c \ud280\uc5b4 \uc624\ub978 Ball\uc774 Nozzle \uad6c\uba4d\uc5d0 \ube68\ub824 \ub4e4\uc5b4\uac04\ub2e4.',
       risk: ['\uc9c4\uacf5\uc555 \ubd80\uc871 \u2192 Nozzle \ubbf8\ucda9\uc9c4'] },
-    m3: { short: '\uc9c4\ub3d9\u00b7\ud761\ucc29', title: 'Plate \uc9c4\ub3d9 \u00b7 \uc9c4\uacf5 \ud761\ucc29 (Up = Pickup \uc9d1\uae30)', sec: 1.6,
+    m3: { short: '\uc9c4\ub3d9\u00b7\ud761\ucc29', title: 'Plate \uc9c4\ub3d9 \u00b7 \uc9c4\uacf5 \ud761\ucc29 (Up = Pickup)', sec: 1.6,
       what: 'Ball Plate\ub97c \uc9c4\ub3d9\uc2dc\ud0a4\uba74 \ud280\uc5b4 \uc624\ub978 Ball\uc744 Nozzle\uc774 \ud558\ub098\uc529 \ud761\ucc29\ud55c\ub2e4.',
       why: '\uc9c4\ub3d9\uc774 Ball\uc744 \uace0\ub974\uac8c \ub744\uc6cc \ubaa8\ub4e0 Nozzle\uc774 Ball\uc744 \ud558\ub098\uc529 \ubb3c\uac8c \ud55c\ub2e4.',
-      risk: ['Nozzle \ubbf8\ucda9\uc9c4 \u2192 Missing Ball', 'Double Ball(\ubcfc \ub450 \uac1c \ud761\ucc29) \u2192 Extra Ball(\uc5ec\ubd84 \ubcfc)'] },
+      risk: ['Nozzle \ubbf8\ucda9\uc9c4 \u2192 Missing Ball', 'Double Ball \u2192 Extra Ball'] },
     m4: { short: '\uc0c1\uc2b9\u00b7\ucda9\uc9c4 \ud655\uc778', title: '\uc0c1\uc2b9 \u00b7 \ucda9\uc9c4 \ud655\uc778', sec: 0.9,
       what: 'Head\uac00 Ball\uc744 \ubb38 \ucc44 \uc62c\ub77c\uc628\ub2e4. \uc9c4\uacf5\uc555\uacfc \uce74\uba54\ub77c\ub85c \ube48 Nozzle\u00b7Double Ball\uc744 \ud655\uc778\ud558\uace0, \uc788\uc73c\uba74 \ub2e4\uc2dc \uc9d1\ub294\ub2e4.',
       why: '\ub193\uae30 \uc804\uc5d0 \uac78\ub7ec\uc57c Missing\u00b7Extra Ball\uc774 Strip\uc73c\ub85c \uac00\uc9c0 \uc54a\ub294\ub2e4.',
       risk: ['\ud655\uc778 \ub204\ub77d \u2192 Missing\u00b7Extra Ball \uc720\ucd9c'] },
     m5: { short: '\uc774\ub3d9\u00b7\uc815\ub82c', title: 'Strip \uc704\ub85c \uc774\ub3d9 \u00b7 \uc815\ub82c', sec: 1.4,
-      what: 'Head\uac00 Strip \uc704\ub85c \uc62e\uaca8 \uac00 Fiducial(\uae30\uc900 \ub9c8\ud06c)\uc744 PRS Vision\uc73c\ub85c \uc77d\uace0 X\u00b7Y\u00b7\ud68c\uc804(\u03b8)\uc744 \ubcf4\uc815\ud55c\ub2e4.',
+      what: 'Head\uac00 Strip \uc704\ub85c \uc62e\uaca8 \uac00 Fiducial Mark\ub97c PRS Vision\uc73c\ub85c \uc77d\uace0 X\u00b7Y\u00b7\ud68c\uc804(\u03b8)\uc744 \ubcf4\uc815\ud55c\ub2e4.',
       why: '\uc815\ub82c \uae30\uc900\uc5d0\uc11c \uba40\uc5b4\uc9c8\uc218\ub85d Strip \uc2e0\ucd95 \uc624\ucc28\uac00 \ucee4\uc9c4\ub2e4. 1Up-1Step\uc740 Strip \uc804\uccb4\ub97c \ud55c \ubc88\uc5d0 \ub9de\ucd98\ub2e4.',
-      risk: ['\uc815\ub82c \uc624\ucc28 \u2192 Ball Offset(\ubcfc \ud2c0\uc5b4\uc9d0)', 'Strip \uc2e0\ucd95 \u2192 \ub05d Ball \uc624\ucc28'] },
-    m6: { short: 'Pin \ub099\ud558', title: '\ud558\uac15 \u00b7 Pin\uc73c\ub85c \ubc00\uc5b4 \ub099\ud558 (Step = \ub193\uae30)', sec: 1.0,
+      risk: ['\uc815\ub82c \uc624\ucc28 \u2192 Ball Offset', 'Strip \uc2e0\ucd95 \u2192 \ub05d Ball \uc624\ucc28'] },
+    m6: { short: 'Pin \ub099\ud558', title: '\ud558\uac15 \u00b7 Pin\uc73c\ub85c \ubc00\uc5b4 \ub099\ud558 (Step = Place)', sec: 1.0,
       what: 'Head\uac00 \ub0b4\ub824\uc640 \uc9c4\uacf5\uc744 \ub04a\uace0 Nozzle \uc548 Pin\uc73c\ub85c Ball\uc744 \ubc00\uc5b4 Flux \uc704\uc5d0 \ub5a8\uc5b4\ub728\ub9b0\ub2e4(Free Drop).',
       why: 'Tool\uc774 Pad\uc5d0 \ub2ff\uc9c0 \uc54a\ub294 \ub192\uc774\uc5d0\uc11c \ub193\uc544\uc57c Flux\uac00 Tool\uc5d0 \ubb3b\uc9c0 \uc54a\ub294\ub2e4.',
       risk: ['\ub099\ud558 \ucda9\uaca9 \u2192 Ball \ud290\u00b7Missing', 'Tool \ub108\ubb34 \ub0ae\uc74c \u2192 Flux \ubb3b\uc74c \u2192 Extra Ball'] },
     m7: { short: 'Pin \ubcf5\uadc0\u00b7\uc0c1\uc2b9', title: 'Pin \ubcf5\uadc0 \u00b7 Head \uc0c1\uc2b9', sec: 0.7,
-      what: 'Pin\uc774 Nozzle \uc548\uc73c\ub85c \ub3cc\uc544\uac00\uace0 Head\uac00 \uc62c\ub77c\uac04\ub2e4. Strip\uc740 QC Vision(\uac80\uc0ac)\uc73c\ub85c \uac04\ub2e4.',
+      what: 'Pin\uc774 Nozzle \uc548\uc73c\ub85c \ub3cc\uc544\uac00\uace0 Head\uac00 \uc62c\ub77c\uac04\ub2e4. Strip\uc740 QC Vision\uc73c\ub85c \uac04\ub2e4.',
       why: '\uc62c\ub77c\uac00\uae30 \uc804\uc5d0 Pin\uc744 \ub123\uc5b4 \ub450\uc5b4\uc57c \ub2e4\uc74c \ud761\ucc29 \ub54c Nozzle \uad6c\uba4d\uc774 \uc5f4\ub824 \uc788\ub2e4.',
       risk: ['Nozzle\uc5d0 Ball \ub0a8\uc74c \u2192 \ub2e4\uc74c Strip Extra Ball'] }
   };
   function S(base, over) { var o = {}, k; for (k in COMMON[base]) o[k] = COMMON[base][k]; for (k in over) o[k] = over[k]; return o; }
 
-  var WHY_MODES = 'Ball Pitch\uac00 \uc881\uc544\uc9c0\uace0 Ball\uc774 \uc791\uc544\uc9c8\uc218\ub85d \uc704\uce58 \uc815\ubc00\ub3c4\uac00 \ub354 \ud544\uc694\ud574 \ubc29\uc2dd\uc744 \ub098\ub220 \uc4f4\ub2e4.';
+  var WHY_MODES = 'Ball Pitch\uac00 \uc881\uc544\uc9c0\uace0 Ball\uc774 \uc791\uc544\uc9c8\uc218\ub85d \uc704\uce58 \uc815\ubc00\ub3c4 \uc694\uad6c\uac00 \ucee4\uc838 Type\uc744 \ub098\ub220 \uc4f4\ub2e4.';
   var MODES = {
     '1u1s': { name: '1Up-1Step', tools: [{ off: 0, w: 400 }], toolName: 'Full Tool 1\uac1c', ref: 'Strip \uc804\uccb4', refLen: 1, ups: 1, use: 'Pitch \ub109\ub109 \u00b7 Ball \ud07c \u2192 \uc18d\ub3c4 \uc6b0\uc120',
       desc: 'Strip \uc804\uccb4\ub97c \ub36e\ub294 Full Tool \ud558\ub098\ub85c Ball\uc744 \ud55c \ubc88\uc5d0 \uc9d1\uc5b4(1 Up) \ud55c \ubc88\uc5d0 \ub0b4\ub824\ub193\ub294\ub2e4(1 Step). \uac00\uc7a5 \ube60\ub974\ub2e4.',
@@ -653,15 +695,15 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
           S('m2', { seg: [{ x: HOME, y: DOWN, w: 1 }], ev: [{ at: 0, t: 'vac' }] }),
           S('m3', { seg: [{ shake: 1, w: 2 }], ev: [{ at: 0, t: 'pick', tools: [0] }] }),
           S('m4', { seg: [{ y: HIGH, w: 1 }] }),
-          S('m5', { seg: [{ x: 920, w: 1.4 }] }),
+          S('m5', { seg: [{ x: 960, w: 1.4 }] }),
           S('m6', { seg: [{ y: DOWN, w: 1 }, { fall: 1, w: 1 }], ev: [{ at: 1, t: 'drop', tool: 0, half: 'LR' }] }),
           S('m7', { seg: [{ y: HIGH, w: 1 }], ev: [{ at: 0, t: 'qc' }] })
         ];
       } },
-    '1u2s': { name: '1Up-2Step', tools: [{ off: -120, w: 200 }, { off: 120, w: 200 }], toolName: 'Half Tool 2\uac1c', ref: 'Strip \uc808\ubc18', refLen: 0.5, ups: 1, use: '\ubbf8\uc138 Pitch, \uc18d\ub3c4\ub3c4 \ud544\uc694\ud560 \ub54c',
-      desc: 'Half Tool \ub450 \uac1c\uac00 \ud55c \ubc88\uc5d0 \uc9d1\uace0(1 Up), \ud55c\ucabd\uc529 \ub450 \ubc88 \ub0b4\ub824\ub193\ub294\ub2e4(2 Step). \uc88c\uce21 Tool\uc740 \uc790\uc7ac \uc6b0\uce21, \uc6b0\uce21 Tool\uc740 \uc790\uc7ac \uc88c\uce21\uc5d0 \ub193\uc544 \uc26c\ub294 Tool\uc774 \ub298 Strip \ubc16\uc5d0 \uc788\uac8c \ud55c\ub2e4.'
+    '1u2s': { name: '1Up-2Step', tools: [{ off: -150, w: 200 }, { off: 150, w: 200 }], toolName: 'Half Tool 2\uac1c', ref: 'Strip \uc808\ubc18', refLen: 0.5, ups: 1, use: '\ubbf8\uc138 Pitch, \uc18d\ub3c4\ub3c4 \ud544\uc694\ud560 \ub54c',
+      desc: 'Half Tool \ub450 \uac1c\uac00 \ud55c \ubc88\uc5d0 \uc9d1\uace0(1 Up), \ud55c\ucabd\uc529 \ub450 \ubc88 \ub0b4\ub824\ub193\ub294\ub2e4(2 Step). Tool (Left)\uc740 Strip (Right Half), Tool (Right)\uc740 Strip (Left Half)\uc5d0 \ub193\uc544 \uc26c\ub294 Tool\uc774 \ub298 Strip \ubc16\uc5d0 \uc788\uac8c \ud55c\ub2e4.'
 ,
-      why2: ('\uc5c7\uac08\ub824 \ub193\ub294 \uc774\uc720: \uac19\uc740 \ucabd\ub07c\ub9ac(\uc88c\u2192\uc88c, \uc6b0\u2192\uc6b0) \ub193\uc73c\uba74 1st Step \ub54c\ub294 Ball\uc744 \ubb38 \ub2e4\ub978 Tool\uc774 Flux \uc704\ub85c \ud568\uaed8 \ub0b4' +
+      why2: ('\uc5c7\uac08\ub824 \ub193\ub294 \uc774\uc720: \uac19\uc740 \ucabd\ub07c\ub9ac(L \u2192 Left Half, R \u2192 Right Half) \ub193\uc73c\uba74 1st Step \ub54c\ub294 Ball\uc744 \ubb38 \ub2e4\ub978 Tool\uc774 Flux \uc704\ub85c \ud568\uaed8 \ub0b4' +
 '\ub824\uc624\uace0, 2nd Step \ub54c\ub294 \ube48 Tool\uc774 \uc774\ubbf8 \ub193\uc778 Ball \uc704\ub85c \ub0b4\ub824\uc640 Ball\uc744 \uac74\ub4dc\ub9b0\ub2e4. \uc5c7\uac08\ub824 \ub193\uc73c\uba74 \uc26c\ub294 Tool\uc774 \ub298 Strip ' +
 '\ubc16\uc5d0 \uc788\uc5b4 Ball \uac04\uc12d\uc774 \uc5c6\ub2e4. ') + WHY_MODES,
       steps: function () {
@@ -672,35 +714,33 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
             why: '\uc9d1\uae30\ub294 \ud55c \ubc88\uc774\ub77c Ball Plate\ub97c \uc624\uac00\ub294 \uc2dc\uac04\uc740 1Up-1Step\uacfc \uac19\ub2e4. \ub193\uae30\ub9cc \ub450 \ubc88\uc73c\ub85c \ub098\ub220 \uc815\ubc00\ub3c4\ub97c \uc5bb\ub294\ub2e4.', seg: [{ shake: 1, w: 2 }], ev: [{ at: 0, t: 'pick'
 , tools: [0, 1] }] }),
           S('m4', { what: 'Head\uac00 \ub450 Tool \ubaa8\ub450 Ball\uc744 \ubb38 \ucc44 \uc62c\ub77c\uc628\ub2e4. \uc9c4\uacf5\uc555\uacfc \uce74\uba54\ub77c\ub85c \ub450 Tool\uc758 \ube48 Nozzle\u00b7Double Ball\uc744 \ud568\uaed8 \ud655\uc778\ud55c\ub2e4.', seg: [{ y: HIGH, w: 1 }] }),
-          S('m5', { short: '1st \uc815\ub82c (\uc88c Tool\u2192\uc6b0\uce21)', title: '1st Step \uc815\ub82c \u00b7 \uc88c\uce21 Tool \u2192 \uc790\uc7ac \uc6b0\uce21',
-            what: 'Head\uac00 Strip \uc704\ub85c \uc62e\uaca8 \uac00 \uc88c\uce21 Tool\uc744 \uc790\uc7ac \uc6b0\uce21 \uc808\ubc18 \uc704\uc5d0 \ub9de\ucd98\ub2e4. \uc6b0\uce21 Tool\uc740 Ball\uc744 \ubb38 \ucc44 Strip \uc624\ub978\ucabd \ub05d \ubc16\uc5d0 \ub5a0 \uc788\ub2e4. \uadf8 \uc808\ubc18\uc758 X\u00b7Y\u00b7\u03b8\ub97c \ubcf4\uc815\ud55c\ub2e4.'
+          S('m5', { short: '1st \uc815\ub82c (L \u2192 Right Half)', title: '1st Step \uc815\ub82c \u00b7 Tool (Left) \u2192 Strip (Right Half)',
+            what: 'Head\uac00 Strip \uc704\ub85c \uc62e\uaca8 \uac00 Tool (Left)\uc744 Strip (Right Half) \uc704\uc5d0 \ub9de\ucd98\ub2e4. Tool (Right)\uc740 Ball\uc744 \ubb38 \ucc44 Strip \uc624\ub978\ucabd \ub05d \ubc16\uc5d0 \ub5a0 \uc788\ub2e4. \uadf8 \uc808\ubc18\uc758 X\u00b7Y\u00b7\u03b8\ub97c \ubcf4\uc815\ud55c\ub2e4.'
 ,
             why: 'Strip \uc808\ubc18 \uae38\uc774\ub9cc \uae30\uc900\uc73c\ub85c \ub9de\ucd94\ubbc0\ub85c \uc2e0\ucd95\uc774 \ub05d Ball\uc5d0 \ub0a8\uae30\ub294 \uc624\ucc28\uac00 \uc804\uccb4\ub97c \ub9de\ucd9c \ub54c\uc758 \uc808\ubc18\ucbe4\uc774 \ub41c\ub2e4 (\ucd94\uc815).',
-            risk: ['\uc808\ubc18 \uc815\ub82c \uc624\ucc28 \u2192 Ball Offset', 'Tool \uac04 \uac04\uaca9 \ud2c0\uc5b4\uc9d0'], seg: [{ x: 1140, w: 1.6 }] }),
-          S('m6', { short: '1st \ub099\ud558 (\uc790\uc7ac \uc6b0\uce21)', title: '1st Step \u00b7 \uc88c\uce21 Tool \ub099\ud558 (\uc790\uc7ac \uc6b0\uce21)',
-            what: '\uc88c\uce21 Tool\ub9cc \uc9c4\uacf5\uc744 \ub04a\uace0 Pin\uc73c\ub85c Ball\uc744 \ubc00\uc5b4 \uc790\uc7ac \uc6b0\uce21 \uc808\ubc18 Pad \uc704\uc5d0 \ub5a8\uc5b4\ub728\ub9b0\ub2e4. \uac19\uc740 Head\uc758 \uc6b0\uce21 Tool\ub3c4 \ud568\uaed8 \ub0b4\ub824\uc624\uc9c0\ub9cc Strip \ubc16\uc5d0 \uc788\ub2e4.'
-,
-            why: '\uc6b0\uce21 Tool\uc774 Strip \ubc16\uc5d0 \uc788\uc5b4, \uac19\uc774 \ub0b4\ub824\uc640\ub3c4 \ubb38 Ball\uc774 Flux\ub098 Strip\uc5d0 \ub2ff\uc9c0 \uc54a\ub294\ub2e4.',
+            risk: ['\uc808\ubc18 \uc815\ub82c \uc624\ucc28 \u2192 Ball Offset', 'Tool \uac04 \uac04\uaca9 \ud2c0\uc5b4\uc9d0'], seg: [{ x: 1210, w: 1.6 }] }),
+          S('m6', { short: '1st \ub099\ud558 \u2192 Strip (Right Half)', title: '1st Step \u00b7 Tool (Left) \ub099\ud558 \u2192 Strip (Right Half)',
+            what: 'Tool (Left)\ub9cc \uc9c4\uacf5\uc744 \ub04a\uace0 Pin\uc73c\ub85c Ball\uc744 \ubc00\uc5b4 Strip (Right Half) Pad \uc704\uc5d0 \ub5a8\uc5b4\ub728\ub9b0\ub2e4. \uac19\uc740 Head\uc758 Tool (Right)\ub3c4 \ud568\uaed8 \ub0b4\ub824\uc624\uc9c0\ub9cc Strip \ubc16\uc5d0 \uc788\ub2e4.',
+            why: 'Tool (Right)\uc774 Strip \ubc16\uc5d0 \uc788\uc5b4, \uac19\uc774 \ub0b4\ub824\uc640\ub3c4 \ubb38 Ball\uc774 Flux\ub098 Strip\uc5d0 \ub2ff\uc9c0 \uc54a\ub294\ub2e4.',
             risk: ['Ball \uac04\uc12d(\uba54\ucee4\ub2c8\uc998): \uc26c\ub294 Tool\uc774 Strip \uc704\uba74 \ubb38 Ball\uc774 Flux\uc5d0 \ub2ff\uc544 Missing\u00b7Extra Ball', 'Ball Offset'],
             seg: [{ y: DOWN, w: 1 }, { fall: 1, w: 1 }], ev: [{ at: 1, t: 'drop', tool: 0, half: 'R' }] }),
-          S('m5', { short: '2nd \uc815\ub82c (\uc6b0 Tool\u2192\uc88c\uce21)', title: '2nd Step \uc815\ub82c \u00b7 \uc6b0\uce21 Tool \u2192 \uc790\uc7ac \uc88c\uce21', sec: 1.2,
-            what: 'Head\uac00 \uc62c\ub77c\uc640 \ubc18\ub300\ucabd\uc73c\ub85c \uc62e\uaca8 \uac00 \uc6b0\uce21 Tool\uc744 \uc790\uc7ac \uc88c\uce21 \uc808\ubc18 \uc704\uc5d0 \ub9de\ucd94\uace0 \uadf8 \uc808\ubc18\uc744 \ub2e4\uc2dc \ubcf4\uc815\ud55c\ub2e4. \ube44\uc5b4 \uc788\ub294 \uc88c\uce21 Tool\uc740 Strip \uc67c\ucabd \ub05d \ubc16\uc73c\ub85c \ub098\uac04\ub2e4.'
+          S('m5', { short: '2nd \uc815\ub82c (R \u2192 Left Half)', title: '2nd Step \uc815\ub82c \u00b7 Tool (Right) \u2192 Strip (Left Half)', sec: 1.2,
+            what: 'Head\uac00 \uc62c\ub77c\uc640 \ubc18\ub300\ucabd\uc73c\ub85c \uc62e\uaca8 \uac00 Tool (Right)\uc744 Strip (Left Half) \uc704\uc5d0 \ub9de\ucd94\uace0 \uadf8 \uc808\ubc18\uc744 \ub2e4\uc2dc \ubcf4\uc815\ud55c\ub2e4. \ube44\uc5b4 \uc788\ub294 Tool (Left)\uc740 Strip \uc67c\ucabd \ub05d \ubc16\uc73c\ub85c \ub098\uac04\ub2e4.'
 ,
-            why: '\uc26c\ub294 Tool(\ube48 \uc88c\uce21 Tool)\uc774 Strip \ubc16\uc5d0 \uc788\uc5b4\uc57c \uba3c\uc800 \ub193\uc778 \uc790\uc7ac \uc6b0\uce21 Ball\uc744 \uac74\ub4dc\ub9ac\uc9c0 \uc54a\ub294\ub2e4.',
+            why: '\uc26c\ub294 Tool (\ube48 Tool (Left))\uc774 Strip \ubc16\uc5d0 \uc788\uc5b4\uc57c \uba3c\uc800 \ub193\uc778 Strip (Right Half) Ball\uc744 \uac74\ub4dc\ub9ac\uc9c0 \uc54a\ub294\ub2e4.',
             risk: ['Ball \uac04\uc12d: \ube48 Tool\uc774 \ub193\uc778 Ball\uc744 \uac74\ub4dc\ub824 \ubc00\ub9bc\u00b7Missing', '\uc808\ubc18 \uacbd\uacc4 Offset: \ub450 \uc808\ubc18 \ubcf4\uc815\uac12\uc774 \ub2ec\ub77c \uac00\uc6b4\ub370 \uacbd\uacc4\uac00 \uc5b4\uae0b\ub0a8'],
-            seg: [{ y: HIGH, w: 0.8 }, { x: 700, w: 1.6 }] }),
-          S('m6', { short: '2nd \ub099\ud558 (\uc790\uc7ac \uc88c\uce21)', title: '2nd Step \u00b7 \uc6b0\uce21 Tool \ub099\ud558 (\uc790\uc7ac \uc88c\uce21)',
-            what: '\uc6b0\uce21 Tool\uc774 \uc9c4\uacf5\uc744 \ub04a\uace0 Pin\uc73c\ub85c Ball\uc744 \ubc00\uc5b4 \uc790\uc7ac \uc88c\uce21 \uc808\ubc18 Pad \uc704\uc5d0 \ub5a8\uc5b4\ub728\ub9b0\ub2e4. \ube48 \uc88c\uce21 Tool\uc740 Strip \uc67c\ucabd \ub05d \ubc16\uc5d0\uc11c \ud568\uaed8 \ub0b4\ub824\uc628\ub2e4.'
-,
-            why: '\ube48 \uc88c\uce21 Tool\uc774 Strip \ubc16\uc5d0 \uc788\uc5b4 1st Step\uc5d0\uc11c \ub193\uc778 Ball\uc744 \uac74\ub4dc\ub9ac\uc9c0 \uc54a\ub294\ub2e4.',
+            seg: [{ y: HIGH, w: 0.8 }, { x: 710, w: 1.6 }] }),
+          S('m6', { short: '2nd \ub099\ud558 \u2192 Strip (Left Half)', title: '2nd Step \u00b7 Tool (Right) \ub099\ud558 \u2192 Strip (Left Half)',
+            what: 'Tool (Right)\uc774 \uc9c4\uacf5\uc744 \ub04a\uace0 Pin\uc73c\ub85c Ball\uc744 \ubc00\uc5b4 Strip (Left Half) Pad \uc704\uc5d0 \ub5a8\uc5b4\ub728\ub9b0\ub2e4. \ube48 Tool (Left)\uc740 Strip \uc67c\ucabd \ub05d \ubc16\uc5d0\uc11c \ud568\uaed8 \ub0b4\ub824\uc628\ub2e4.',
+            why: '\ube48 Tool (Left)\uc774 Strip \ubc16\uc5d0 \uc788\uc5b4 1st Step\uc5d0\uc11c \ub193\uc778 Ball\uc744 \uac74\ub4dc\ub9ac\uc9c0 \uc54a\ub294\ub2e4.',
             risk: ['Ball \uc774\ud0c8 \u2192 Missing', 'Ball Offset'],
             seg: [{ y: DOWN, w: 1 }, { fall: 1, w: 1 }], ev: [{ at: 1, t: 'drop', tool: 1, half: 'L' }] }),
           S('m7', { seg: [{ y: HIGH, w: 1 }], ev: [{ at: 0, t: 'qc' }] })
         ];
       } },
     '2u2s': { name: '2Up-2Step', tools: [{ off: 0, w: 200 }], toolName: 'Half Tool 1\uac1c', ref: 'Strip \uc808\ubc18', refLen: 0.5, ups: 2, use: '\uac00\uc7a5 \ubbf8\uc138\ud55c Pitch \u00b7 \uc791\uc740 Ball, \uc815\ubc00\ub3c4 \uc6b0\uc120',
-      desc: ('Strip \uc808\ubc18 \ud06c\uae30 Tool \ud558\ub098\ub85c \uc808\ubc18\uc529 \uc9d1\uace0 \ub193\uae30\ub97c \ub450 \ubc88 \ud55c\ub2e4(2 Up \u00b7 2 Step): \uc790\uc7ac \uc88c\uce21 \ub193\uae30 \u2192 Ball Plate\ub85c \ub3cc\uc544\uac00 ' +
-'\ub2e4\uc2dc \uc9d1\uae30 \u2192 \uc790\uc7ac \uc6b0\uce21 \ub193\uae30. Tool\uc774 \uc791\uc544 \uc815\ubc00\ub3c4\ub294 \uc88b\uc9c0\ub9cc \uc2dc\uac04\uc774 \uac00\uc7a5 \uae38\ub2e4.'),
+      desc: ('Strip \uc808\ubc18 \ud06c\uae30 Tool \ud558\ub098\ub85c \uc808\ubc18\uc529 \uc9d1\uace0 \ub193\uae30\ub97c \ub450 \ubc88 \ud55c\ub2e4(2 Up \u00b7 2 Step): Strip (Left Half) \ub193\uae30 \u2192 Ball Plate\ub85c \ub3cc\uc544\uac00 \ub2e4' +
+'\uc2dc \uc9d1\uae30 \u2192 Strip (Right Half) \ub193\uae30. Tool\uc774 \uc791\uc544 \uc815\ubc00\ub3c4\ub294 \uc88b\uc9c0\ub9cc \uc2dc\uac04\uc774 \uac00\uc7a5 \uae38\ub2e4.'),
       why2: ('\uc791\uc740 Tool \ud558\ub098: Tool\uc774 \uc791\uc744\uc218\ub85d Nozzle \uba74 \ud3c9\ud0c4\ub3c4\u00b7\uc9c4\uacf5 \ubd84\ud3ec\ub97c \uace0\ub974\uac8c \ub9de\ucd94\uae30 \uc27d\uace0, \uc808\ubc18 \uae38\uc774\ub85c \uc815\ub82c\ud574' +
 ' \uc2e0\ucd95 \uc624\ucc28\ub3c4 \uc900\ub2e4. \ub300\uc2e0 Ball Plate\ub97c \ub450 \ubc88 \uc624\uac00 \ud55c \uc7a5\ub2f9 \uc2dc\uac04\uc774 \uac00\uc7a5 \uae38\ub2e4. ') + WHY_MODES,
       steps: function () {
@@ -711,20 +751,20 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
           S('m3', { title: 'Plate \uc9c4\ub3d9 \u00b7 \ud761\ucc29 (1st Up)', what: 'Plate\ub97c \uc9c4\ub3d9\uc2dc\ucf1c \ud280\uc5b4 \uc624\ub978 Ball\uc744 Tool\uc774 \ud761\ucc29\ud55c\ub2e4. Strip \uc808\ubc18 \ubaab\uc774\ub2e4.',
             why: 'Tool\uc774 \uc791\uc544 Nozzle \uba74\uc758 \ud3c9\ud0c4\ub3c4\uc640 \uc9c4\uacf5 \ubd84\ud3ec\ub97c \uace0\ub974\uac8c \ub9de\ucd94\uae30 \uc27d\ub2e4 (\ucd94\uc815).', seg: [{ shake: 1, w: 2 }], ev: [{ at: 0, t: 'pick', tools: [0] }] }),
           S('m4', { title: '\uc0c1\uc2b9 \u00b7 \ucda9\uc9c4 \ud655\uc778 (1st Up)', seg: [{ y: HIGH, w: 1 }] }),
-          S('m5', { short: '1st \uc815\ub82c (\uc88c\uce21)', title: '1st Step \uc815\ub82c \u00b7 \uc790\uc7ac \uc88c\uce21', what: 'Head\uac00 Strip \uc704\ub85c \uc62e\uaca8 \uac00 Tool\uc744 \uc790\uc7ac \uc88c\uce21 \uc808\ubc18 \uc704\uc5d0 \ub9de\ucd94\uace0 \uadf8 \uc808\ubc18\uc758 X\u00b7Y\u00b7\u03b8\ub97c \ubcf4\uc815\ud55c\ub2e4.'
+          S('m5', { short: '1st \uc815\ub82c (Left Half)', title: '1st Step \uc815\ub82c \u00b7 Strip (Left Half)', what: 'Head\uac00 Strip \uc704\ub85c \uc62e\uaca8 \uac00 Tool\uc744 Strip (Left Half) \uc704\uc5d0 \ub9de\ucd94\uace0 \uadf8 \uc808\ubc18\uc758 X\u00b7Y\u00b7\u03b8\ub97c \ubcf4\uc815\ud55c\ub2e4.'
 ,
-            why: '\uc808\ubc18 \uae38\uc774\ub9cc \uae30\uc900\uc73c\ub85c \ub9de\ucd94\ubbc0\ub85c \uc2e0\ucd95\uc774 \ub05d Ball\uc5d0 \ub0a8\uae30\ub294 \uc624\ucc28\uac00 \uc808\ubc18\ucbe4\uc774 \ub41c\ub2e4 (\ucd94\uc815).', seg: [{ x: 820, w: 1.6 }] }),
-          S('m6', { short: '1st \ub099\ud558 (\uc88c\uce21)', title: '1st Step \ub099\ud558 \u00b7 \uc790\uc7ac \uc88c\uce21', seg: [{ y: DOWN, w: 1 }, { fall: 1, w: 1 }], ev: [{ at: 1, t: 'drop', tool: 0, half: 'L' }] }),
+            why: '\uc808\ubc18 \uae38\uc774\ub9cc \uae30\uc900\uc73c\ub85c \ub9de\ucd94\ubbc0\ub85c \uc2e0\ucd95\uc774 \ub05d Ball\uc5d0 \ub0a8\uae30\ub294 \uc624\ucc28\uac00 \uc808\ubc18\ucbe4\uc774 \ub41c\ub2e4 (\ucd94\uc815).', seg: [{ x: 860, w: 1.6 }] }),
+          S('m6', { short: '1st \ub099\ud558 (Left Half)', title: '1st Step \ub099\ud558 \u00b7 Strip (Left Half)', seg: [{ y: DOWN, w: 1 }, { fall: 1, w: 1 }], ev: [{ at: 1, t: 'drop', tool: 0, half: 'L' }] }),
           S('m3', { short: '2nd Up (\uc7ac\ud761\ucc29)', title: '2nd Up \u00b7 Ball Plate\uc5d0\uc11c \ub2e4\uc2dc \ud761\ucc29', sec: 3.9,
             what: 'Head\uac00 \uc62c\ub77c\uc640 Ball Plate\ub85c \ub3cc\uc544\uac00 \uac19\uc740 \uc21c\uc11c(\ud558\uac15 \u2192 \uc9c4\ub3d9 \u2192 \ud761\ucc29 \u2192 \ucda9\uc9c4 \ud655\uc778)\ub85c \ub098\uba38\uc9c0 \uc808\ubc18 \ubaab\uc758 Ball\uc744 \ub2e4\uc2dc \ud761\ucc29\ud55c\ub2e4.',
             why: 'Tool\uc774 \ud558\ub098\ub77c \uc808\ubc18\uc529 \ub450 \ubc88 \uc9d1\uc5b4\uc57c \ud55c\ub2e4. Plate \uc655\ubcf5\uc774 \ud55c \ubc88 \ub354 \ub298\uc5b4 \ud55c \uc7a5\ub2f9 \uc2dc\uac04\uc774 \uac00\uc7a5 \uae38\ub2e4.',
             risk: ['Nozzle \ubbf8\ucda9\uc9c4: \uccab \ud761\ucc29\uc73c\ub85c Plate\uc758 Ball\uc774 \ud55c\ucabd\uc73c\ub85c \ubab0\ub824 \ub450 \ubc88\uc9f8 \ud761\ucc29\uc774 \ube54', 'Double Ball \u2192 Extra Ball'],
             seg: [{ y: HIGH, w: 0.7 }, { x: 360, w: 1.4 }, { y: DOWN, w: 0.7 }, { shake: 1, w: 1.2 }, { y: HIGH, w: 0.7 }], ev: [{ at: 3, t: 'pick', tools: [0] }] }),
-          S('m5', { short: '2nd \uc815\ub82c (\uc6b0\uce21)', title: '2nd Step \uc815\ub82c \u00b7 \uc790\uc7ac \uc6b0\uce21', what: 'Head\uac00 \ub2e4\uc2dc Strip \uc704\ub85c \uc62e\uaca8 \uac00 Tool\uc744 \uc790\uc7ac \uc6b0\uce21 \uc808\ubc18 \uc704\uc5d0 \ub9de\ucd94\uace0 \uadf8 \uc808\ubc18\uc744 \ubcf4\uc815\ud55c\ub2e4. \uc88c\uce21 \uc808\ubc18\uc5d0\ub294 \uc774\ubbf8 Ball\uc774 \ub193\uc5ec \uc788\ub2e4.'
+          S('m5', { short: '2nd \uc815\ub82c (Right Half)', title: '2nd Step \uc815\ub82c \u00b7 Strip (Right Half)', what: 'Head\uac00 \ub2e4\uc2dc Strip \uc704\ub85c \uc62e\uaca8 \uac00 Tool\uc744 Strip (Right Half) \uc704\uc5d0 \ub9de\ucd94\uace0 \uadf8 \uc808\ubc18\uc744 \ubcf4\uc815\ud55c\ub2e4. \uc88c\uce21 \uc808\ubc18\uc5d0\ub294 \uc774\ubbf8 Ball\uc774 \ub193\uc5ec \uc788\ub2e4.'
 ,
-            why: 'Tool\uc774 \uc6b0\uce21 \uc808\ubc18\ub9cc \ub36e\uc5b4 \uc774\ubbf8 \ub193\uc778 \uc88c\uce21 Ball\uc744 \uac74\ub4dc\ub9ac\uc9c0 \uc54a\ub294\ub2e4.', risk: ['\uc808\ubc18 \uacbd\uacc4 Offset: \ub450 \uc808\ubc18 \ubcf4\uc815\uac12\uc774 \ub2ec\ub77c \uac00\uc6b4\ub370 \uacbd\uacc4\uac00 \uc5b4\uae0b\ub0a8'
-], seg: [{ x: 1020, w: 1.8 }] }),
-          S('m6', { short: '2nd \ub099\ud558 (\uc6b0\uce21)', title: '2nd Step \ub099\ud558 \u00b7 \uc790\uc7ac \uc6b0\uce21', seg: [{ y: DOWN, w: 1 }, { fall: 1, w: 1 }], ev: [{ at: 1, t: 'drop', tool: 0, half: 'R' }] }),
+            why: 'Tool\uc774 Right Half\ub9cc \ub36e\uc5b4 \uc774\ubbf8 \ub193\uc778 Left Half Ball\uc744 \uac74\ub4dc\ub9ac\uc9c0 \uc54a\ub294\ub2e4.', risk: ['\uc808\ubc18 \uacbd\uacc4 Offset: \ub450 \uc808\ubc18 \ubcf4\uc815\uac12\uc774 \ub2ec\ub77c \uac00\uc6b4\ub370 \uacbd\uacc4\uac00 \uc5b4\uae0b\ub0a8'
+], seg: [{ x: 1060, w: 1.8 }] }),
+          S('m6', { short: '2nd \ub099\ud558 (Right Half)', title: '2nd Step \ub099\ud558 \u00b7 Strip (Right Half)', seg: [{ y: DOWN, w: 1 }, { fall: 1, w: 1 }], ev: [{ at: 1, t: 'drop', tool: 0, half: 'R' }] }),
           S('m7', { seg: [{ y: HIGH, w: 1 }], ev: [{ at: 0, t: 'qc' }] })
         ];
       } }
@@ -779,10 +819,10 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
     side.innerHTML = '';
     G = { tools: [], toolBalls: [], plateBalls: [], pads: { L: [], R: [] }, fluxes: { L: [], R: [] }, placed: { L: [], R: [] } };
     // \ubc14\ub2e5 \uae00\uc790
-    var t1 = mk('text', { x: 250, y: 378, 'text-anchor': 'middle', 'font-size': 20, fill: 'var(--muted)' }, side); t1.textContent = 'Ball Plate(\ubcfc \ud50c\ub808\uc774\ud2b8)';
-    var t2 = mk('text', { x: 920, y: 378, 'text-anchor': 'middle', 'font-size': 20, fill: 'var(--muted)' }, side); t2.textContent = 'Strip(\uc790\uc7ac) \u00b7 \uc88c\uce21 \uc808\ubc18 | \uc6b0\uce21 \uc808\ubc18';
+    var t1 = mk('text', { x: 250, y: 378, 'text-anchor': 'middle', 'font-size': 20, fill: 'var(--muted)' }, side); t1.textContent = 'Ball Plate';
+    var t2 = mk('text', { x: 960, y: 378, 'text-anchor': 'middle', 'font-size': 20, fill: 'var(--muted)' }, side); t2.textContent = 'Strip (Left Half | Right Half)';
     // \ub808\uc77c
-    mk('line', { x1: 10, y1: 16, x2: 1390, y2: 16, stroke: 'var(--line)', 'stroke-width': 6, 'stroke-linecap': 'round' }, side);
+    mk('line', { x1: 10, y1: 16, x2: 1490, y2: 16, stroke: 'var(--line)', 'stroke-width': 6, 'stroke-linecap': 'round' }, side);
     // Ball Plate
     G.plate = mk('g', {}, side);
     mk('rect', { x: PLATE.x0, y: 330, width: PLATE.x1 - PLATE.x0, height: 24, rx: 3, fill: 'var(--plate)' }, G.plate);
@@ -801,7 +841,7 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
         G.placed[h].push(mk('circle', { cx: x, cy: PAD_Y, r: BALL_R, fill: 'var(--ball)', stroke: 'var(--ball-edge)', 'stroke-width': 1 }, G.strip));
       });
     });
-    G.qc = mk('text', { x: 920, y: 322 - 40, 'text-anchor': 'middle', 'font-size': 14, fill: 'var(--ok)' }, G.strip); G.qc.textContent = '\u2192 QC Vision(\uac80\uc0ac)';
+    G.qc = mk('text', { x: 960, y: 322 - 40, 'text-anchor': 'middle', 'font-size': 14, fill: 'var(--ok)' }, G.strip); G.qc.textContent = '\u2192 QC Vision';
     // Head + Tool
     G.head = mk('g', {}, side);
     var span = M.tools.reduce(function (a, t) { return [Math.min(a[0], t.off - t.w / 2), Math.max(a[1], t.off + t.w / 2)]; }, [1e9, -1e9]);
@@ -812,7 +852,7 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
       var g = mk('g', {}, G.head);
       mk('rect', { x: t.off - t.w / 2, y: -46, width: t.w, height: 42, rx: 3, fill: 'var(--tool)' }, g);
       var lbl = mk('text', { x: t.off, y: -20, 'text-anchor': 'middle', 'font-size': 19, fill: '#fff' }, g);
-      lbl.textContent = M.tools.length === 1 ? (t.w >= 400 ? 'Full Tool' : 'Half Tool') : (k === 0 ? '\uc88c\uce21 Tool' : '\uc6b0\uce21 Tool');
+      lbl.textContent = M.tools.length === 1 ? (t.w >= 400 ? 'Full Tool' : 'Half Tool') : (k === 0 ? 'Tool (Left)' : 'Tool (Right)');
       var balls = [], n = t.w / PITCH;
       for (var i = 0; i < n; i++) {
         var x = t.off - t.w / 2 + 10 + i * PITCH;
@@ -860,11 +900,11 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
     }
     // \uc26c\ub294 Tool\uc774 Strip \ubc16\uc5d0 \uc788\ub2e4\ub294 \ud45c\uc2dc (1Up-2Step)
     var msg = '';
-    if (M.tools.length === 2 && st.x > 1000) msg = '\uc6b0\uce21 Tool = Strip \ubc16 (\uac04\uc12d \uc5c6\uc74c)';
-    if (M.tools.length === 2 && st.x > 640 && st.x < 800) msg = '\uc88c\uce21 Tool = Strip \ubc16 (\uac04\uc12d \uc5c6\uc74c)';
+    if (M.tools.length === 2 && st.x > 1100) msg = 'Tool (Right) = Strip \ubc16 (\uac04\uc12d \uc5c6\uc74c)';
+    if (M.tools.length === 2 && st.x > 660 && st.x < 760) msg = 'Tool (Left) = Strip \ubc16 (\uac04\uc12d \uc5c6\uc74c)';
     G.out.textContent = msg;
-    G.out.setAttribute('x', st.x > 1000 ? 220 : -220);
-    G.out.setAttribute('text-anchor', st.x > 1000 ? 'end' : 'start');
+    G.out.setAttribute('x', st.x > 1100 ? 250 : -250);
+    G.out.setAttribute('text-anchor', st.x > 1100 ? 'end' : 'start');
   }
 
   // ================= \uadf8\ub9ac\uae30: \uc704\uc5d0\uc11c \ubcf8 \ubc30\uce58 =================
@@ -877,11 +917,11 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
     mk('rect', { x: PLATE.x0, y: 40, width: PLATE.x1 - PLATE.x0, height: 120, rx: 6, fill: 'var(--plate)', opacity: 0.5 }, top);
     var tp = mk('text', { x: 250, y: 182, 'text-anchor': 'middle', 'font-size': 19, fill: 'var(--muted)' }, top); tp.textContent = 'Ball Plate';
     T.strip = mk('g', {}, top);
-    mk('rect', { x: STRIP.x0, y: 40, width: 400, height: 120, rx: 4, fill: 'var(--strip)', opacity: 0.85 }, T.strip);
+    mk('rect', { x: STRIP.x0, y: 40, width: STRIP.x1 - STRIP.x0, height: 120, rx: 4, fill: 'var(--strip)', opacity: 0.85 }, T.strip);
     mk('line', { x1: STRIP.mid, y1: 34, x2: STRIP.mid, y2: 166, stroke: 'var(--card)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, T.strip);
     ['L', 'R'].forEach(function (h) {
-      var lb = mk('text', { x: h === 'L' ? 820 : 1020, y: 182, 'text-anchor': 'middle', 'font-size': 19, fill: 'var(--muted)' }, T.strip);
-      lb.textContent = h === 'L' ? '\uc790\uc7ac \uc88c\uce21' : '\uc790\uc7ac \uc6b0\uce21';
+      var lb = mk('text', { x: h === 'L' ? 860 : 1060, y: 182, 'text-anchor': 'middle', 'font-size': 19, fill: 'var(--muted)' }, T.strip);
+      lb.textContent = h === 'L' ? 'Left Half' : 'Right Half';
       padXs(h).forEach(function (x) {
         for (var r = 0; r < 5; r++) T.dots[h].push(mk('circle', { cx: x, cy: 56 + r * 22, r: 6, fill: 'var(--flux)' }, T.strip));
       });
@@ -890,8 +930,8 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
     M.tools.forEach(function (t, k) {
       var g = mk('g', {}, T.head);
       var r = mk('rect', { x: t.off - t.w / 2, y: 46, width: t.w, height: 108, rx: 4, fill: 'var(--tool)', 'fill-opacity': 0.25, stroke: 'var(--accent)', 'stroke-width': 3 }, g);
-      var lb = mk('text', { x: t.off, y: 40, 'text-anchor': 'middle', 'font-size': 19, fill: 'var(--accent)' }, g);
-      lb.textContent = M.tools.length === 1 ? (t.w >= 400 ? 'Full Tool' : 'Half Tool') : (k === 0 ? '\uc88c\uce21 Tool' : '\uc6b0\uce21 Tool');
+      var lb = mk('text', { x: t.off, y: 33, 'text-anchor': 'middle', 'font-size': 19, fill: 'var(--accent)' }, g);
+      lb.textContent = M.tools.length === 1 ? (t.w >= 400 ? 'Full Tool' : 'Half Tool') : (k === 0 ? 'Tool (Left)' : 'Tool (Right)');
       T.tools.push({ g: g, rect: r, lb: lb, name: lb.textContent });
     });
   }
@@ -907,7 +947,7 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
     var down = st.y > DOWN - 20;
     M.tools.forEach(function (t, k) {
       var o = T.tools[k];
-      o.lb.textContent = o.name + (st.full[k] ? ' \u00b7 Ball \uc788\uc74c' : ' \u00b7 \ube48 Tool');
+      o.lb.textContent = o.name + (st.full[k] ? ' \u00b7 Ball' : ' \u00b7 Empty');
       o.rect.setAttribute('stroke-dasharray', down ? '' : '8 5');
       o.rect.setAttribute('fill-opacity', st.full[k] ? 0.45 : 0.12);
     });
@@ -949,7 +989,7 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
     var M = MODES[m];
     [].forEach.call($('modes').children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m ? 'true' : 'false'); });
     $('modeDesc').textContent = M.desc;
-    $('why2').textContent = M.why2 || ('\ud55c \ubc88\uc5d0 \uc9d1\uace0 \ud55c \ubc88\uc5d0 \ub193\ub294 \uac00\uc7a5 \ub2e8\uc21c\ud55c \ubc29\uc2dd. ' + WHY_MODES);
+    $('why2').textContent = M.why2 || ('\ud55c \ubc88\uc5d0 \uc9d1\uace0 \ud55c \ubc88\uc5d0 \ub193\ub294 \uac00\uc7a5 \ub2e8\uc21c\ud55c Type. ' + WHY_MODES);
     $('steps').innerHTML = M.list.map(function (s, i) { return '<button type="button" data-k="' + i + '">' + pad2(i + 1) + ' ' + esc(s.short) + '</button>'; }).join('');
     buildSide(m); buildTop(m);
     step = 0; prog = 0; hold = 0;
@@ -973,17 +1013,17 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
   function edgeErr(refLen, a) { return a.L * refLen / 2 * 1000 * a.E / 100; }
   // \ube44\uad50\ud45c \uc5f4: opt = \uc124\uc815(\u2699 \ud45c \uc124\uc815)\uc5d0\uc11c \ucf1c\uc57c \ubcf4\uc784 (BK 2026-12-11: \uae30\ubcf8 \uc228\uae40)
   var COLS = [
-    { k: 'name', h: '\ubc29\uc2dd', f: function (M) { return '<b>' + M.name + '</b>'; } },
-    { k: 'up', h: 'Up(\uc9d1\uae30)', n: 1, f: function (M) { return M.ups; } },
-    { k: 'st', h: 'Step(\ub193\uae30)', n: 1, f: function (M, k) { return k === '1u1s' ? 1 : 2; } },
+    { k: 'name', h: 'Type', f: function (M) { return '<b>' + M.name + '</b>'; } },
+    { k: 'up', h: 'Up (Pickup)', n: 1, f: function (M) { return M.ups; } },
+    { k: 'st', h: 'Step (Place)', n: 1, f: function (M, k) { return k === '1u1s' ? 1 : 2; } },
     { k: 'tool', h: 'Tool', f: function (M) { return M.toolName; } },
     { k: 'steps', h: '\uc2a4\ud15d \uc218', n: 1, opt: 1, f: function (M) { return M.list.length; } },
     { k: 'plate', h: 'Plate \uc655\ubcf5', n: 1, f: function (M) { return M.ups + '\ud68c'; } },
     { k: 'ref', h: '\uc815\ub82c \uae30\uc900', f: function (M) { return M.ref; } },
-    { k: 'err', h: '\ub05d Ball \uc2e0\ucd95 \uc624\ucc28(\uc608\uc2dc)', n: 1, opt: 1, f: function (M) { return edgeErr(M.refLen, ALIGN0).toFixed(0) + ' \u00b5m'; } },
-    { k: 'cyc', h: 'Cycle(\uac00\uc0c1)', n: 1, opt: 1, f: function (M) { return M.cycle.toFixed(1) + ' s'; } },
-    { k: 'uph', h: 'UPH(\uac00\uc0c1)', n: 1, opt: 1, f: function (M) { return Math.round(3600 / M.cycle); } },
-    { k: 'use', h: '\uc4f0\uc784\uc0c8', f: function (M) { return M.use; } }
+    { k: 'err', h: '\ub05d Ball \uc2e0\ucd95 \uc624\ucc28 (\uc608\uc2dc)', n: 1, opt: 1, f: function (M) { return edgeErr(M.refLen, ALIGN0).toFixed(0) + ' \u00b5m'; } },
+    { k: 'cyc', h: 'Cycle (\uac00\uc0c1)', n: 1, opt: 1, f: function (M) { return M.cycle.toFixed(1) + ' s'; } },
+    { k: 'uph', h: 'UPH (\uac00\uc0c1)', n: 1, opt: 1, f: function (M) { return Math.round(3600 / M.cycle); } },
+    { k: 'use', h: '\uc801\uc6a9 \uc870\uac74', f: function (M) { return M.use; } }
   ];
   var SHOW = SET.cols || {};
   function drawCols() {
@@ -993,7 +1033,7 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
   }
   function drawCmp() {
     var cols = COLS.filter(function (c) { return !c.opt || SHOW[c.k]; });
-    var h = '<tr>' + cols.map(function (c) { return '<th data-col="' + c.k + '">' + c.h + '</th>'; }).join('') + '</tr>';
+    var h = '<tr>' + cols.map(function (c) { return '<th data-col="' + c.k + '"' + (c.n ? ' class="n"' : '') + '>' + c.h + '</th>'; }).join('') + '</tr>';
     MODE_KEYS.forEach(function (k) {
       var M = MODES[k];
       h += '<tr' + (k === mode ? ' class="cur"' : '') + ' data-mode="' + k + '">' + cols.map(function (c) {
@@ -1028,7 +1068,7 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
     var v = SIM;
     $('sD').value = v.D; $('sP').value = v.P; $('sF').value = v.F; $('sH').value = v.H;
     $('oD').textContent = v.D + ' \u00b5m'; $('oP').textContent = v.P + ' \u00b5m'; $('oF').textContent = v.F + ' %'; $('oH').textContent = v.H + ' \u00b5m';
-    var r = simModel(v), names = [['miss', 'Missing Ball(\ubcfc \ube60\uc9d0)'], ['bridge', 'Bridge(\ube0c\ub9ac\uc9c0\u00b7\ubcfc \ubd99\uc74c)'], ['extra', 'Extra Ball(\uc5ec\ubd84 \ubcfc)']];
+    var r = simModel(v), names = [['miss', 'Missing Ball'], ['bridge', 'Bridge'], ['extra', 'Extra Ball']];
     $('risks').innerHTML = names.map(function (n) {
       var o = r[n[0]], L = lvl(o.v);
       return '<div class="risk" data-risk="' + n[0] + '" data-v="' + o.v + '"><h3>' + n[1] + '</h3><div class="v lv-' + L + '">' + o.v + '<small style="font-size:14px"> %</small></div>' +
@@ -1085,7 +1125,7 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
     var ax = x0 + W * AL.A / mx;
     mk('line', { x1: ax, y1: 10, x2: ax, y2: 200, stroke: 'var(--warn)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, s);
     var ta = mk('text', { x: ax, y: 220, 'text-anchor': 'middle', 'font-size': 13, fill: 'var(--warn)' }, s); ta.textContent = '\ud5c8\uc6a9 ' + AL.A + ' \u00b5m';
-    var h = '<tr><th>\ubc29\uc2dd</th><th>\uc815\ub82c \uae30\uc900 \uae38\uc774</th><th>\ub05d Ball \uc624\ucc28</th><th>\ud5c8\uc6a9 \ub300\ube44</th></tr>';
+    var h = '<tr><th>Type</th><th class="n">\uc815\ub82c \uae30\uc900 \uae38\uc774</th><th class="n">\ub05d Ball \uc624\ucc28</th><th class="n">\ud5c8\uc6a9 \ub300\ube44</th></tr>';
     vals.forEach(function (o) {
       var M = MODES[o.k];
       h += '<tr><td>' + o.n + '</td><td class="n">' + (AL.L * M.refLen).toFixed(1) + ' mm</td><td class="n">' + o.v.toFixed(1) + ' \u00b5m</td><td class="n">' + (o.v / AL.A * 100).toFixed(0) + ' %</td></tr>';
@@ -1202,7 +1242,7 @@ window.PGB_APP = {"path":"SBA \u203a Tool \u203a Ball Mount Type","leaf":"Ball M
       var n = Math.max(3, Math.round(s.dur * GIF_FPS));
       for (var i = 1; i <= n; i++) plan.push({ k: k, t: i / n, d: i === n ? 70 : Math.round(100 / GIF_FPS) });
     });
-    var sc = GIF_W / 1400, sh = Math.round(380 * sc), th = Math.round(190 * sc), cap = 34, W = GIF_W, H = cap + sh + th;
+    var sc = GIF_W / 1500, sh = Math.round(380 * sc), th = Math.round(190 * sc), cap = 34, W = GIF_W, H = cap + sh + th;
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var x = c.getContext('2d'), bg = bgColor(), ink = cssv('--ink') || '#1d232b', acc = cssv('--accent') || '#2457a6', datas = [], i = 0;
     function one() {

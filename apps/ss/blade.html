@@ -110,6 +110,19 @@ document.documentElement.setAttribute('data-theme',t);})();
 .pgb-hdr .pgb-sib.on { background: var(--pgbh-accent); color: var(--pgbh-accent-ink); border-color: var(--pgbh-accent); }
 .pgb-hdr .pgb-sib.off { color: var(--pgbh-muted); }
 .pgb-hdr .pgb-fsub { padding: 4px 8px 0; color: var(--pgbh-muted); font-size: 11px; }
+/* alpha.16: 관계도 엔진의 앱 탭 줄은 숨김 (메뉴 줄이 대신) */
+[data-pgb-solo] #view-apps .ap-tabs { display: none !important; }
+/* alpha.16: 공정 표시 · 제목 크기 · 간격은 허브 본문(#phead · #stabs)과 같게 */
+.pgb-hdr .pgb-pchip { all: unset; cursor: pointer; padding: 2px 10px; border-radius: 999px; background: var(--pgbh-accent); color: var(--pgbh-accent-ink); font-weight: 700; font-size: 13px; }
+.pgb-hdr .pgb-head { padding: 18px 24px 4px; }
+.pgb-hdr .pgb-title { font-size: 19px; }
+.pgb-hdr .pgb-sibs { padding: 4px 24px 10px; }
+.pgb-hdr .pgb-gtw { position: relative; display: inline-block; }
+.pgb-hdr .pgb-tab { cursor: default; }
+.pgb-hdr .pgb-gpop { display: none; position: absolute; left: 0; top: 100%; z-index: 2147483001; padding: 8px; gap: 6px; flex-wrap: wrap; width: max-content; max-width: 520px;
+  background: var(--pgbh-card); border: 1px solid var(--pgbh-line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.pgb-hdr .pgb-gtw:hover .pgb-gpop { display: flex; }
+.pgb-hdr .pgb-tabs { overflow: visible; }
 
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 
@@ -370,9 +383,9 @@ td .small { font-family: var(--font-ui); font-weight: 400; }
 </style>
 <script>
 (function () {
-  var shown = false, EXP = { n: 89519, c: 1024, h: 'b0921620619510bf2a93273046847276816a77578d2895a2870185cf401954599d5c49f6a3c378c927cad831962564cb35ed8aec3c1df453777dadcaa2c1574a99d339dc74bd1dd5f77e26e7a1231d0aac68b0a204f4571387e0273d577c51a1838e2b000d4be4cfd098b3c2134555e507de355e40180ac3e196f4697d1701e5' +
-    '6b84905cd49fc6e76362ea8fda46c9386dba21a4d1800f4a23b9e87da3973fd13d319aa7532f4394987816c43cf056ca43d7e7b2c6279cb0edca00737dfa3d35aaa0a5bd43fa9d3185c87608442d30b58b916a05e88dd681c3c6573e4d1666464bc88cf5c009a3cfcc9f54180f5dbd80984a5f44826f143dd4061b1a3b7f9229' +
-    'a03f6cbbd1e3a4961a38cf82fb07c259670135a90266d8f42c6cdccf232f3f09c079f8b06bb615efa6bb600c1d1dd5c1c53ab07488b668f0b0e72ff57dd93ff29870b12c6cc77855ccdab403fa714f3221fb0dd751d8e6a7d3efc181bfaafff0' };
+  var shown = false, EXP = { n: 93112, c: 1024, h: 'af9c2d7c619510bf2a932730ac00fee8b4a956100e284a730d58e275cdbe262a7d3aa2896d63b8d369b8188d5e995db1dc5369628fbae5f010188d8c703a37fc90157b275f26ed77f98ce4e6cc3178271d7052c43c1641a457163253712b9586e1678c291d8445579d146d592597902a69b556bc81df7b81ac11b310a20d5d2b' +
+    'c1e27b2d904f5596de8d5c8d393b885270f57f4b94dcb6f8ce294c1c285fa1df57f03faeeaf73796889ba9db15081c0117e1356bc8e02139be11c5e4beafe1870c1d781c16fe2568872979c4b152a51dd882bd7965c708923ee11955a64180a8c8748b1f3764e1e88d3e667b20e63eadb33b85e39150fd302b08c01291928ec3' +
+    'a1956a672f6d04a8a7bc15ae5e50ea33460869885295d4daeada0cacbd5a1442b203c00cf7a5d93fc410bd7f8316077d12d300178d9c94ff6975865f6a0aad76a4f77949ac61d3dd47dd91ab0ae029d976f8039ae767cade9ea6e67159cd68b92e243f88642011b39b441b5d' };
   function show(title, detail, extra) {
     if (shown) return; shown = true;
     var box = document.getElementById('bootMsg');
@@ -829,7 +842,7 @@ td .small { font-family: var(--font-ui); font-weight: 400; }
 
 
 <script data-main>
-window.PGB_APP = {"path":"SS \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Blade RI","leaf":"Blade RI","ver":"0.4","back":"#/ss/newcheck","keys":[["bri.lib.v1","pgb.ss.blade.lib"],["bri.records.v1","pgb.ss.blade.records"],["bri.params.v3","pgb.ss.blade.params"]],"hub":"../../index.html","gb":"2.4.0-alpha.15"
+window.PGB_APP = {"path":"SS \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Blade RI","leaf":"Blade RI","ver":"0.4","back":"#/ss/newcheck","keys":[["bri.lib.v1","pgb.ss.blade.lib"],["bri.records.v1","pgb.ss.blade.records"],["bri.params.v3","pgb.ss.blade.params"]],"hub":"../../index.html","gb":"2.4.0-alpha.19"
 ,"themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg":"#e8effa","off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128"
 ,"ink":"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8","accent-ink":"#0b1220","accent-bg":"#223147","off":"#232931","offink":"#8a939e","err":"#f2b8b5","ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea"
 ,"accent":"#1f3c88","accent-ink":"#ffffff","accent-bg":"#dde5f6","off":"#e6ebf5","offink":"#6a7489","err":"#b3261e","ok":"#1e7b3a","top":"#1f3c88","topink":"#ffffff"},"mono-hi":{"bg":"#ffffff","card":"#ffffff","ink":"#000000","muted":"#303030","line":"#000000","accent":"#000000","accent-ink":"#ffffff"
@@ -841,9 +854,14 @@ window.PGB_APP = {"path":"SS \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Blade
 ,"Data Analysis"],["warp","Expanding / Warpage","Data Analysis"],["dbana","DB \ubd84\uc11d","Data Analysis"],["defect","\ubd88\ub7c9 \ubd84\uc11d","Failure Analysis"],["commonality","Commonality","Failure Analysis"],["ref","\ucc38\uace0\uc790\ub8cc","Reference"]],"com":[["product","\uc81c\ud488\uc815\ubcf4"
 ],["standard","\ud45c\uc900\uc815\ubcf4"],["sop","SOP"],["term","\uc6a9\uc5b4 \uc0ac\uc804"],["refs","\ubb38\ud5cc"],["util","Utilities"]],"procs":[["BL","Back Lap"],["SAW","Wafer Saw"],["SMT","MLCC SMT"],["DA","Die Attach"],["WB","Wire Bonding"],["FCM","Flip Chip Mount"],["UF","Under Fill"],["C-MD",
 "Compression Mold"],["T-MD","Transfer Mold"],["MK","Marking"],["SBA","Solder Ball Attach"],["SS","Saw Sorter"],["SHD","EMI Shield"]],"groups":[["process","Process"],["equip","Equipment"],["product","Product"],["material","Material"],["data","Data Analysis"],["defect","Failure Analysis"],["ref","Reference"
-]],"group":"product","gname":"Product","mg":{"concept":"process","atlas":"process","newcheck":"product","equipment":"equip","report":"data","defect":"defect","commonality":"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"row":[["Blade RI (Blade \uc120\uc815)",
-"apps/ss/blade.html?from=hub","active"],["\ube14\ub808\uc774\ub4dc \ucf54\ub4dc \ud574\ub3c5\uae30","apps/ss/lab.html?m=newcheck&from=hub#apps/a1","active"],["\uc0c1\ud638\uc791\uc6a9 \uc9c0\ub3c4 (Risk Index)","apps/ss/lab.html?m=newcheck&from=hub#apps/a3","active"],["\ud615\uc0c1 \u00b7 \uc218\uba85"
-,"apps/ss/lab.html?m=newcheck&from=hub#apps/a8","active"],["\ubc29\uc2dd \uc120\ud0dd","apps/ss/lab.html?m=newcheck&from=hub#apps/a11","active"]]}};
+]],"group":"product","gname":"Product","mg":{"concept":"process","atlas":"process","newcheck":"product","equipment":"equip","report":"data","defect":"defect","commonality":"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"rows":{"process":[["\uacf5\uc815 \uc0c1\uc138"
+,"apps/ss/concept.html?from=hub","active"],["\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998","#/ss/atlas","active"],["\ub9c8\uc778\ub4dc\ub9f5","apps/ss/lab.html?solo=1&from=hub#mindmap","active"],["\uba54\ucee4\ub2c8\uc998 \ud750\ub984\ub3c4","apps/ss/lab.html?solo=1&from=hub#mechanism","active"],["\ube14\ub808\uc774\ub4dc \uadf8\ub9bc"
+,"apps/ss/lab.html?solo=1&from=hub#blade","active"],["\uc5f0\uacc4","apps/ss/lab.html?solo=1&from=hub#linkage","active"],["\uc124\ube44 \u00b7 \uc2a4\ud15d","apps/ss/lab.html?solo=1&from=hub#steps","active"],["DB (\uc5c5\uccb4 \uc790\ub8cc)","apps/ss/lab.html?solo=1&from=hub#db","active"],["\uc6a9\uc5b4 \uc0ac\uc804"
+,"#/ss/atlas/term","active"]],"equip":[["\uc124\ube44 \uc815\ubcf4","#/ss/equipment","active"],["Saw \uc0c1\uc138","apps/ss/tools.html?from=hub#detail","active"],["Unit \ud578\ub4e4\ub9c1","apps/ss/tools.html?from=hub#handling","active"],["Tool","apps/ss/tools.html?from=hub#contact","active"]],"product"
+:[["Blade RI (Blade \uc120\uc815)","apps/ss/blade.html?from=hub","active"],["\ube14\ub808\uc774\ub4dc \ucf54\ub4dc \ud574\ub3c5\uae30","apps/ss/lab.html?m=newcheck&from=hub#apps/a1","active"],["\uc0c1\ud638\uc791\uc6a9 \uc9c0\ub3c4 (Risk Index)","apps/ss/lab.html?m=newcheck&from=hub#apps/a3","active"
+],["\ud615\uc0c1 \u00b7 \uc218\uba85","apps/ss/lab.html?m=newcheck&from=hub#apps/a8","active"],["\ubc29\uc2dd \uc120\ud0dd","apps/ss/lab.html?m=newcheck&from=hub#apps/a11","active"]],"material":[["Material Information","#/ss/material","active"],["Simulator","#/ss/material/sim","active"]],"data":[["MTS Report"
+,"apps/ss/mts-report.html?from=hub","active"]],"defect":[["\ubd88\ub7c9 \uc720\ud615","#/ss/defect","active"],["\uc601\ud5a5\uc778\uc790","#/ss/defect/f","active"],["\uc5f0\uacb0\uad00\uacc4","#/ss/defect/r","active"],["\uc9c4\ub2e8 \ub3c4\uad6c","#/ss/defect/t","active"],["Commonality","#/ss/commonality"
+,"active"]],"ref":[["\ud45c\uc900\uc815\ubcf4","#/ss/ref/std","active"],["SOP","#/ss/ref/sop","active"],["\uc571","#/ss/ref/apps","active"],["Reference","#/ss/ref","active"]]}}};
 // \uacf5\ud1b5 \uba38\ub9ac\uae00 \u00b7 \uc544\ub798\ucabd \ub760 \u00b7 \uc18c\uc18d \ud45c\uc2dc \u00b7 \uc800\uc7a5 \ud0a4 \uc774\uc804 (\uc774\uc2dd \uc571 \uacf5\ud1b5, spec/52 \uacb0\uc815 D\u00b7I\u00b7L).
 // \ube4c\ub4dc\uac00 window.PGB_APP = { path, ver, back, keys, hub } \ub97c \uc55e\uc5d0 \ub123\ub294\ub2e4.
 (function () {
@@ -896,6 +914,10 @@ window.PGB_APP = {"path":"SS \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Blade
   // 1\uc904 = \uac00\uc774\ub4dc\ubd81 \uae30\ub2a5\ub9cc (\ub85c\uace0 \u00b7 \uc774\ub984 \u00b7 \uac80\uc0c9 \u00b7 \uc0ac\uc6a9\uc790 \u00b7 \uc0c8 \ud0ed \u00b7 \uc124\uc815 \u00b7 \ub9e4\ub274\uc5bc \u00b7 \uac1c\uc120 \uc694\uccad), \uacbd\ub85c\u00b7\ub4a4\ub85c \ub2e8\ucd94 \uc5c6\uc74c
   // 2\uc904 = [Process \u25be] \ubb36\uc74c \ud0ed \u2026 \u2605 \uc990\uaca8\ucc3e\uae30 \u25be \u00b7 \uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u25be
   var N = C.nav || null;
+  // \ud55c \ud30c\uc77c\uc774 \uc5ec\ub7ec \uba54\ub274\ub97c \ub9e1\ub294 \uc571(\uad00\uacc4\ub3c4 \uc5d4\uc9c4 lab.html ?m=newcheck \ub4f1)\uc740 \uc8fc\uc18c\uc758 \uba54\ub274\ub85c \ubb36\uc74c\uc744 \uace0\ub978\ub2e4 (alpha.16)
+  var MEN = (/[?&]m=([a-z]+)/.exec(location.search) || [])[1] || (N && N.menu) || '';
+  var GRP = (N && N.mg && N.mg[MEN]) || (N && N.group) || '';
+  if (N) { var mm = (N.menus || []).filter(function (x) { return x[0] === MEN; })[0]; if (mm) N.mname = mm[1]; N.group = GRP; N.gname = ((N.groups || []).filter(function (g) { return g[0] === GRP; })[0] || [])[1] || N.gname; }
   var h = el('div', 'pgb-hdr'); h.id = 'pgbHdr';
   var row = el('div', 'pgb-row');
   var logo = link('C.PKG', hub + '#/', 'pgb-logo'); logo.id = 'pgbLogo'; logo.title = '\ud648';
@@ -904,7 +926,8 @@ window.PGB_APP = {"path":"SS \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Blade
   var gv = el('span', 'pgb-gv', C.gb ? 'v' + C.gb : '');
   var q = el('input', 'pgb-q'); q.type = 'search'; q.placeholder = '\uac80\uc0c9 (\uba54\ub274\u00b7\uc9c0\uc2dd\u00b7\ubd88\ub7c9\u00b7\uc6a9\uc5b4\u00b7\ubb38\ud5cc)'; q.id = 'pgbQ';
   q.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && q.value.trim()) location.href = hub + '#/search/' + encodeURIComponent(q.value.trim()); });
-  row.appendChild(logo); row.appendChild(home); row.appendChild(gv); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
+  var pch = link(N ? N.P : '', hub + '#/' + (N ? N.p : ''), 'pgb-pchip'); pch.id = 'pgbProc';
+  row.appendChild(logo); row.appendChild(home); if (N) row.appendChild(pch); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
   var U = null;
   try { U = JSON.parse(localStorage.getItem('pgb.user') || 'null'); } catch (e) { U = null; }
   var ut = link('\ub3c4\uad6c', hub + '#/com/util', 'pgb-btn'); ut.id = 'pgbUtil'; ut.title = 'Utilities'; row.appendChild(ut);
@@ -913,6 +936,7 @@ window.PGB_APP = {"path":"SS \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Blade
   var nt = link('\uc0c8 \ud0ed', location.href, 'pgb-btn'); nt.id = 'pgbNewTab'; nt.target = '_blank'; nt.rel = 'noopener'; nt.title = '\uc774 \ud654\uba74\uc744 \uc0c8 \ud0ed\uc73c\ub85c';
   row.appendChild(nt);
   row.appendChild(link('\uc124\uc815', hub + '#/settings/user')); row.appendChild(link('\ub9e4\ub274\uc5bc', hub + '#/manual')); row.appendChild(link('\uac1c\uc120 \uc694\uccad', hub + '#/feedback'));
+  row.appendChild(gv);
   h.appendChild(row);
   var nv = el('div', 'pgb-nav'); nv.id = 'pgbNav';
   var pb = el('button', 'pgb-proc', 'Process' + (N ? ' ' + N.P : '') + ' \u25be'); pb.type = 'button'; pb.id = 'pgbProcBtn'; pb.title = 'Process'; pb.setAttribute('aria-expanded', 'false');
@@ -927,7 +951,12 @@ window.PGB_APP = {"path":"SS \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Blade
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !pop.hidden) popOn(false); });
   var tabs = el('div', 'pgb-tabs'); tabs.id = 'pgbTabs';
   ((N && N.groups) || []).forEach(function (g, gi) {
-    var a = link((gi + 1) + '. ' + g[1], hub + '#/' + N.p + '/g/' + g[0], 'pgb-tab' + (g[0] === N.group ? ' on' : '')); a.setAttribute('data-g', g[0]); tabs.appendChild(a);
+    // alpha.16: \ud0ed\uc740 \ub204\ub974\uc9c0 \uc54a\uace0, \ub9c8\uc6b0\uc2a4\ub97c \uc62c\ub9ac\uba74 \uadf8 \ubb36\uc74c \uba54\ub274\uac00 \ud3bc\uccd0\uc9c4\ub2e4 (\ud5c8\ube0c\uc640 \uac19\uc74c)
+    var w = el('span', 'pgb-gtw');
+    var a = el('span', 'pgb-tab' + (g[0] === GRP ? ' on' : ''), (gi + 1) + '. ' + g[1]); a.setAttribute('data-g', g[0]); w.appendChild(a);
+    var gp = el('span', 'pgb-gpop');
+    ((N.rows || {})[g[0]] || []).forEach(function (it) { gp.appendChild(link(it[0], (it[1].charAt(0) === '#' ? hub : hub.replace(/index\.html$/, '')) + it[1], 'pgb-sib' + (it[2] !== 'active' ? ' off' : ''))); });
+    w.appendChild(gp); tabs.appendChild(w);
   });
   nv.appendChild(pb); nv.appendChild(pop); nv.appendChild(tabs); nv.appendChild(el('span', 'pgb-sp'));
   var root = hub.replace(/index\.html$/, '');
@@ -976,15 +1005,20 @@ window.PGB_APP = {"path":"SS \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Blade
   });
   h.appendChild(nv);
   // \ubcf8\ubb38 \uba38\ub9ac: \uba54\ub274 \uc774\ub984 \u00b7 \u2606 \u2026 \uacbd\ub85c (\uacf5\uc815 \u203a \ubb36\uc74c \u203a \uba54\ub274). \ud5c8\ube0c #phead \uc640 \uac19\uc740 \ubaa8\uc591
-  var rowL = (N && N.row) || [];
+  var rowL = (N && N.rows && N.rows[GRP]) || [];
   function abs(u) { return u.charAt(0) === '#' ? hub + u : root + u; }
   function base(u) { return String(u).split('#')[0].split('?')[0]; }
-  var onIx = -1;
-  rowL.forEach(function (it, k) {
-    if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
-    var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
-    if (onIx < 0 || (hs && location.hash.indexOf(hs) === 0)) onIx = k;
-  });
+  function findOn() {
+    var on = -1, best = -1;
+    rowL.forEach(function (it, k) {
+      if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
+      var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
+      var sc = hs ? (location.hash.indexOf(hs) === 0 ? 2 : -1) : 1;
+      if (sc > best) { best = sc; on = k; }
+    });
+    return on;
+  }
+  var onIx = findOn();
   var title = onIx >= 0 ? rowL[onIx][0] : (C.leaf || (N && N.mname) || (C.path || '').split(' \u203a ').pop() || '');
   var hd = el('div', 'pgb-head'); hd.id = 'pgbHead';
   var tt = el('h2', 'pgb-title', title); tt.id = 'pgbTitle'; hd.appendChild(tt);
@@ -1022,6 +1056,15 @@ window.PGB_APP = {"path":"SS \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Blade
     });
     h.appendChild(sr);
   }
+  // \uc8fc\uc18c\uc758 #\ubcf4\uae30 \uac00 \ubc14\ub00c\uba74 (\uc5d4\uc9c4 \uc548\uc5d0\uc11c \uc571 \u00b7 \ubcf4\uae30\ub97c \ubc14\uafc0 \ub54c) \uc81c\ubaa9 \u00b7 \uac15\uc870\ub97c \ub2e4\uc2dc \ub9de\ucd98\ub2e4
+  window.PGB_SYNC = function (name) {
+    onIx = findOn();
+    var t = onIx >= 0 ? rowL[onIx][0] : (name || title);
+    tt.textContent = t; path.textContent = t;
+    var ls = document.querySelectorAll('#pgbRow .pgb-sib');
+    for (var i = 0; i < ls.length; i++) ls[i].classList.toggle('on', i === onIx);
+  };
+  window.addEventListener('hashchange', function () { window.PGB_SYNC(); });
   // 3\uc904 (\uc571 \uc548\uc5d0\uc11c\ub9cc): \uc571\uc758 \ud0ed \u2026 \uc571 \ubc84\ud2bc(\u2699). \ub458 \ub2e4 \ube44\uba74 \uc228\ub294\ub2e4
   var cr = el('div', 'pgb-app'); cr.id = 'pgbAppRow';
   var sub = el('span', 'pgb-sub'); sub.id = 'pgbSub'; cr.appendChild(sub);

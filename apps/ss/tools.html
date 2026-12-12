@@ -105,6 +105,19 @@
 .pgb-hdr .pgb-sib.on { background: var(--pgbh-accent); color: var(--pgbh-accent-ink); border-color: var(--pgbh-accent); }
 .pgb-hdr .pgb-sib.off { color: var(--pgbh-muted); }
 .pgb-hdr .pgb-fsub { padding: 4px 8px 0; color: var(--pgbh-muted); font-size: 11px; }
+/* alpha.16: 관계도 엔진의 앱 탭 줄은 숨김 (메뉴 줄이 대신) */
+[data-pgb-solo] #view-apps .ap-tabs { display: none !important; }
+/* alpha.16: 공정 표시 · 제목 크기 · 간격은 허브 본문(#phead · #stabs)과 같게 */
+.pgb-hdr .pgb-pchip { all: unset; cursor: pointer; padding: 2px 10px; border-radius: 999px; background: var(--pgbh-accent); color: var(--pgbh-accent-ink); font-weight: 700; font-size: 13px; }
+.pgb-hdr .pgb-head { padding: 18px 24px 4px; }
+.pgb-hdr .pgb-title { font-size: 19px; }
+.pgb-hdr .pgb-sibs { padding: 4px 24px 10px; }
+.pgb-hdr .pgb-gtw { position: relative; display: inline-block; }
+.pgb-hdr .pgb-tab { cursor: default; }
+.pgb-hdr .pgb-gpop { display: none; position: absolute; left: 0; top: 100%; z-index: 2147483001; padding: 8px; gap: 6px; flex-wrap: wrap; width: max-content; max-width: 520px;
+  background: var(--pgbh-card); border: 1px solid var(--pgbh-line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.pgb-hdr .pgb-gtw:hover .pgb-gpop { display: flex; }
+.pgb-hdr .pgb-tabs { overflow: visible; }
 
 /* VOICE work · 교육용 설비 콘솔
    IDEA 라인을 내려다보는 설비 HMI 관제 화면
@@ -690,31 +703,31 @@ a.tab{text-decoration:none}
 </style>
 <script>
 (function () {
-  var shown = false, EXP = { n: 809292, c: 1024, h: 'c64cdcea2b2de9ad6b56bb2afbced8b1b51b597d7391667c82816451afe0b4252de3d88a61c999b764dae460e929303ec73d37eacab9c6a1035e78382303990d48cc713bbac256999e93bd91295fda8e10f12cc5df35ed1961de4598131484db52d3a316431105406b8e862ae832cec17b6c0b319efbe01014777b1f985fd6f7' +
-    '9c797d476e72b28e54676dec3c6bdb6c759d0707d5b4fce470f4b517f88084955893676a5499adf382e3adc0dd05b4a403b481d0f1516500e70c13723e8eea59b2b5a10941f7a01d43c1c4389819d22d1428aa706ae24131644293d84f6aa201a61059cdb64e42a5092511020520654248277cdaa9bb5b40ba3d4417a5c21f96' +
-    '1d4d3d900ed15fa239b119e298cdaca04b8c2dfce6ef31ca010ce5d2d7c51e51925407172964dfc06ad2d52d94996e502a53d33fd79c57f5e4070ca7f2aed79a9120446d021b3bd94e883bf0b9728fa9f7cbbbcaacc87b2b78ff31fc239b26654e5201d287a67b6615e398e5f3483a97eb0824cb44d66a5e344989c146b81b05' +
-    'ba85df6a8f617ad887271606e4ef07e65de2dd4cc3e752fc499e8307a86e18a3abc6a8bdf404c473599eb25fab7864940743e633f923361a847fcf07a078a9a25256d7444b33b0ad5cad322eb31a958b36776f11625344284bce4a403da11c40d368e99e84a95e5cf5194bb1d378db350d2d5eac82a3009caf64e6befee34d30' +
-    '1a5b312d8aaa6eb809fe722719b390ab6e06149be89a66674af2ac07eece2e26e7b49e7b71cbc3ecff682378b1fcc8907d1ac777ba998d8bdbd6b0d67442e9d15f284cc17bf284561c73b4cf2fb52fa5ed6e1f171be92b422ee1201f6b3ca92dec8bbb73cb0dcc84cae540f0b800dde57e7e9d61f53ba83b46d70bceba93645f' +
-    '08496384fd85490ec2dd92063eaa24c646cd43309ea42ebb7ca749114dd34ee81cee9c1e35ab0fbbb8c224cb1327fa714f74ecf8ea071cbbe5d03a587ae7fa19ae453381b5c05ff3c9868ef05e63f488a6cc739f5383cba173cfdcb46ac05959ae3f0cfd8a8a2f259ec567f0176dedb9f238ca981023f9b813cab91a4ea3354f' +
-    'c9d3b28d483bda144b3ffcdbb0598d520f7f366e6062a3dd0487824b512c0422a3a38fc6b8a196384e85b94a42de28bbde7bbcf568926ca2a4c9ec1d0de56fe8d6ac4b861b95fdc678c349961c0281626e218a9d5300b9e053626846b2ec3699a44a8bbcccd69611d161c58943ee209dabed3cd658f9b008648c46d61bf94d12' +
-    'e5468b87521b9191100fad922e39f670527a039ca0f2b4c5f70aa2751548d25248bea34ac8f64b02293e94f2f77bcbe7554877bd6ae43a77f98cd38300e58853d6d4fa0c81f93845e7990aa1c566fe84968d67977052531a327390d0f1361abaaaebbef0e74695cbc13c0a7668ad68a1b8fb106f990fdf4852c4bfb6a39a9ffd' +
-    '6aec7278001ddabb9049fb97c1c644e85b52fe12cb1ddea356bfd5875e9be25a8f1de909b6d3158da8c88ff6fd67ed28206a7a1ae6acffe37731ab75d1506c20c0a0f93370833a8eaf0eed65df4977cb1f586d726d7373b6af2c9a273fde88f595910a5db7a4e5638f5b1656514763a0d1c9313da6e6e256fe5e3c064c305a35' +
-    'de5dcf41a766bcb1d44c9df29fe36f7670ba5e1c4faffebc6abf192199fe8fa18077f6536b993c8fd619ae4ede826d8483e49206f0ec4eed69e4fd31d2cedb8c604a4b98cea46eb89cb633a380f66b38a2c4ef5d9c63b8bae3be79882c722ba79c731d706cb16e168d289edf76d7eb03d5b0f4de33ca8e39a6aa56ab2c50851d' +
-    '2fd6bfb9c1899e10507438f15c967b9142a0d4e85e53bc248a57f2f44203f4758b890dacef61f6af5aed6ac128107339b165ede4b41d2e31488204337efd9811c7e2c53734eedaa94b1a402555528c866c4837c1a86711732017ffee7538c5a91d9ed1b8ee46caecb627a420b584ff2e2dba9df01fe1e4dc891b0ea344c2a6ac' +
-    '3cac9d95e5d7a777405d724c70aa90a56252b6c4688ecc3f0a22ad7f11ac31ec89671044b4ca5a2c2b9b7c5df62c9589fba7b511b7c66138f5a1fd83f894afaa5c348dad0dea1ff43b9b792565e6ee23df63362e50dc96b14b9aa6114db76ec49540f30ed921e68d7493d964f253cdf5c495d997e3998bba903de36042709c0e' +
-    'f4111d148c04ee663ff9ff1ce9835ed5e855238a015af4cca3134223c2649e4afbb3dc494fee60ddb5dd0dbefd527e217d23729715220f9b275f5e027e4fe9d50de4556b74dab2184c421fe15374aed0b642cb0230712f0d09148f09fa1d860023dc959048f1f22d542ef631c52848a646236253c70c023f5058bc46cdc4499e' +
-    'a39e4f98973a7066c61197e0c51176bfcc038fba12a6d46de44b16a8e154ddbd95d0c793ecda624cf516e4301018cd642e388713469ff6a6e8208bda4d08b07ab68dd157fc01f2b5b463484defcd89917cfe5bd359cd5c76c6dd7bb58589ed9f0b07df53566160cc96853208adb7f9fdb8db4de8d2eedefe5bbdd975dbc925ee' +
-    '1eb3e29490ca09ff283511e2d52a224a01bed4082fbf612572663d5748bf18c77c5f061b24613d781b9f07407a3714f0dff79cd573d99609c450537c32a6360c740e79e9be077902f2674c77012373ba24453273c1338f1b17688289e567d4d1d0538a93409caee91f1bac10c9ad9578639290b8f201d865c27eac5b8911cd98' +
-    'cefe3f9976fc533864bd811a30fcbae15038bc4a770397b074dcce8c706cfee9e9d6ef2c0281507ca292513ab9cfceb29def3c93af33902f3295198806d4f3a1315a543fd8fe7c5a38f4684a0cad6f6952d02903d413c38cc27a4650125f55d02ac26a3b9854bd1d856223109d520392e91506505874171f22287db27462d8a7' +
-    '21913bdb5c3c8283a5c3e1bf6421708e856e60fe4d399eb2f883dd01976a2df1847a35e05c3f4f1626208c01038ea5c4213ab05bb17be70665dea65a08cf1c3f33e9b2a58a23285454cf374d4c2e0e8af6df3e54d4fa2ad40543f6aa3377619b658e2ec07a0ccb9f0f9458086f5f899bb9b295d969031eb0e3d9ca7b1140d786' +
-    'a03ba2f771b992be81f2c994d46b9d05cc69c41065f62680957efb227b3829fdd08a32213617501ff281fa4357dbb675681f4fecad772d49e67d82438e44b716677eb6e6019a5c62148605ba21d74b1a9af8479fbadde40ab4fe923548b175b23dd9a637db83444a2a8944fe245173f00bb7ff038e9f6b666c91d7f24966fda9' +
-    '30951901e25a76f34ea6bfcbc1625fedba3bfc1fdb933057262516d657733d1e7b8e02d16ae361197f09794d8795a6f6193773f610812aa7c522370e4f2f7d5a356a58a1c919bd58451ff5b872797d48cc20610c4171a9628422ab890288734c1d09e47ba11f71cd4df5ccec7ff2771499d06cda0200426d6b4e9eee1631ac12' +
-    '62cbf88a21ee488db259eefae0ed652e9320d6b87d83e8f28fa2264588a46e59fb96ea6dbef1bcbaec9a50d1c682b0298c527144df6b0fb03ab6662a0037f5313a1d5a5efebd8ffad0a059b89fa00fbc07ae5286c81910028050d877daefdcf526e205233e3f57b82506e1b73d7c32142f4177fd8f52f58f580c3af96076d634' +
-    '60a7ce0199c763d3999d23f0ccb2163831f60444d1351b9f700069047050a23c28b7b166af67aa1da3d8f32dc2324063f9a7ada1907a2ee8804ae88b161acd8a88ee125a0d50e37183b2a5cd7677c7a0ac2dfead56893fc7805d35f8b44e053bc619527cf4b46dbbe2f32aea043a76e54ffa6952ca02fb43dd85350de9b16a3d' +
-    'd83fe6f24eb50a43df49ec3c9ce6977c835eaeb1d875b717db710afa16eff1cfaaa751ada0b5d92b2b0bc6ac91034bbebf00654015bfe4566369842cd0bca865740faa798f6e74a4ea039fb291b65833f9bb8ceadb98ae02d860d77ccb2dea08dad5a3753e20a48b98bfb1110954b688e1f5877db83f98b7616f3cf48a61b39c' +
-    '9ce4c7685729c45d92e15137349350b52998791cc18ece29aad5238a1a921ec39b1feefa68863a3d056dc6992336524e18536d7ad1ad47e703f2a655471222d6299e6baaeb492a103f094c63a3008b2e2480ebcd581ecf4d1c70397a801fdce3213f5a0cebe5e7fce4e4dd278494c6a01c961c85a2703355e36b148ee1b90fc9' +
-    '194676c9246f7b5b670404f67bfeb4d48bb1c431e8f34d0a012da03f50af2cf512525407bf2d8a17ac9ca5b05c65392f9a831ae9899133ead2a1aadd4033afce8845ef5e5c7b8a354b9001e259498d35f5ace4ae273c860432cf3be9778aacd40c4c2d4d952f62819318fe2a00ae772cb68985b78e54db8ae595183d22b0831e' +
-    '47457cc76502cd2247c9c523a839fedf71e825bc4e492f9a3dbc3a6e904225b5aa3f490d480ce6a2738989abc60026d577a7feed71a72f6b03ca80aef4cd56339d187ffd39c58886d0f03c41f596e806e70ac3925566c4aef29f86dc' };
+  var shown = false, EXP = { n: 813112, c: 1024, h: '8d43bc662b2de9ad6b56bb2afbced8b1b23ed254327ea83bc5508cae9b5a6bf567fde6ea635aa0c61b5b7b77a06e0b72d481f74965667cf7178b5c341de97bf0cab9c6a1035e78382303990d87f67c61144e68f37e5a2d25bf891dd493aa37986dfd0b8098c171f94983d44ab437d95d3013f2be98d12e3e23e1c444ff5bad60' +
+    'aed883e08edb85f2b199891645440bd6f4fa58a39a51aad6c7e6e1bd4eab05468daea3418b223dcf13a3549e6edbe191f26cf6d2d86560580adf2d4a571a77747be0125d2866f076caa401b52f4ebe9f9697a57c001d552742c9917469735533ae516dc8650516e82252faa5cd9ec824db674d96f59ee14de5932f76df2bced3' +
+    '851da8c996a68e9c83ec92facba7513d735e611a151358d04a40fdfb68b00af8a4f572326e08b36ca07fbfcd24823be3853ce1441e39a31ab0e1527795742322acb76ca8ec552c9e38a753ff9b2fc552fe3c73c70a006d14954bdde300eceb4d69691028dc1584b9a53078a8d439b0660e757c16a784fc09999dd0f702256df7' +
+    '20d9aa0590554b52cdd0ca5a60fc8234653839d75910631c5adcfe5201c95fa7059812a47a248d87c6ed95bb2c6c213e5c79387d3d575924ebed07db9ed8509f9f10621b88407d9e0b5fedd5dca8cad87425d130787a5f8dfd6ba545cf91da4939d3472f35c31fb919c18e7cd0516fb9d0116855236002b4fe23babcb085fef5' +
+    'e73c9b0f2241ee3bb869ccdbc27bce418f5152a7e454ede03241585e98eb804ce55fb8df41f18259c1f13833db7b096c7e9ef92b8ecef23db499958cf56c67e69123071e6e5a14e36f2f86ebe21dd69acade44bdb0a872c8e9485447567c3de6ff6cf8b954c5779f9d75d69a37781cddf8cf7f938983772237d86d513320cb3a' +
+    'b0c19d9a6595ee179706cfc0e3b7387e7e189a8f8a0914e0d5845fd496cf6b85f32a6e2a7eb69e026b3e5897e32732ca92d8e9b4473fcd30bb23d78de735a66f0a7a9c76b5a254e7b1c04b74233960e0fad7b1cbde0f481082a0adb95218a7cf85679a6b1b7bca4ed00ba2f94c8fd3937a2364050d75f970f37e22bc5e87e0f6' +
+    'd78675737a172a69287d71b9216062676de42bf798a4368aaa89bdd4333a7fead48ecfb8f15fd4b6334cf221578936c61edccfa055c8f77e629743637d6874719beadf7d2db17e3964824a14a392982be00dd6ec4e1a675035d9cea1d24c02b07752593c094257a2788aa5b1a1252ed2136bca21710b32ed4660faa7b5b01337' +
+    '04a9263f18b235a6ef484b9e1c694cea66a8cc956e530a9d821f85dc8ae592cdbf1d2730412b8d7be6d6286bda87e962b2feba3468030c613d54d5ed3a41888eb27460bcbe2d94f70c26c8ef5a0e2060a29de86be2c6224a7b3d50a0616d3d30aac3b5ff97eaf74b7e2731dcf57575bee0961beda2e0998fb3aa7bea338ae46b' +
+    '05fe45c3c58faef4e74d7ca85e6f1bbe4afda29cf1dfed804062ef6770ea8c590f8ccbb2508b9252f191c84a2b9f2d4c867dd90324c14725cd3b0ef1013bd4ff6cb2dafefc141fafa3fec0a9e1e74b1b85931c04cc7f51032f27d4922aaa5afc75611b4dcb31fea339e55d54da8c5bd101adc197c6a965dc6089b8c720b4e256' +
+    '967f8f15460535d568388465d248893e0c19b275c992dafa4f60d39452d510cb96ddf88ecc8b69997df30b660a24dd4f33c06f00af6da2a622053296f36778bc917bdfbc3e331929ca563ebe75917129f2366c1d506ea104b8cbfa605413cadee5108f4507dddd0e04bccba92b336d690557ec48f07e84f547d916cdad74abad' +
+    'df807aeb1b88e2ae7b2e431c0655073b945a47db3e65980b596334f2ed3f888bb58b83a3527d4d28c243215eb732457bb04e34db44d4cac0b514dd2375c7f4aca12c1b5dd90e6ba95c76516aee759fb36c98a298f3fc01f0ca672adf5167d45e7efaf9e81d24eb570cf7aa79458fc2d84438a1edae8b3e52a38f386780397178' +
+    '0fadcb357b10ad902c98d5bac6f69a982077278c3f3f578132b99b16352bf744612d1f41c3a33d3bb39102a5705e9e727614421e7d74802e6e77e64844016019f9279f20de1f276d2e4ce568d3ef6eb727c41f7c767f6a2e2e61251d4601b2042d2b13668a87d174016a470d5312d3a1ee9a020bbd8494048f5c82c20c95d6d4' +
+    'f5b54a74e110667f2a2d76f2027a2dc9d7963bd1406978b6bee1ac6cff63837db4e73c7c6a9e8a462c9737474ba0c8b5a589f72b22745c90b216595ed92004bc4f9448fc050765330fc21adfc2babd8ab9fa3ce5d539d87d5faa9cddec488db4c5e1d19fcf25dbb32067932fbc85ee28a6a243eabf7e6a7083dbfd440bb450d4' +
+    '41763693164252cc3939014654ac3eec82bda04e1207c960435adfe408ebd1fa3af8b515a4d93b42b5749f9cd4a1ff72531dd72ad0a1d784ebf5354095b1332e0e97133bfd3f8f38d192f12a3803806ab2d58e07a2676d225618e640e84fa6351724774b7087909bf3beffe81eccb192e34c8057d70a6ed184b88ad2384c1d65' +
+    'e424b41f378ff1928427dc2666d826102b2206e4222813086cbbfdb38cdcaec5e245c59c7ddcd79b7992f5e8a603959a013c552936eb156f95a4fbff265914cafaa618334b5194d971dcf298ff445395683bc90bb7c2313038b5e2a29a9c568e3b6046480a481b0fe87205cd95e4a86fdf3bbf18ae0d1e17f7a523aa489bd4b7' +
+    'aabbf638a8d9b9563cd36ce145d7a277908eedff3e747501e4e556664e5232f3033fdfbce728232a8d23b8ed32fe30d91dd41e6b79d6173a6fd4bac74caf685eb32e2645fa21c6a8270dc2c55a411cd93a4851f06668ca99a7df173341d7709ebc4de242b5a6498762f83dc6a552e20229e3124ce33d6cf8dd3c7fd832fdacb8' +
+    '4a5a6611ad7110d2d1a7c636b7a8f2fa64f68f02f668ba72dfab6fea0952779f8e74376ff4971c0d76b9ae36f50bdbf46933857302dbd1fc0a44d6eb5bfa6b703bb3b50aa6c6378691308f43bafdd0ac5a2043339f8a14db1996fcc2291b5ff8dcfd611834a633bef28ab52f322c20549c97c3ff755f732f5b77de9bab65f268' +
+    'b771d9bf46de92769555cd8ed9bc2936b87d42491ae311d721b40c6ea42ac1e1341bfe3bb93f20008dabb3ee92c6a3dd9786b0752ab9fc4d929a9caefec27e1accedd2f18ff2416a651b27c22c610403aa5143e0e75599ba6da37ad6ef6594ed3c0ca3a048537cc29f7b30c3db141ef030ec327cf220657840ff6f1ec55aab3e' +
+    '82a2179fad80a43bb848d10e529d77d8494e437f8a2ac9e88f59a2cad1a519e6d3911cd2d17ddd09f6b257272945068da9aa1a138fa0b1a4f1a556a65c6d8895e11c90827e5caf046e0ce61e304a580c8fc238a8e4b239c4d32ae3c7110df30a4b195f96ae02ebc53c11b117d1eb2ec7aca0542fca65b4718d41797358880ae7' +
+    '51c2f62464215e4fc913ff25efcb8668c84b6f587f8e9bfef80bcc48a325f92079fee948f827d16bd4819c4fb072e11ba6090a0007d2a26635fd85c2df6fbd179f7690b1b04d7c59a8bfe306ddb5672faafbbdfba113557018b87dc4bafe4ad7af6d53f2a4a53980f99b25214eb2a70f309669db6f6eb786e26bc747fdaa9ccd' +
+    'd2687b7c5390bc9fbb1847003322a2171e65c9ae64b9f1d63a786dbfd751574f76a9e2d9a16e9c1c3f8a0bc393892d1222bbc0bda916391b212d09051b6d6985490f2194602379079aec542e071401520ba072c8704d79db29e35aa97fd65372333e027b188eec05fe9d144b8fccc8ef3cba7c9572ec176574c981725ca51917' +
+    '83e760c4089366132ab5bada305b818ed1b4118a8c8d949c8f3208edc49e5d0eacb61363f43572b1d75899d7f2a61777678999752ecf13ae539bbb58f833f7078a6e187efe3a8d152f703fec61276fa77741fa0f04c06c389d3517d520646306242d5a9834a24a489d602937dffd8e235b9e03f285f853460de52a2f02065754' +
+    '9ac66ad876eadd7fb5c10330fc16b3b08ea0461b5a09861ce9a73ae32ef0f10a1e683a2af9a904b48917799a0f6f3a1a2a16f5c988f08e0a15c503a1cb35fa89c4267fdcfd0e152aa75bbbf96f3641b02354f93f827c81e6929f3430b85488b6bcf5402c0df9e8b39f203fed74e8158a3e9d78f859faa6cfdb6735993031f11d' +
+    '0ba7abde1cca18571c16936579e5825c1391fdde65b94e282e80785fcfe9dca33a7610fa6b6d42b9d619f5cffcccfe733171dd16353bfb4e7bed47c431f80b6a398292b7a8b24598167dadae1e1f02b96199207837df17dbd65f90bd6ef7efb2ab8f5965651065a97ff956057f5cfe56ae709899de0432530660b220ee790ba9' +
+    'e22c9db704b826013951978e87b7ba41ec4355766d902cb375c4666a3729c9020879e345735498ef38ea0f99f3e289003702635c773dd9795048bb4ec84a047dc7874cabf096ff0e60cc50a2c416a15777a5837859b80aa34df416681c7e5044412620cf75fc89bad519d534' };
   function show(title, detail, extra) {
     if (shown) return; shown = true;
     var box = document.getElementById('bootMsg');
@@ -927,7 +940,7 @@ a.tab{text-decoration:none}
 (function () { var ok = ["contact","detail","handling"]; var h = location.hash.slice(1);
 if (ok.indexOf(h) < 0) history.replaceState(null, "", location.pathname + location.search + "#" + ok[0]);
 window.addEventListener("hashchange", function (e) { var k = location.hash.slice(1); if (ok.indexOf(k) < 0) { e.stopImmediatePropagation(); location.replace("concept.html"); } }, true); })();
-window.PGB_APP = {"path":"SS \u203a Tool","leaf":"","ver":"0.3","back":"#/ss/tools","keys":[],"hub":"../../index.html","gb":"2.4.0-alpha.15","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg":"#e8effa"
+window.PGB_APP = {"path":"SS \u203a Tool","leaf":"","ver":"0.3","back":"#/ss/tools","keys":[],"hub":"../../index.html","gb":"2.4.0-alpha.19","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg":"#e8effa"
 ,"off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128","ink":"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8","accent-ink":"#0b1220","accent-bg":"#223147","off":"#232931","offink":"#8a939e","err":"#f2b8b5"
 ,"ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea","accent":"#1f3c88","accent-ink":"#ffffff","accent-bg":"#dde5f6","off":"#e6ebf5","offink":"#6a7489","err":"#b3261e","ok":"#1e7b3a","top":"#1f3c88","topink":"#ffffff"
 },"mono-hi":{"bg":"#ffffff","card":"#ffffff","ink":"#000000","muted":"#303030","line":"#000000","accent":"#000000","accent-ink":"#ffffff","accent-bg":"#e0e0e0","off":"#f0f0f0","offink":"#555555","err":"#000000","ok":"#000000","top":"#000000","topink":"#ffffff"},"mono-lo":{"bg":"#efefef","card":"#fafafa"
@@ -939,8 +952,14 @@ window.PGB_APP = {"path":"SS \u203a Tool","leaf":"","ver":"0.3","back":"#/ss/too
 ],["commonality","Commonality","Failure Analysis"],["ref","\ucc38\uace0\uc790\ub8cc","Reference"]],"com":[["product","\uc81c\ud488\uc815\ubcf4"],["standard","\ud45c\uc900\uc815\ubcf4"],["sop","SOP"],["term","\uc6a9\uc5b4 \uc0ac\uc804"],["refs","\ubb38\ud5cc"],["util","Utilities"]],"procs":[["BL","Back Lap"
 ],["SAW","Wafer Saw"],["SMT","MLCC SMT"],["DA","Die Attach"],["WB","Wire Bonding"],["FCM","Flip Chip Mount"],["UF","Under Fill"],["C-MD","Compression Mold"],["T-MD","Transfer Mold"],["MK","Marking"],["SBA","Solder Ball Attach"],["SS","Saw Sorter"],["SHD","EMI Shield"]],"groups":[["process","Process"]
 ,["equip","Equipment"],["product","Product"],["material","Material"],["data","Data Analysis"],["defect","Failure Analysis"],["ref","Reference"]],"group":"equip","gname":"Equipment","mg":{"concept":"process","atlas":"process","newcheck":"product","equipment":"equip","report":"data","defect":"defect","commonality"
-:"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"row":[["\uc124\ube44 \uc815\ubcf4","#/ss/equipment","active"],["Saw \uc0c1\uc138","apps/ss/tools.html?from=hub#detail","active"],["Unit \ud578\ub4e4\ub9c1","apps/ss/tools.html?from=hub#handling","active"],["Tool"
-,"apps/ss/tools.html?from=hub#contact","active"]]},"skin":"concept","home":"#/ss"};
+:"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"rows":{"process":[["\uacf5\uc815 \uc0c1\uc138","apps/ss/concept.html?from=hub","active"],["\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998","#/ss/atlas","active"],["\ub9c8\uc778\ub4dc\ub9f5","apps/ss/lab.html?solo=1&from=hub#mindmap"
+,"active"],["\uba54\ucee4\ub2c8\uc998 \ud750\ub984\ub3c4","apps/ss/lab.html?solo=1&from=hub#mechanism","active"],["\ube14\ub808\uc774\ub4dc \uadf8\ub9bc","apps/ss/lab.html?solo=1&from=hub#blade","active"],["\uc5f0\uacc4","apps/ss/lab.html?solo=1&from=hub#linkage","active"],["\uc124\ube44 \u00b7 \uc2a4\ud15d"
+,"apps/ss/lab.html?solo=1&from=hub#steps","active"],["DB (\uc5c5\uccb4 \uc790\ub8cc)","apps/ss/lab.html?solo=1&from=hub#db","active"],["\uc6a9\uc5b4 \uc0ac\uc804","#/ss/atlas/term","active"]],"equip":[["\uc124\ube44 \uc815\ubcf4","#/ss/equipment","active"],["Saw \uc0c1\uc138","apps/ss/tools.html?from=hub#detail"
+,"active"],["Unit \ud578\ub4e4\ub9c1","apps/ss/tools.html?from=hub#handling","active"],["Tool","apps/ss/tools.html?from=hub#contact","active"]],"product":[["Blade RI (Blade \uc120\uc815)","apps/ss/blade.html?from=hub","active"],["\ube14\ub808\uc774\ub4dc \ucf54\ub4dc \ud574\ub3c5\uae30","apps/ss/lab.html?m=newcheck&from=hub#apps/a1"
+,"active"],["\uc0c1\ud638\uc791\uc6a9 \uc9c0\ub3c4 (Risk Index)","apps/ss/lab.html?m=newcheck&from=hub#apps/a3","active"],["\ud615\uc0c1 \u00b7 \uc218\uba85","apps/ss/lab.html?m=newcheck&from=hub#apps/a8","active"],["\ubc29\uc2dd \uc120\ud0dd","apps/ss/lab.html?m=newcheck&from=hub#apps/a11","active"]
+],"material":[["Material Information","#/ss/material","active"],["Simulator","#/ss/material/sim","active"]],"data":[["MTS Report","apps/ss/mts-report.html?from=hub","active"]],"defect":[["\ubd88\ub7c9 \uc720\ud615","#/ss/defect","active"],["\uc601\ud5a5\uc778\uc790","#/ss/defect/f","active"],["\uc5f0\uacb0\uad00\uacc4"
+,"#/ss/defect/r","active"],["\uc9c4\ub2e8 \ub3c4\uad6c","#/ss/defect/t","active"],["Commonality","#/ss/commonality","active"]],"ref":[["\ud45c\uc900\uc815\ubcf4","#/ss/ref/std","active"],["SOP","#/ss/ref/sop","active"],["\uc571","#/ss/ref/apps","active"],["Reference","#/ss/ref","active"]]}},"skin":"concept"
+,"home":"#/ss"};
 // \uacf5\ud1b5 \uba38\ub9ac\uae00 \u00b7 \uc544\ub798\ucabd \ub760 \u00b7 \uc18c\uc18d \ud45c\uc2dc \u00b7 \uc800\uc7a5 \ud0a4 \uc774\uc804 (\uc774\uc2dd \uc571 \uacf5\ud1b5, spec/52 \uacb0\uc815 D\u00b7I\u00b7L).
 // \ube4c\ub4dc\uac00 window.PGB_APP = { path, ver, back, keys, hub } \ub97c \uc55e\uc5d0 \ub123\ub294\ub2e4.
 (function () {
@@ -993,6 +1012,10 @@ window.PGB_APP = {"path":"SS \u203a Tool","leaf":"","ver":"0.3","back":"#/ss/too
   // 1\uc904 = \uac00\uc774\ub4dc\ubd81 \uae30\ub2a5\ub9cc (\ub85c\uace0 \u00b7 \uc774\ub984 \u00b7 \uac80\uc0c9 \u00b7 \uc0ac\uc6a9\uc790 \u00b7 \uc0c8 \ud0ed \u00b7 \uc124\uc815 \u00b7 \ub9e4\ub274\uc5bc \u00b7 \uac1c\uc120 \uc694\uccad), \uacbd\ub85c\u00b7\ub4a4\ub85c \ub2e8\ucd94 \uc5c6\uc74c
   // 2\uc904 = [Process \u25be] \ubb36\uc74c \ud0ed \u2026 \u2605 \uc990\uaca8\ucc3e\uae30 \u25be \u00b7 \uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u25be
   var N = C.nav || null;
+  // \ud55c \ud30c\uc77c\uc774 \uc5ec\ub7ec \uba54\ub274\ub97c \ub9e1\ub294 \uc571(\uad00\uacc4\ub3c4 \uc5d4\uc9c4 lab.html ?m=newcheck \ub4f1)\uc740 \uc8fc\uc18c\uc758 \uba54\ub274\ub85c \ubb36\uc74c\uc744 \uace0\ub978\ub2e4 (alpha.16)
+  var MEN = (/[?&]m=([a-z]+)/.exec(location.search) || [])[1] || (N && N.menu) || '';
+  var GRP = (N && N.mg && N.mg[MEN]) || (N && N.group) || '';
+  if (N) { var mm = (N.menus || []).filter(function (x) { return x[0] === MEN; })[0]; if (mm) N.mname = mm[1]; N.group = GRP; N.gname = ((N.groups || []).filter(function (g) { return g[0] === GRP; })[0] || [])[1] || N.gname; }
   var h = el('div', 'pgb-hdr'); h.id = 'pgbHdr';
   var row = el('div', 'pgb-row');
   var logo = link('C.PKG', hub + '#/', 'pgb-logo'); logo.id = 'pgbLogo'; logo.title = '\ud648';
@@ -1001,7 +1024,8 @@ window.PGB_APP = {"path":"SS \u203a Tool","leaf":"","ver":"0.3","back":"#/ss/too
   var gv = el('span', 'pgb-gv', C.gb ? 'v' + C.gb : '');
   var q = el('input', 'pgb-q'); q.type = 'search'; q.placeholder = '\uac80\uc0c9 (\uba54\ub274\u00b7\uc9c0\uc2dd\u00b7\ubd88\ub7c9\u00b7\uc6a9\uc5b4\u00b7\ubb38\ud5cc)'; q.id = 'pgbQ';
   q.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && q.value.trim()) location.href = hub + '#/search/' + encodeURIComponent(q.value.trim()); });
-  row.appendChild(logo); row.appendChild(home); row.appendChild(gv); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
+  var pch = link(N ? N.P : '', hub + '#/' + (N ? N.p : ''), 'pgb-pchip'); pch.id = 'pgbProc';
+  row.appendChild(logo); row.appendChild(home); if (N) row.appendChild(pch); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
   var U = null;
   try { U = JSON.parse(localStorage.getItem('pgb.user') || 'null'); } catch (e) { U = null; }
   var ut = link('\ub3c4\uad6c', hub + '#/com/util', 'pgb-btn'); ut.id = 'pgbUtil'; ut.title = 'Utilities'; row.appendChild(ut);
@@ -1010,6 +1034,7 @@ window.PGB_APP = {"path":"SS \u203a Tool","leaf":"","ver":"0.3","back":"#/ss/too
   var nt = link('\uc0c8 \ud0ed', location.href, 'pgb-btn'); nt.id = 'pgbNewTab'; nt.target = '_blank'; nt.rel = 'noopener'; nt.title = '\uc774 \ud654\uba74\uc744 \uc0c8 \ud0ed\uc73c\ub85c';
   row.appendChild(nt);
   row.appendChild(link('\uc124\uc815', hub + '#/settings/user')); row.appendChild(link('\ub9e4\ub274\uc5bc', hub + '#/manual')); row.appendChild(link('\uac1c\uc120 \uc694\uccad', hub + '#/feedback'));
+  row.appendChild(gv);
   h.appendChild(row);
   var nv = el('div', 'pgb-nav'); nv.id = 'pgbNav';
   var pb = el('button', 'pgb-proc', 'Process' + (N ? ' ' + N.P : '') + ' \u25be'); pb.type = 'button'; pb.id = 'pgbProcBtn'; pb.title = 'Process'; pb.setAttribute('aria-expanded', 'false');
@@ -1024,7 +1049,12 @@ window.PGB_APP = {"path":"SS \u203a Tool","leaf":"","ver":"0.3","back":"#/ss/too
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !pop.hidden) popOn(false); });
   var tabs = el('div', 'pgb-tabs'); tabs.id = 'pgbTabs';
   ((N && N.groups) || []).forEach(function (g, gi) {
-    var a = link((gi + 1) + '. ' + g[1], hub + '#/' + N.p + '/g/' + g[0], 'pgb-tab' + (g[0] === N.group ? ' on' : '')); a.setAttribute('data-g', g[0]); tabs.appendChild(a);
+    // alpha.16: \ud0ed\uc740 \ub204\ub974\uc9c0 \uc54a\uace0, \ub9c8\uc6b0\uc2a4\ub97c \uc62c\ub9ac\uba74 \uadf8 \ubb36\uc74c \uba54\ub274\uac00 \ud3bc\uccd0\uc9c4\ub2e4 (\ud5c8\ube0c\uc640 \uac19\uc74c)
+    var w = el('span', 'pgb-gtw');
+    var a = el('span', 'pgb-tab' + (g[0] === GRP ? ' on' : ''), (gi + 1) + '. ' + g[1]); a.setAttribute('data-g', g[0]); w.appendChild(a);
+    var gp = el('span', 'pgb-gpop');
+    ((N.rows || {})[g[0]] || []).forEach(function (it) { gp.appendChild(link(it[0], (it[1].charAt(0) === '#' ? hub : hub.replace(/index\.html$/, '')) + it[1], 'pgb-sib' + (it[2] !== 'active' ? ' off' : ''))); });
+    w.appendChild(gp); tabs.appendChild(w);
   });
   nv.appendChild(pb); nv.appendChild(pop); nv.appendChild(tabs); nv.appendChild(el('span', 'pgb-sp'));
   var root = hub.replace(/index\.html$/, '');
@@ -1073,15 +1103,20 @@ window.PGB_APP = {"path":"SS \u203a Tool","leaf":"","ver":"0.3","back":"#/ss/too
   });
   h.appendChild(nv);
   // \ubcf8\ubb38 \uba38\ub9ac: \uba54\ub274 \uc774\ub984 \u00b7 \u2606 \u2026 \uacbd\ub85c (\uacf5\uc815 \u203a \ubb36\uc74c \u203a \uba54\ub274). \ud5c8\ube0c #phead \uc640 \uac19\uc740 \ubaa8\uc591
-  var rowL = (N && N.row) || [];
+  var rowL = (N && N.rows && N.rows[GRP]) || [];
   function abs(u) { return u.charAt(0) === '#' ? hub + u : root + u; }
   function base(u) { return String(u).split('#')[0].split('?')[0]; }
-  var onIx = -1;
-  rowL.forEach(function (it, k) {
-    if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
-    var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
-    if (onIx < 0 || (hs && location.hash.indexOf(hs) === 0)) onIx = k;
-  });
+  function findOn() {
+    var on = -1, best = -1;
+    rowL.forEach(function (it, k) {
+      if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
+      var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
+      var sc = hs ? (location.hash.indexOf(hs) === 0 ? 2 : -1) : 1;
+      if (sc > best) { best = sc; on = k; }
+    });
+    return on;
+  }
+  var onIx = findOn();
   var title = onIx >= 0 ? rowL[onIx][0] : (C.leaf || (N && N.mname) || (C.path || '').split(' \u203a ').pop() || '');
   var hd = el('div', 'pgb-head'); hd.id = 'pgbHead';
   var tt = el('h2', 'pgb-title', title); tt.id = 'pgbTitle'; hd.appendChild(tt);
@@ -1119,6 +1154,15 @@ window.PGB_APP = {"path":"SS \u203a Tool","leaf":"","ver":"0.3","back":"#/ss/too
     });
     h.appendChild(sr);
   }
+  // \uc8fc\uc18c\uc758 #\ubcf4\uae30 \uac00 \ubc14\ub00c\uba74 (\uc5d4\uc9c4 \uc548\uc5d0\uc11c \uc571 \u00b7 \ubcf4\uae30\ub97c \ubc14\uafc0 \ub54c) \uc81c\ubaa9 \u00b7 \uac15\uc870\ub97c \ub2e4\uc2dc \ub9de\ucd98\ub2e4
+  window.PGB_SYNC = function (name) {
+    onIx = findOn();
+    var t = onIx >= 0 ? rowL[onIx][0] : (name || title);
+    tt.textContent = t; path.textContent = t;
+    var ls = document.querySelectorAll('#pgbRow .pgb-sib');
+    for (var i = 0; i < ls.length; i++) ls[i].classList.toggle('on', i === onIx);
+  };
+  window.addEventListener('hashchange', function () { window.PGB_SYNC(); });
   // 3\uc904 (\uc571 \uc548\uc5d0\uc11c\ub9cc): \uc571\uc758 \ud0ed \u2026 \uc571 \ubc84\ud2bc(\u2699). \ub458 \ub2e4 \ube44\uba74 \uc228\ub294\ub2e4
   var cr = el('div', 'pgb-app'); cr.id = 'pgbAppRow';
   var sub = el('span', 'pgb-sub'); sub.id = 'pgbSub'; cr.appendChild(sub);

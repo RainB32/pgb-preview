@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2.4.0-alpha.15",
+  "version": "2.4.0-alpha.19",
   "updated": "2026-12-09",
   "processes": [
     {
@@ -414,8 +414,8 @@
       "kind": "app",
       "path": "apps/sba/short-ri.html",
       "status": "active",
-      "label": "Short RI",
-      "desc": "볼 브리지(Short) 위험 지수 · 원본 v0.2.1"
+      "label": "Short Risk Index",
+      "desc": "Ball Bridge (Short) 위험 지수 · 원본 v0.2.1"
     },
     {
       "process": "SBA",
@@ -423,7 +423,7 @@
       "kind": "app",
       "path": "apps/sba/ball-height.html",
       "status": "active",
-      "label": "볼 높이 (볼 형상 시뮬레이터)",
+      "label": "Ball Height Simulator",
       "desc": "Reflow 후 Ball Height·D_Max·Gap · 원본 v0.3"
     },
     {
@@ -451,7 +451,7 @@
       "path": "apps/sba/ball-mount.html",
       "status": "active",
       "label": "Ball Mount Type",
-      "desc": "1Up-1Step · 1Up-2Step · 2Up-2Step 방식 비교 · 조건 시뮬레이터 · 정렬 오차 계산"
+      "desc": "1Up-1Step · 1Up-2Step · 2Up-2Step Type 비교 · 조건 Simulator · 정렬 오차 계산"
     },
     {
       "process": "SBA",
@@ -909,18 +909,9 @@
       "process": "SBA",
       "menu": "newcheck",
       "kind": "app",
-      "path": "apps/sba/lab.html?m=newcheck#apps/A",
-      "status": "active",
-      "label": "볼 형상 · 브릿지 마진",
-      "desc": "볼 크기 · 피치 · SRO로 리플로우 후 형상과 이웃 볼 간격 · 개념 앱 A"
-    },
-    {
-      "process": "SBA",
-      "menu": "newcheck",
-      "kind": "app",
       "path": "apps/sba/lab.html?m=newcheck#apps/H",
       "status": "active",
-      "label": "패드 노출 지도",
+      "label": "Pad 노출 Map",
       "desc": "볼 위치 오차 · 크기로 패드 노출 위험 지도 · 개념 앱 H"
     },
     {
@@ -929,7 +920,7 @@
       "kind": "app",
       "path": "apps/sba/lab.html?m=newcheck#apps/B",
       "status": "active",
-      "label": "스케일 슬라이더",
+      "label": "Scale Slider",
       "desc": "nm ~ mm 길이 스케일에서 현상 보기 · 개념 앱 B"
     },
     {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
-<title>SBA 관계도 · 실험실 - Conventional Package Process Guide Book</title>
+<title>SBA 원리 메커니즘 - Conventional Package Process Guide Book</title>
 <script>
 (function(){var t='light';try{var l=JSON.parse(localStorage.getItem('pgb.look')||'null');
 if(l&&(l.theme==='dark'||l.theme==='night'))t='dark';}catch(e){}
@@ -110,6 +110,19 @@ document.documentElement.setAttribute('data-theme',t);})();
 .pgb-hdr .pgb-sib.on { background: var(--pgbh-accent); color: var(--pgbh-accent-ink); border-color: var(--pgbh-accent); }
 .pgb-hdr .pgb-sib.off { color: var(--pgbh-muted); }
 .pgb-hdr .pgb-fsub { padding: 4px 8px 0; color: var(--pgbh-muted); font-size: 11px; }
+/* alpha.16: 관계도 엔진의 앱 탭 줄은 숨김 (메뉴 줄이 대신) */
+[data-pgb-solo] #view-apps .ap-tabs { display: none !important; }
+/* alpha.16: 공정 표시 · 제목 크기 · 간격은 허브 본문(#phead · #stabs)과 같게 */
+.pgb-hdr .pgb-pchip { all: unset; cursor: pointer; padding: 2px 10px; border-radius: 999px; background: var(--pgbh-accent); color: var(--pgbh-accent-ink); font-weight: 700; font-size: 13px; }
+.pgb-hdr .pgb-head { padding: 18px 24px 4px; }
+.pgb-hdr .pgb-title { font-size: 19px; }
+.pgb-hdr .pgb-sibs { padding: 4px 24px 10px; }
+.pgb-hdr .pgb-gtw { position: relative; display: inline-block; }
+.pgb-hdr .pgb-tab { cursor: default; }
+.pgb-hdr .pgb-gpop { display: none; position: absolute; left: 0; top: 100%; z-index: 2147483001; padding: 8px; gap: 6px; flex-wrap: wrap; width: max-content; max-width: 520px;
+  background: var(--pgbh-card); border: 1px solid var(--pgbh-line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.pgb-hdr .pgb-gtw:hover .pgb-gpop { display: flex; }
+.pgb-hdr .pgb-tabs { overflow: visible; }
 
 /* ───────────────────────── SBA Atlas · tokens */
 :root{
@@ -1339,23 +1352,23 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.8px}
 </style>
 <script>
 (function () {
-  var shown = false, EXP = { n: 552261, c: 1024, h: '42e918dbb4febc952030edfbeab2d631d8146c48746db9f31276df9dead762b0ebdf7c441522ef6af04f5b1596a80d68272b112c757ec485ced7ca6078d924decca72a16ad6637aeaa235122f73ffce05ba8badff60b688c2ef2fbd8c978392fe71e9bff2edc20a0086bcf00699cf119fdcc28a6134b8dcc192a27634ed4b6c6' +
-    '1022fdaeb4165118b2f7a4c019bd7826c09e5597bab1e61d9e48682bf385090ebeef7440907dc4f5b83310c3984c4c97caec090e642eace45bd840de30500a930758775503b8c6835905acbb52a87b5aea610f8c31eea7d7eded9e17ae99a23c608026234e19e8682c3d1e28044b42b5e73c83670ccc9b69e18d7e46b6f4d8cb' +
-    '006e203393e1f726825b2762d2464197c1a8a6a21b6ad55e4a284796904d5361da8761f21809bbdcd950fd00077d84fc9be417a36f00daf846850fd11a9d136946bd3d86cb2b2fa1b1c2386d032264eaaaf044b4becd153b9914c164900e26429c3f1080b15cf9a121e3cbf5c699d6e3c0310761c31863a3b4cf5d68beae0c86' +
-    'd4ffb7e2f1d2bc7e772713485bb9d1a5b6d23aaf812533076c049d6054792400a18a1eeb7eeb87ef272790daacba7a4c343777525ae98511ebc62f5fd425c1be87c517a1195488e75dc7858e44242c16d1101bf34d501a970928dcc9283b742b6a4c0670186be05a8fc70b8d493d94ca3a40b0bd5d878b16cc1206b6ee405ee7' +
-    '0b2f7d53e2fa108a88ca2e0032e8efa63c1b2879de69a8f6b632271c3edb1b498020bd2a8bc4045625cbe93d9f7bcaccfde1e3953792901f0e4447bf4279c577a427f7c880d9664b1831e3f90a696e21da18517ddf13f90c8a1b5b5332a74b157a629c931eedfc43f60676e594e17f115ccbf4948fc9fe7c30b2713aa4fa6036' +
-    'a4c79d84fb38096b46700b3284e3ff0c540547d1041751eed4494bcf6272d5c9414d36fa1551393e0fae6f793b366ff1e189ebc20a6fba11a52e3c08b99b7d6c25518cceed487a77fb64b6635a791a55fd2620e624c55b81ce75099b717fa7516854a08c2b5abf47831272cd8abc1b024d89fccda7ca7141758c2a79274d7130' +
-    '66a212a8fb62c4dbda871a516a95a7868b2ae75dca2ee6ade9a961a643db3cd4aca213337849f804b77ed93ecd0f982533705488fff7d4996fb1cabe4413cf980a80bb5b80d8b942e78a648e3c322b9cafc8b55e0a256d3f96a0dc8495f686cad70e13e0b4b97f83590b6c80d764eacc849fb760c69e558f76c9a7f1accbf820' +
-    'e8314da3c733b444dc0c8efdc8118d8d1aaa059e8256b88ee5052c5d4d94ee6c8851f6024aab3dfa959a4865e8907b038ce4f0c8989d75f795334badd42504d1587ed4c29f94327cd037f1574dd5f268881545de665303f012d5b91f31ce9f39e9576f37e5a7fbffb4c26691b26c8d7ad5d142bb6d908f0a37f0b409d0554b1d' +
-    '76defe987f7f94c00fea6eba9153bcd999a86ea1be12e92c5154c7f5b78ad1cb3b720744db97ce415d0ccd41b2722feade4e4af2528454aaa6a0aeb6e208ce9a7e900be948566a2f78eb44359e68bcf00437c67c2805e5ac50858b64bdcccd71de9f027d2266fe7049fed4018ee7682bb752a86a9e749b7f310c904bd12ffe4c' +
-    'c50f4c079421c2e5eb440ace16900238dd8742aad7fb04a64c33fcbfa5301ba2bbd77cc2d4aa22be688da5b0465d35f23f1a24c9deecceec6899b7c5b0fab1860b92107adf40f33357444cb2c087bedb6756aa3d5b503e54a3771738f28677ffeaa1bfd36d812882affd691e950dc3e892093a4bc7a700271b5434ee6f492f33' +
-    '0bc6f9e29afc5e226aba85f5d5e7a46b60d628c100f6fef22da076951165547acd87b9c5d463dad2f64bab14dc6eaf154a61b5405e030914b7f7a0acbaf869d0c7eed73c895adf8218ab56ba75989426b9dbd8bbc10e150b9fa9187388c401cfcf9fdc82359f7ab9caa61055e566e00f20a449925d8f9db6f239beae7726f751' +
-    'f9ba83bcedfa9425e4c4426a1f519cc162bd82201f664e60dccc6b51998319b5b10cfd0405e20ff0f5c715e1154a82980fb81fe8023b49d26bf79ced89e773d036bc69ec70a912859f4121e3ef011942c5ee1502c1f06fb329ceeea4cb6b3e474c89f22bfb3d513e71fe63c236b72c9e1c14e480a674211295f8fd65a963882d' +
-    'b5499af58805b34a068836fbf19f96f6d42d97c96ef84cd0e133f3e8dd4bdb594f39bcc78cfb5215d162ac6305607a5297991c5b58db75b71719ac669922865406d0a9c215c0c5055c6e1894192d7ab66693f2879e15991d8c9fcb64092e07ce0f91cc18ce7eeb603c4e61450ed653e8c01a9503afeb36d3a7c7c7118781b770' +
-    '540d5ca6ab5caeba127d53cfc5230e5a30642c4d089a02fad488b7a1872d5f74b3b1203258eb6b259a7e8a8376648868a69526d0784e859d6e4ec27fd46e6db3fa47c392c6ef14ec9a633cc9c21352c0fb1dd8cadb0d4858151fa53615a20c6683b194037cf56cce042b883544462c3cb44f26963abc7e4ff21dfd628f4e8aba' +
-    '07b2f9a51d3199bf3d7efc4c57d6f04dcbaf88e0c7cf304a07c580a3bfa235ac37040aa83ca7711f37eed4889da427349d5ac7b0bdf15c548a87fbbcb521c771113f6bb332e02c5a70df656849d7bd70676a589c5ef4493df960ae2fe41ecd09ab107f109cbf681af752254025355363455e54a885a6191964fac7eaa0d5546e' +
-    '537de359f4bd3364566e8fa242866fb4ed3d84f94026665cd93e3b5c7d30e10a00204f662c31d13379c018431ff4e355c933d355b0434aa2e17dd9d972208c6f70641dd0af5f1f68206900875a1d467a5fa8bdc102b4494f25fb4ef1422d841d31c7c6f88a012376d03d4f335c731f01efaf9cab8904af3b7bb1418da0aaf864' +
-    'd18f5bc3dac9cc13eb5a4aae39d9efae1b63b122e4517fc0487b87033d2f4e100fbe6e0d4ce606e7dfb7b0e5f91ee569096e3c86b93ba447c39ebd8cb72a9d36519a72abd5e59e797980df544afd09f9186eb797a488c5e249d3206260363c2a1b3b5595546e9be8b5e20e36b06ec267' };
+  var shown = false, EXP = { n: 554420, c: 1024, h: 'f604e2c5cfa255d2ed03373c998b3e42932f8f9b8faf07ece9d32e576e91ea6dda7707787368b9812fa8760b232f56be7d3ea17e862ad20b38583eed783dd59a3a5c72505cbe183f5956b9d886a8c99af2b7a277b1d21d2d5fb63d95be0ad62ccbd3b0051c38258a26405731e6e01f191f799f0a647f4f28d98d24664fd6dc62' +
+    'e4c96805127cda9ceaafd6fd2dc5453ab4fdb2e00552f28757d158545a8e79a229adac605a4e4b3e1290d99c942a967cf176c6c6b4635e1086602b82ed6ff08195dfc1b2a2c892836d8100c1ff1179b82a07e6ed75ebc7366c44d07acb47f9dd992efea2fc827bbefa2cffdddda41f34febe561529e9708ebe737d973070f794' +
+    '2da04c54e826d5e72daeb99f77d057c2dfd7db26d004b6d3a753812e60c27acf4370027296d1cad21986a1dbd6c37114df7dbcc9b104b923de1bd03e41ec491ef4430fe69785b1e8c1f3e38c7a7fdf29adefcdc8fe9d0242ffee958c72aca4322218d3edcf32b2a03da916e10a056ee2fec0d9037f2919fe3008321643b4c03c' +
+    'ad3afee7d2308fb258327206cd1bf98161af4d30ea536fb2643353698ca614514130fb11e74aca5ae0dc52191bcd1e5737235e35c7d71a17aef4801534bff94811ce5be295c6238c0c917ee6ba8aceae9a7316d05428b10e983907ee55e994e19ec6d4ef1352e87637fcf1ac870919ef64b193df7980e4af3a2d7d2a99bfca87' +
+    '4c0146c7c58218b9b519b1911d5ae6aff1cfeda03d3b971a0ad388ba67bef4b3d4c8b6f69eece988411f728eeca443ac1953f712a98e5a51aa7d0b6f456971db8ca01d1c92826b3baa053b9b154a7be27adb0e9d03aece576adee6ddd7b62ddc4d9c85682c63df405d48854ddf3b74b8e7cbf2be4d0391aedc9afbb51bb690b5' +
+    '989e78823dad30440fdc73942df4d788968ac2da2d81b7e4d8bca8f6c0492bf307b205515929d9f5dd6fcc763a95a880566a5052e2be60e286dd2009339994391a5857e22dfee8e6d15b1bd672c2253f9f48d56b168a5a0e7e91213a4b6c53e39a04c538009e6b83f64e94b0411dfb4f4916ef5162f78de8a5015ffd1a36fcbc' +
+    '491ebf29749ba84186698c4aee8d892345e0a119093f73fd611d82e02eccdd285399951cf9fe972e63175555c0b07957d1bb6d3c6acb1f333cf8a336f94e68fc9ae3e854b718d830678f019c3454e4d28e49140f2414e60f53871ee4bb936df79a3dc46823a5c5bdafd6eb45e4811085006de4d7648ebe2a7419a7c8f9eaa2f4' +
+    'be600d58b988a65a3ba8d2c875c1095b48829967846c9f3010df4511d415975eadc8cba2ae26266579592c66e4d5b715582c8aa71ba0c22747df1930bc330ea290c608d66e970967237cdd1afae9c3e154e277b98104e217412453262f9329d8c83149a115a00d9f9bcc7d9813645728712024782d71594997f5c33e7caeef5c' +
+    'b0741082fab0655d0d94a30ef48334e720348f8b80ae57c38e8d5acbfee66eb5afea761256a2b9305153c025139915ba2ede7ecb43354037d8987429e195eb01f20b5478d07358a854679402f36fc095f7af34d04c5beff56cbd6280a1c0482b2be4b91b90ec9a866d7260ba3b21eae08e35a65a221514ca29bc130703b62948' +
+    'e6f9a40f52668875b5d2cf761368d3daaa9fb45724c5ce8ae61dd5957378b5154a35499ac153a6f2996e70d712419ad87ddb0281757d0c0a36dc67afac05fe0430d84747378ea025b3bf60d5d6ea79e5813184d703f8215b122db33b39a0c85b63b0c8b9ab1db3e08b23855639090d1c749dda32e4806b8f9449f3701ac65ca6' +
+    '39acbfdd661f6236f1286c1efb59adb1ca4f66358ef314fafa7e2fd4f5c2160fe54634bb7ae39ec559d841b974c0949f4cab248c6a9b2f4d22bca3918ca2cd9bf75a82922ca5a106658df600270a6a2589255397beb629cb5e6ff3191becbb3692bbd42e76fd986b7047b74b66512acf5ee0611ed940c491469d5f0c348f9445' +
+    '1ff458e99204f7e3e7f333cfbc4812ebace6ecbf9387e97280324337dce0db719537fa787a1cf7b44158918ed1e30819bc748a2d90f6c4c4558a7ad4a780cab655801dae3a116d248aa2e92f3d40d1ba9b1c2ab899c6cef28d6cead741e7840483d2b6469a8c0171f451fccb120ac783e512940c3b460c91ddd807a78199c4bf' +
+    'da9838d1a8481efe1c90e26837cc0a01b35f17eb8968d8e61ec5aa9cf441922cf88cd96314642b7f57f77a6a7aa44a789fbe21c3f63aca93116fde70f930df200a83354c358c0348fa80eb66e53e13f0f4666fe6f0d315aa26ef5a40040df190259dfd416e96a6e111d3a7203acf4fb212cc72dc26dc7c1f641e3b7069550014' +
+    '0b379bd81720015e62744d225fb6683d1e0aa8513f002d564d3198b4df6e25f18a4754fb533b5c30334e643a8621440b1aab4f81a51361715ed4ca633fb0b6ccd91d004996e58e185cb7474738b025f5168e556c957933cc0ffdb3d89c72a97c5627c0d38c0300cd9e47274e7b88263b95589f5b5f42bf279e3799e16832cc8f' +
+    'aa9145d0130b89c1d773610dc7a857bb0c6e1ecca559bcc3a0e289285efd02e0b67127aecac1c2cd723e3713d173dc0aa9bd682aad1bd5868c2beab7e6969d6bb3db1b005dbd87398cb4993db48cbc5e7b3eeba669eaf6c59add8f4c8c842335205376f5949885ef88fc5e9ed94707eb7af7c75e6de7ca6535d5c741bdf5c7fd' +
+    'da482f7a5cd311c03d9afde0b8cd755e2ae86fda14f2343131ef37c7e51c7ee77dbb570cec402c1b9a08ddf88e40989a8b83b986319794d62f558c00470c03b4bc0c418ec7feca66a698e8b1e775032161eec8044cc19257fa948348fd64bdafcc59fa2f5afb92dca8de155e75daf609a6c9ddea03c7f4dbeadd9a3f62028212' +
+    'cc7abf21fa9c6cf85b2758ea0027b4614709a8cf2e6dd9057f0c06e5fa9fcb071067cfa0367f499be416296727c9d44d8f33dc512f3c17e3886e8558e85d533ef11d963b7959ce162ff4b428c65861df9943567b34c14cfba87d55c6fbf7cbed6b72f4d2b985d2d52ec9d341ea9dc010bc752bca027d4d71' };
   function show(title, detail, extra) {
     if (shown) return; shown = true;
     var box = document.getElementById('bootMsg');
@@ -6336,9 +6349,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.8px}
 
 
 <script data-main>
-window.PGB_APP = {"path":"SBA \u203a \uacf5\uc815 \uc9c0\uc2dd","leaf":"\uad00\uacc4\ub3c4 \u00b7 \uc2e4\ud5d8\uc2e4","ver":"0.6","back":"#/sba/atlas","keys":[["sbaAtlas.*","pgb.sba.atlas.*"]],"hub":"../../index.html","gb":"2.4.0-alpha.15","mode":{"p":"sba","know":"SBA \u203a \uacf5\uc815 \uc9c0\uc2dd"
-},"themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg":"#e8effa","off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128"
-,"ink":"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8","accent-ink":"#0b1220","accent-bg":"#223147","off":"#232931","offink":"#8a939e","err":"#f2b8b5","ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea"
+window.PGB_APP = {"path":"SBA \u203a \uacf5\uc815 \uc9c0\uc2dd","leaf":"\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998","ver":"0.6","back":"#/sba/atlas","keys":[["sbaAtlas.*","pgb.sba.atlas.*"]],"hub":"../../index.html","gb":"2.4.0-alpha.19","mode":{"p":"sba","know":"SBA \u203a \uacf5\uc815 \uc9c0\uc2dd"},"themes"
+:{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg":"#e8effa","off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128","ink"
+:"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8","accent-ink":"#0b1220","accent-bg":"#223147","off":"#232931","offink":"#8a939e","err":"#f2b8b5","ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea"
 ,"accent":"#1f3c88","accent-ink":"#ffffff","accent-bg":"#dde5f6","off":"#e6ebf5","offink":"#6a7489","err":"#b3261e","ok":"#1e7b3a","top":"#1f3c88","topink":"#ffffff"},"mono-hi":{"bg":"#ffffff","card":"#ffffff","ink":"#000000","muted":"#303030","line":"#000000","accent":"#000000","accent-ink":"#ffffff"
 ,"accent-bg":"#e0e0e0","off":"#f0f0f0","offink":"#555555","err":"#000000","ok":"#000000","top":"#000000","topink":"#ffffff"},"mono-lo":{"bg":"#efefef","card":"#fafafa","ink":"#333333","muted":"#555555","line":"#d0d0d0","accent":"#4d4d4d","accent-ink":"#ffffff","accent-bg":"#e2e2e2","off":"#e8e8e8","offink"
 :"#6e6e6e","err":"#7a2a2a","ok":"#2f5f3a","top":"#e4e4e4","topink":"#333333"},"paper":{"bg":"#f6f0e4","card":"#fffaf0","ink":"#3b3226","muted":"#66584a","line":"#e0d4bd","accent":"#8f5426","accent-ink":"#ffffff","accent-bg":"#f3e3cf","off":"#efe6d4","offink":"#857762","err":"#a3261e","ok":"#3d6b2f","top"
@@ -6348,8 +6361,14 @@ window.PGB_APP = {"path":"SBA \u203a \uacf5\uc815 \uc9c0\uc2dd","leaf":"\uad00\u
 ,"Data Analysis"],["warp","Expanding / Warpage","Data Analysis"],["dbana","DB \ubd84\uc11d","Data Analysis"],["defect","\ubd88\ub7c9 \ubd84\uc11d","Failure Analysis"],["commonality","Commonality","Failure Analysis"],["ref","\ucc38\uace0\uc790\ub8cc","Reference"]],"com":[["product","\uc81c\ud488\uc815\ubcf4"
 ],["standard","\ud45c\uc900\uc815\ubcf4"],["sop","SOP"],["term","\uc6a9\uc5b4 \uc0ac\uc804"],["refs","\ubb38\ud5cc"],["util","Utilities"]],"procs":[["BL","Back Lap"],["SAW","Wafer Saw"],["SMT","MLCC SMT"],["DA","Die Attach"],["WB","Wire Bonding"],["FCM","Flip Chip Mount"],["UF","Under Fill"],["C-MD",
 "Compression Mold"],["T-MD","Transfer Mold"],["MK","Marking"],["SBA","Solder Ball Attach"],["SS","Saw Sorter"],["SHD","EMI Shield"]],"groups":[["process","Process"],["equip","Equipment"],["product","Product"],["material","Material"],["data","Data Analysis"],["defect","Failure Analysis"],["ref","Reference"
-]],"group":"process","gname":"Process","mg":{"concept":"process","atlas":"process","newcheck":"product","equipment":"equip","report":"data","defect":"defect","commonality":"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"row":[["\uacf5\uc815 \uc0c1\uc138","apps/sba/concept.html?from=hub"
-,"active"],["\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998","#/sba/atlas","active"],["\uc6a9\uc5b4 \uc0ac\uc804","#/com/term","active"]]},"skin":"atlas"};
+]],"group":"process","gname":"Process","mg":{"concept":"process","atlas":"process","newcheck":"product","equipment":"equip","report":"data","defect":"defect","commonality":"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"rows":{"process":[["\uacf5\uc815 \uc0c1\uc138"
+,"apps/sba/concept.html?from=hub","active"],["\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998","#/sba/atlas","active"],["\ub9c8\uc778\ub4dc\ub9f5","apps/sba/lab.html?solo=1&from=hub#mindmap","active"],["\uba54\ucee4\ub2c8\uc998 \ud750\ub984\ub3c4","apps/sba/lab.html?solo=1&from=hub#mechanism","active"],["\uacf5\uc815 \ube44\uad50"
+,"apps/sba/lab.html?solo=1&from=hub#compare","active"],["\uc5f0\uacc4","apps/sba/lab.html?solo=1&from=hub#linkage","active"],["\uc6a9\uc5b4 \uc0ac\uc804","#/sba/atlas/term","active"]],"equip":[["\uc124\ube44 \uc815\ubcf4","#/sba/equipment","active"],["Contact Map","apps/sba/tools.html?from=hub#contact"
+,"active"],["Ball Mount Type","apps/sba/ball-mount.html?from=hub","active"]],"product":[["Short Risk Index","apps/sba/short-ri.html?from=hub","active"],["Ball Height Simulator","apps/sba/ball-height.html?from=hub","active"],["Pad \ub178\ucd9c Map","apps/sba/lab.html?m=newcheck&from=hub#apps/H","active"
+],["Scale Slider","apps/sba/lab.html?m=newcheck&from=hub#apps/B","active"],["Bond \uc218","apps/sba/lab.html?m=newcheck&from=hub#apps/F","active"]],"material":[["Material Information","#/sba/material","active"],["Simulator","#/sba/material/sim","active"]],"data":[["MTS Report","apps/sba/mts-report.html?from=hub"
+,"active"],["Expanding / Warpage","#/sba/warp","active"],["DB \ubd84\uc11d","#/sba/dbana","active"]],"defect":[["\ubd88\ub7c9 \uc720\ud615","#/sba/defect","active"],["\uc601\ud5a5\uc778\uc790","#/sba/defect/f","active"],["\uc5f0\uacb0\uad00\uacc4","#/sba/defect/r","active"],["\ubd84\uc11d \uc124\ube44"
+,"#/sba/defect/m","active"],["\uc9c4\ub2e8 \ub3c4\uad6c","#/sba/defect/t","active"],["Commonality","#/sba/commonality","active"]],"ref":[["\ud45c\uc900\uc815\ubcf4","#/sba/ref/std","active"],["SOP","#/sba/ref/sop","active"],["\uc571","#/sba/ref/apps","active"],["Reference","#/sba/ref","active"]]}},"skin"
+:"atlas"};
 // \uacf5\ud1b5 \uba38\ub9ac\uae00 \u00b7 \uc544\ub798\ucabd \ub760 \u00b7 \uc18c\uc18d \ud45c\uc2dc \u00b7 \uc800\uc7a5 \ud0a4 \uc774\uc804 (\uc774\uc2dd \uc571 \uacf5\ud1b5, spec/52 \uacb0\uc815 D\u00b7I\u00b7L).
 // \ube4c\ub4dc\uac00 window.PGB_APP = { path, ver, back, keys, hub } \ub97c \uc55e\uc5d0 \ub123\ub294\ub2e4.
 (function () {
@@ -6402,6 +6421,10 @@ window.PGB_APP = {"path":"SBA \u203a \uacf5\uc815 \uc9c0\uc2dd","leaf":"\uad00\u
   // 1\uc904 = \uac00\uc774\ub4dc\ubd81 \uae30\ub2a5\ub9cc (\ub85c\uace0 \u00b7 \uc774\ub984 \u00b7 \uac80\uc0c9 \u00b7 \uc0ac\uc6a9\uc790 \u00b7 \uc0c8 \ud0ed \u00b7 \uc124\uc815 \u00b7 \ub9e4\ub274\uc5bc \u00b7 \uac1c\uc120 \uc694\uccad), \uacbd\ub85c\u00b7\ub4a4\ub85c \ub2e8\ucd94 \uc5c6\uc74c
   // 2\uc904 = [Process \u25be] \ubb36\uc74c \ud0ed \u2026 \u2605 \uc990\uaca8\ucc3e\uae30 \u25be \u00b7 \uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u25be
   var N = C.nav || null;
+  // \ud55c \ud30c\uc77c\uc774 \uc5ec\ub7ec \uba54\ub274\ub97c \ub9e1\ub294 \uc571(\uad00\uacc4\ub3c4 \uc5d4\uc9c4 lab.html ?m=newcheck \ub4f1)\uc740 \uc8fc\uc18c\uc758 \uba54\ub274\ub85c \ubb36\uc74c\uc744 \uace0\ub978\ub2e4 (alpha.16)
+  var MEN = (/[?&]m=([a-z]+)/.exec(location.search) || [])[1] || (N && N.menu) || '';
+  var GRP = (N && N.mg && N.mg[MEN]) || (N && N.group) || '';
+  if (N) { var mm = (N.menus || []).filter(function (x) { return x[0] === MEN; })[0]; if (mm) N.mname = mm[1]; N.group = GRP; N.gname = ((N.groups || []).filter(function (g) { return g[0] === GRP; })[0] || [])[1] || N.gname; }
   var h = el('div', 'pgb-hdr'); h.id = 'pgbHdr';
   var row = el('div', 'pgb-row');
   var logo = link('C.PKG', hub + '#/', 'pgb-logo'); logo.id = 'pgbLogo'; logo.title = '\ud648';
@@ -6410,7 +6433,8 @@ window.PGB_APP = {"path":"SBA \u203a \uacf5\uc815 \uc9c0\uc2dd","leaf":"\uad00\u
   var gv = el('span', 'pgb-gv', C.gb ? 'v' + C.gb : '');
   var q = el('input', 'pgb-q'); q.type = 'search'; q.placeholder = '\uac80\uc0c9 (\uba54\ub274\u00b7\uc9c0\uc2dd\u00b7\ubd88\ub7c9\u00b7\uc6a9\uc5b4\u00b7\ubb38\ud5cc)'; q.id = 'pgbQ';
   q.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && q.value.trim()) location.href = hub + '#/search/' + encodeURIComponent(q.value.trim()); });
-  row.appendChild(logo); row.appendChild(home); row.appendChild(gv); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
+  var pch = link(N ? N.P : '', hub + '#/' + (N ? N.p : ''), 'pgb-pchip'); pch.id = 'pgbProc';
+  row.appendChild(logo); row.appendChild(home); if (N) row.appendChild(pch); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
   var U = null;
   try { U = JSON.parse(localStorage.getItem('pgb.user') || 'null'); } catch (e) { U = null; }
   var ut = link('\ub3c4\uad6c', hub + '#/com/util', 'pgb-btn'); ut.id = 'pgbUtil'; ut.title = 'Utilities'; row.appendChild(ut);
@@ -6419,6 +6443,7 @@ window.PGB_APP = {"path":"SBA \u203a \uacf5\uc815 \uc9c0\uc2dd","leaf":"\uad00\u
   var nt = link('\uc0c8 \ud0ed', location.href, 'pgb-btn'); nt.id = 'pgbNewTab'; nt.target = '_blank'; nt.rel = 'noopener'; nt.title = '\uc774 \ud654\uba74\uc744 \uc0c8 \ud0ed\uc73c\ub85c';
   row.appendChild(nt);
   row.appendChild(link('\uc124\uc815', hub + '#/settings/user')); row.appendChild(link('\ub9e4\ub274\uc5bc', hub + '#/manual')); row.appendChild(link('\uac1c\uc120 \uc694\uccad', hub + '#/feedback'));
+  row.appendChild(gv);
   h.appendChild(row);
   var nv = el('div', 'pgb-nav'); nv.id = 'pgbNav';
   var pb = el('button', 'pgb-proc', 'Process' + (N ? ' ' + N.P : '') + ' \u25be'); pb.type = 'button'; pb.id = 'pgbProcBtn'; pb.title = 'Process'; pb.setAttribute('aria-expanded', 'false');
@@ -6433,7 +6458,12 @@ window.PGB_APP = {"path":"SBA \u203a \uacf5\uc815 \uc9c0\uc2dd","leaf":"\uad00\u
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !pop.hidden) popOn(false); });
   var tabs = el('div', 'pgb-tabs'); tabs.id = 'pgbTabs';
   ((N && N.groups) || []).forEach(function (g, gi) {
-    var a = link((gi + 1) + '. ' + g[1], hub + '#/' + N.p + '/g/' + g[0], 'pgb-tab' + (g[0] === N.group ? ' on' : '')); a.setAttribute('data-g', g[0]); tabs.appendChild(a);
+    // alpha.16: \ud0ed\uc740 \ub204\ub974\uc9c0 \uc54a\uace0, \ub9c8\uc6b0\uc2a4\ub97c \uc62c\ub9ac\uba74 \uadf8 \ubb36\uc74c \uba54\ub274\uac00 \ud3bc\uccd0\uc9c4\ub2e4 (\ud5c8\ube0c\uc640 \uac19\uc74c)
+    var w = el('span', 'pgb-gtw');
+    var a = el('span', 'pgb-tab' + (g[0] === GRP ? ' on' : ''), (gi + 1) + '. ' + g[1]); a.setAttribute('data-g', g[0]); w.appendChild(a);
+    var gp = el('span', 'pgb-gpop');
+    ((N.rows || {})[g[0]] || []).forEach(function (it) { gp.appendChild(link(it[0], (it[1].charAt(0) === '#' ? hub : hub.replace(/index\.html$/, '')) + it[1], 'pgb-sib' + (it[2] !== 'active' ? ' off' : ''))); });
+    w.appendChild(gp); tabs.appendChild(w);
   });
   nv.appendChild(pb); nv.appendChild(pop); nv.appendChild(tabs); nv.appendChild(el('span', 'pgb-sp'));
   var root = hub.replace(/index\.html$/, '');
@@ -6482,15 +6512,20 @@ window.PGB_APP = {"path":"SBA \u203a \uacf5\uc815 \uc9c0\uc2dd","leaf":"\uad00\u
   });
   h.appendChild(nv);
   // \ubcf8\ubb38 \uba38\ub9ac: \uba54\ub274 \uc774\ub984 \u00b7 \u2606 \u2026 \uacbd\ub85c (\uacf5\uc815 \u203a \ubb36\uc74c \u203a \uba54\ub274). \ud5c8\ube0c #phead \uc640 \uac19\uc740 \ubaa8\uc591
-  var rowL = (N && N.row) || [];
+  var rowL = (N && N.rows && N.rows[GRP]) || [];
   function abs(u) { return u.charAt(0) === '#' ? hub + u : root + u; }
   function base(u) { return String(u).split('#')[0].split('?')[0]; }
-  var onIx = -1;
-  rowL.forEach(function (it, k) {
-    if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
-    var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
-    if (onIx < 0 || (hs && location.hash.indexOf(hs) === 0)) onIx = k;
-  });
+  function findOn() {
+    var on = -1, best = -1;
+    rowL.forEach(function (it, k) {
+      if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
+      var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
+      var sc = hs ? (location.hash.indexOf(hs) === 0 ? 2 : -1) : 1;
+      if (sc > best) { best = sc; on = k; }
+    });
+    return on;
+  }
+  var onIx = findOn();
   var title = onIx >= 0 ? rowL[onIx][0] : (C.leaf || (N && N.mname) || (C.path || '').split(' \u203a ').pop() || '');
   var hd = el('div', 'pgb-head'); hd.id = 'pgbHead';
   var tt = el('h2', 'pgb-title', title); tt.id = 'pgbTitle'; hd.appendChild(tt);
@@ -6528,6 +6563,15 @@ window.PGB_APP = {"path":"SBA \u203a \uacf5\uc815 \uc9c0\uc2dd","leaf":"\uad00\u
     });
     h.appendChild(sr);
   }
+  // \uc8fc\uc18c\uc758 #\ubcf4\uae30 \uac00 \ubc14\ub00c\uba74 (\uc5d4\uc9c4 \uc548\uc5d0\uc11c \uc571 \u00b7 \ubcf4\uae30\ub97c \ubc14\uafc0 \ub54c) \uc81c\ubaa9 \u00b7 \uac15\uc870\ub97c \ub2e4\uc2dc \ub9de\ucd98\ub2e4
+  window.PGB_SYNC = function (name) {
+    onIx = findOn();
+    var t = onIx >= 0 ? rowL[onIx][0] : (name || title);
+    tt.textContent = t; path.textContent = t;
+    var ls = document.querySelectorAll('#pgbRow .pgb-sib');
+    for (var i = 0; i < ls.length; i++) ls[i].classList.toggle('on', i === onIx);
+  };
+  window.addEventListener('hashchange', function () { window.PGB_SYNC(); });
   // 3\uc904 (\uc571 \uc548\uc5d0\uc11c\ub9cc): \uc571\uc758 \ud0ed \u2026 \uc571 \ubc84\ud2bc(\u2699). \ub458 \ub2e4 \ube44\uba74 \uc228\ub294\ub2e4
   var cr = el('div', 'pgb-app'); cr.id = 'pgbAppRow';
   var sub = el('span', 'pgb-sub'); sub.id = 'pgbSub'; cr.appendChild(sub);
@@ -11211,7 +11255,7 @@ ok[kk] && !wet[kk]) { wet[kk] = 1; st_.push(kk); } } } }
       const q = [T(150, 26, '\ub9ac\ud50c\ub85c\uc6b0 \uc804 \u00b7 \uc0b0\ud654(\uc9c4\ud55c \uacf3)\uc640 \ud50c\ub7ed\uc2a4(\uc810\uc120)', 'lt hd'), T(472, 26, '\ub9ac\ud50c\ub85c\uc6b0 \ud6c4 \u00b7 \ud68c\uc0c9 = \uc194\ub354, \uad6c\ub9ac\uc0c9 = \ub178\ucd9c', 'lt hd')];
       q.push(draw(m, 32, y0, R, false), draw(m, 354, y0, R, true));
       q.push(T(150, H - 10, '\u25cf = \ubcfc\uc774 \ucc98\uc74c \ub2ff\ub294 \uc790\ub9ac', 'tk'), T(472, H - 10, `\ub178\ucd9c ${(m.exp * 100).toFixed(1)} % \u00b7 ${m.kind}`, m.exp > 0.005 ? 'lt bad' : 'lt'));
-      setSvg(s1, g1, W, H, q.join(''), '\ud328\ub4dc \ub178\ucd9c \uc9c0\ub3c4');
+      setSvg(s1, g1, W, H, q.join(''), 'Pad \ub178\ucd9c Map');
       kBox.innerHTML = '';
       kBox.append(kpi('\ub178\ucd9c \uba74\uc801', (m.exp * 100).toFixed(1) + ' <small>%</small>', '\ud328\ub4dc \uba74\uc801 \ub300\ube44', m.exp > 0.005), kpi('\uc816\uc74c \uba74\uc801', ((1 - m.exp) * 100).toFixed(1) + ' <small>%</small>', '\uc804\ub2e8 \uac15\ub3c4\uc758 \ub300\ub7b5\uc801 \uc0c1\ub300\uac12'
 ), kpi('\ub178\ucd9c \ubaa8\uc591', m.kind, ({ '\ud55c\ucabd \uce58\uc6b0\uce68': '\ud50c\ub7ed\uc2a4 \uc704\uce58\u00b7\ubcfc \uc704\uce58 (\uac00\uc124 H2\u00b7H3)', '\ud14c\ub450\ub9ac \uace0\ub9ac': '\uac00\uc7a5\uc790\ub9ac \uc0b0\ud654 + \uc587\uc740 \ud50c\ub7ed\uc2a4 (\uac00\uc124 H1)', '\ubc18\uc810 \u00b7 \uc0b0\uc7ac'
@@ -11226,14 +11270,14 @@ ok[kk] && !wet[kk]) { wet[kk] = 1; st_.push(kk); } } } }
 .toFixed(1) + ' %p'))); });
     }
     update();
-    ctx.x([['\ud328\ub4dc \ub178\ucd9c \uc9c0\ub3c4', () => srcOf(s1, g1, W, H, 'app_H_pad_exposure')()]]);
+    ctx.x([['Pad \ub178\ucd9c Map', () => srcOf(s1, g1, W, H, 'app_H_pad_exposure')()]]);
   }
 
   // \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 \ubaa8\ub4c8 \uaecd\ub370\uae30
   const LIST = [
     ['A', '\ubcfc \ud615\uc0c1 \u00b7 \ube0c\ub9bf\uc9c0 \ub9c8\uc9c4', '\uc815\ub7c9', 'SMD\u00b7NSMD \ub9ac\ud50c\ub85c\uc6b0 \ud6c4 \ub2e8\uba74, Ball Height \u00b7 D_Max \u00b7 Gap, \uacf5\ucc28 Worst\u00b7RSS, \ubbfc\uac10\ub3c4, \uc911\ub825 \ubcf4\uc815. SBA \ubcfc \ud615\uc0c1 \uc2dc\ubbac\ub808\uc774\ud130(\uac15\ubcd1\uadfc) \uc5d4\uc9c4\uc744 \uadf8\ub300\ub85c \uc62e\uacbc\uc2b5\ub2c8\ub2e4.'
 , appA, ['bridge', 'excessive-collapse', 'ball-size-abnormality', 'extra-ball', 'ball-shift', 'warpage-induced-bridge', 'ball-tilt', 'coplanarity'], ['ball-height', 'sro-size', 'ball-size', 'cu-core-solder-ball', 'bond-number']],
-    ['B', '\uc2a4\ucf00\uc77c \uc2ac\ub77c\uc774\ub354', '\uc815\uc131 + \uacc4\uc0b0', '\uc870\uc778\ud2b8 \ud06c\uae30\ub97c \ubc14\uafb8\uba74 \uc911\ub825\u00b7IMC\u00b7\uc804\ub958 \ubc00\ub3c4\u00b7\uc5f4\ubcc0\ud615\u00b7\uc815\ub82c \uc911 \ubb34\uc5c7\uc774 \uc9c0\ubc30\ud558\ub294\uc9c0 \uc804\ud658\uc810\uc774 \ubcf4\uc785\ub2c8\ub2e4.'
+    ['B', 'Scale Slider', '\uc815\uc131 + \uacc4\uc0b0', '\uc870\uc778\ud2b8 \ud06c\uae30\ub97c \ubc14\uafb8\uba74 \uc911\ub825\u00b7IMC\u00b7\uc804\ub958 \ubc00\ub3c4\u00b7\uc5f4\ubcc0\ud615\u00b7\uc815\ub82c \uc911 \ubb34\uc5c7\uc774 \uc9c0\ubc30\ud558\ub294\uc9c0 \uc804\ud658\uc810\uc774 \ubcf4\uc785\ub2c8\ub2e4.'
 , appB, ['tc-fatigue-crack', 'brittle-imc-fracture', 'electromigration'], ['bond-number', 'intermetallic-compound', 'cte-mismatch', 'alignment-accuracy']],
     ['C', '\ub9ac\ud50c\ub85c\uc6b0 \ud504\ub85c\ud30c\uc77c', '\uc815\uc131', 'RSS\u00b7RTS, \uc2b9\uc628\u00b7\uc18c\ud06c\u00b7\ud53c\ud06c\u00b7TAL\u00b7\ub0c9\uac01\uc744 \ubc14\uafb8\uba74 \uc608\uc2dc \ucc3d\uc744 \ubc97\uc5b4\ub09c \ucabd\uc758 \uc704\ud5d8 \ubd88\ub7c9\uc774 \uc9c0\uc2dd \uadf8\ub798\ud504\uc5d0\uc11c \ubc14\ub85c \ub739\ub2c8\ub2e4.'
 , appC, ['void', 'non-wetting', 'pad-exposure', 'cold-joint', 'solder-spatter', 'discoloration', 'excessive-imc-growth', 'charred-residue'], ['peak-temperature', 'time-above-liquidus', 'ramp-rate', 'soak', 'cooling-rate']],
@@ -11245,7 +11289,7 @@ ok[kk] && !wet[kk]) { wet[kk] = 1; st_.push(kk); } } } }
 , appF, ['ball-shift'], ['bond-number', 'vibration']],
     ['G', 'IMC \uc131\uc7a5 \uace1\uc120', '\uacc4\uc218 \uc785\ub825', '\ub9ac\ud50c\ub85c\uc6b0 \ud69f\uc218\uc640 \uc2dc\ud6a8 \uc628\ub3c4\u00b7\uc2dc\uac04\uc5d0 \ub530\ub978 IMC \ub450\uaed8. \uacc4\uc218\ub294 \uc9c1\uc811 \ub123\uc2b5\ub2c8\ub2e4.', appG, ['excessive-imc-growth', 'brittle-imc-fracture'
 , 'kirkendall-void', 'imc-spalling'], ['intermetallic-compound', 'multiple-reflow', 'imc-thickness']],
-    ['H', '\ud328\ub4dc \ub178\ucd9c \uc9c0\ub3c4', '\uc815\uc131', 'OSP \ubd80\ubd84 \uc0b0\ud654\uc640 \ud50c\ub7ed\uc2a4 coverage\u00b7\uc704\uce58, \ubcfc \uc704\uce58\uc5d0 \ub530\ub77c \ub9ac\ud50c\ub85c\uc6b0 \ud6c4 \uc5b4\ub514\uac00 \ub178\ucd9c\ub418\ub294\uc9c0 \uc704\uc5d0\uc11c \ubcf8 \uc9c0\ub3c4\ub85c \ubd05\ub2c8\ub2e4. \ub178\ucd9c \ubaa8\uc591\uc73c\ub85c \uc6d0\uc778\uc744 \uc881\ud788\ub294 \uac10\uc744 \uc775\ud799\ub2c8\ub2e4.'
+    ['H', 'Pad \ub178\ucd9c Map', '\uc815\uc131', 'OSP \ubd80\ubd84 \uc0b0\ud654\uc640 \ud50c\ub7ed\uc2a4 coverage\u00b7\uc704\uce58, \ubcfc \uc704\uce58\uc5d0 \ub530\ub77c \ub9ac\ud50c\ub85c\uc6b0 \ud6c4 \uc5b4\ub514\uac00 \ub178\ucd9c\ub418\ub294\uc9c0 \uc704\uc5d0\uc11c \ubcf8 \uc9c0\ub3c4\ub85c \ubd05\ub2c8\ub2e4. \ub178\ucd9c \ubaa8\uc591\uc73c\ub85c \uc6d0\uc778\uc744 \uc881\ud788\ub294 \uac10\uc744 \uc775\ud799\ub2c8\ub2e4.'
 , appH, ['pad-exposure', 'non-wetting', 'de-wetting'], ['osp', 'osp-degradation', 'pad-oxidation', 'flux-volume', 'flux-reduction', 'reactive-wetting']]
   ];
   const BY = Object.fromEntries(LIST.map(x => [x[0], x]));
@@ -11476,13 +11520,6 @@ init();
   // \uc5b4\ub290 \uce78\uc5d0\uc11c \uc5f4\uc5c8\ub098 (?m=newcheck | defect): \uba54\ub274 \uc904 \uac15\uc870\uc640 \ud654\uba74 \uc774\ub984 (spec/53 I-2 \uac1c\ub150 \uc571 \uce78 \ubc30\uc815)
   var MENU = (/[?&]m=(newcheck|defect)\b/.exec(location.search) || [])[1] || '';
   var MNAME = { newcheck: '\uc2e0\uc81c\ud488 \uc810\uac80', defect: '\ubd88\ub7c9 \ubd84\uc11d' };
-  if (MENU) {
-    var NV = (window.PGB_APP || {}).nav || {}, GM = (NV.mg || {})[MENU] || '';
-    var tl = document.querySelectorAll('#pgbTabs a');
-    for (var ti = 0; ti < tl.length; ti++) tl[ti].className = tl[ti].getAttribute('data-g') === GM ? 'pgb-tab on' : 'pgb-tab';
-    var mn = document.getElementById('pgbMname');
-    if (mn) { mn.textContent = MNAME[MENU]; mn.href = hub + '#/' + p + '/' + MENU; }
-  }
   // \uac1c\ub150 \uc571 \ud558\ub098 \uace0\ub974\uae30: \uc5d4\uc9c4\uc758 \uc571 \ud0ed \uc904\uc5d0\uc11c \ubc88\ud638(A, LM-3, a2 \u2026)\uac00 \ub9de\ub294 \ub2e8\ucd94\ub97c \ub204\ub978\ub2e4
   function appButtons() { return document.querySelectorAll('#view-apps .ap-tabs button, #view-apps [data-app]'); }
   function appCode(b) { return b.getAttribute('data-app') || ((b.getAttribute('title') || b.textContent).split('.')[0] || '').trim(); }
@@ -11493,8 +11530,8 @@ init();
     return '';
   }
   function label(v, an) {
-    if (an) return (MENU ? '\uac1c\ub150 \uc571 \u203a ' : '\uad00\uacc4\ub3c4 \u00b7 \uc2e4\ud5d8\uc2e4 \u203a \uac1c\ub150 \uc571 \u203a ') + an;
-    return '\uad00\uacc4\ub3c4 \u00b7 \uc2e4\ud5d8\uc2e4 \u203a ' + (NAME[v] || v);
+    if (an) return (MENU ? '\uac1c\ub150 \uc571 \u203a ' : '\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998 \u203a \uac1c\ub150 \uc571 \u203a ') + an;
+    return '\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998 \u203a ' + (NAME[v] || v);
   }
   function show(full) {
     var parts = String(full || '').split('/'), v = parts[0], code = decodeURIComponent(parts[1] || '');
@@ -11502,6 +11539,7 @@ init();
     if (orig) orig(v);
     var an = v === 'apps' && code ? pickApp(code) : '';
     if (title) title.textContent = label(v, an);
+    if (window.PGB_SYNC) window.PGB_SYNC(an || NAME[v] || v);
     for (var bi = 0; bi < pills.length; bi++) pills[bi].className = pills[bi].getAttribute('data-v') === v ? 'on' : '';
     document.title = (an || NAME[v] || v) + ' - ' + (M.know || '') + ' - Conventional Package Process Guide Book';
     var want = v + (an ? '/' + code : '');
@@ -11514,26 +11552,10 @@ init();
     var code = appCode(b);
     if (title) title.textContent = label('apps', appName(b));
     try { history.replaceState(history.state, '', '#apps/' + encodeURIComponent(code)); } catch (e) { /* \ubb34\uc2dc */ }
+    if (window.PGB_SYNC) window.PGB_SYNC(appName(b));
   });
-  // \ubcf4\uae30 \uc904: \uc61b Atlas \ud0ed \uac00\uc6b4\ub370 \ud5c8\ube0c\uac00 \uadf8\ub9ac\uc9c0 \uc54a\ub294 \ubcf4\uae30\ub9cc, \ud5c8\ube0c \uba38\ub9ac\uae00 \uc548\uc5d0 (\ubcf4\uae30\ub07c\ub9ac \uc624\uac00\uba70 \uc5f0\uacc4 \uc720\uc9c0)
+  // \ubcf4\uae30 \uc904 \u00b7 [\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998\uc73c\ub85c] \ub294 \uc5c6\uc570 (alpha.16): \ud5c8\ube0c\uc640 \uac19\uc740 \ubb36\uc74c \uba54\ub274 \uc904(#pgbRow)\uc774 \ubcf4\uae30 \u00b7 \uc571\uc744 \uc624\uac04\ub2e4
   var pills = [];
-  (function () {
-    var hdr = document.getElementById('pgbHdr'); if (!hdr) return;
-    var row = document.createElement('span'); row.className = 'pgb-views'; row.id = 'pgbViews';
-    var seen = {}, tabs = document.querySelectorAll('.tab[data-view]');
-    for (var i = 0; i < tabs.length; i++) {
-      var v = tabs[i].getAttribute('data-view');
-      if (!v || seen[v] || Object.prototype.hasOwnProperty.call(HUB, v)) continue;
-      seen[v] = 1;
-      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-v', v);
-      b.textContent = NAME[v] || tabs[i].textContent.trim();
-      b.addEventListener('click', function () { show(this.getAttribute('data-v')); });
-      row.appendChild(b); pills.push(b);
-    }
-    var back = document.createElement('a'); back.className = 'pgb-btn'; back.href = hub + '#/' + p + '/atlas'; back.textContent = '\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998\uc73c\ub85c';
-    if (window.PGB_SUB) { window.PGB_SUB(row); window.PGB_TOOL(back); } else hdr.appendChild(row);
-    try { window.dispatchEvent(new Event('resize')); } catch (e) { /* \ubb34\uc2dc */ }
-  })();
   // \uc5d4\uc9c4 \uc548\uc758 \ub9c1\ud06c\uac00 \ubcf4\uae30\ub97c \ubc14\uafc0 \ub54c\ub3c4 \uac19\uc740 \uaddc\uce59 (\ubd88\ub7c9 \ubd84\uc11d \ub4f1\uc740 \ud5c8\ube0c\ub85c)
   if (API) API.setView = show;
   else if (orig) window.setView = show;

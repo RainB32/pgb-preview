@@ -105,6 +105,19 @@
 .pgb-hdr .pgb-sib.on { background: var(--pgbh-accent); color: var(--pgbh-accent-ink); border-color: var(--pgbh-accent); }
 .pgb-hdr .pgb-sib.off { color: var(--pgbh-muted); }
 .pgb-hdr .pgb-fsub { padding: 4px 8px 0; color: var(--pgbh-muted); font-size: 11px; }
+/* alpha.16: 관계도 엔진의 앱 탭 줄은 숨김 (메뉴 줄이 대신) */
+[data-pgb-solo] #view-apps .ap-tabs { display: none !important; }
+/* alpha.16: 공정 표시 · 제목 크기 · 간격은 허브 본문(#phead · #stabs)과 같게 */
+.pgb-hdr .pgb-pchip { all: unset; cursor: pointer; padding: 2px 10px; border-radius: 999px; background: var(--pgbh-accent); color: var(--pgbh-accent-ink); font-weight: 700; font-size: 13px; }
+.pgb-hdr .pgb-head { padding: 18px 24px 4px; }
+.pgb-hdr .pgb-title { font-size: 19px; }
+.pgb-hdr .pgb-sibs { padding: 4px 24px 10px; }
+.pgb-hdr .pgb-gtw { position: relative; display: inline-block; }
+.pgb-hdr .pgb-tab { cursor: default; }
+.pgb-hdr .pgb-gpop { display: none; position: absolute; left: 0; top: 100%; z-index: 2147483001; padding: 8px; gap: 6px; flex-wrap: wrap; width: max-content; max-width: 520px;
+  background: var(--pgbh-card); border: 1px solid var(--pgbh-line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.pgb-hdr .pgb-gtw:hover .pgb-gpop { display: flex; }
+.pgb-hdr .pgb-tabs { overflow: visible; }
 
 /* VOICE work · 교육용 설비 콘솔
    IDEA 라인을 내려다보는 설비 HMI 관제 화면
@@ -561,30 +574,30 @@ a.tab{text-decoration:none}
 </style>
 <script>
 (function () {
-  var shown = false, EXP = { n: 761800, c: 1024, h: 'ae541643e3d304c846e5bfda244047bd02f5babf6f481cf2bde8111b49ccdd60c0350a111c88f46bf5a1ddebe13f8bd8cf52471a7fe2a0dff8f66790571788a1cfb4989a210a584be261c55593d91dc229773dc924112146aef516680f83fbd69a3303b95c302da02554e4037a246c917c981cefaae742b30e575a6795abbf74' +
-    '2278d6051faac2e83bec282455fc2c48b115e031d3e2014a9aebf68df2402519c088919e2a9e6e39f80739127252de75e178e17525551dd122a947bd10b8600498ffc886fa7ac11a50acaf1ded729564552fc8a9bffef9df0c30ecda2dca2a738e565586e2aeec4c4042b9891d70449999b868bae7937524b2c187d8ea380c46' +
-    'f60028d80e35086b6f17efb8dc163b0cc15bd64f811495cfa7040dd6e04120ee88a7bd051d8bb213fe4bbc16f958439df6fefee9b2480e92481daf30979de0e66c5f9d99af928ef606073ba8155990f4055a83738cf2add6f9398d2577ae9c69c42d0a3a18819a8f446080227cce16c6b22b877f465adfd4f86f96cc8f9c8d02' +
-    'b5bbbb8a647dac1f6cffc5a2b57aab9f36966c99d72797bd7bc30fd91e646e2111ae4f47115c1f3a90313e9ae1dbce52632f680f4475a4ba14335cba1e73b40e692651dd98510e40ac2a6fff13bd0fa130e99de000fab079d6a5cb85fcef048dad3fc3ece448edf940977910712487af0b43a068f5f6804294450670977740a2' +
-    'e407e7f5e25e76b63723d6500256979e5f4a3d91bd8d0516a507c45e939ca40fecfe31ea9be7f7cc95de1383f62a94993d417181d9bb99de5d4aa00da3f0765861d567451daabb50dc0b71384046189b68e12983d224a224b8b16503863837851ea0681945fb6978b40b0999884b4f757933296e75eeb23d681d0a9df5acdf45' +
-    'd791a0a6428737711643a4b99265a81933055d831887a6f9e98266f72f9d633ad5c26f2f11a3e0f69fa1cf78ef5754f3535d68b5ac6764e68c2fcafdfd1c7b8556edc9cc241d79465caaaf644f24c837975237e3fea07b5a9bf9e101f1651d0d5f4e9f660a6c89cb44fbea0c4febb72e549f65de61efaea09c6a42e0971b6362' +
-    '327d838cd2702e58c37c5c8315a823ba86ce8191990fa137f38abcd8c1121d5a8823fbdc19b429102a7c42e3f69f9df23c4707b2f5ade8fcc93758c683a19a12997a177a6204da04e87cf83dc81990b6a9add56e15d3f14410f5f7d102821f05f83bf24a2535ad6b54a238addc101aab47bcb520fe26ce12157059b2f826f288' +
-    '0918acde56680215e630030cd4b9b23b4cd3bf323c13cef3f61c3398f79f6c9289618cac75e7bb1917222d2b25c4380ba105fa45a986a9b12e506372222fc0928a0960f20d5ce98f201dd83bd160cafd5d20a30b51a3407640ff3884a7e390799bee7881a407a8ab03c2e3d70c3cfe3347ebe280778436b5afd7746e02400b77' +
-    '897584bc4ef3ad66eb4fa29731c8093b8db6a32b492812c7cc1de8b9a5db61896106e64226256a2bf0df433f948ef39731eae9a40c1b104d4eb58741126c204b1753486c26dcb6131edb294842aab96654d67251d71ed92b2b1a3bd57be547e865ed82cef7209f004165df77777bb88ef07b1fe4a5ca8b844f51a65b9f592d33' +
-    'dc409ea67d9da90e84ffd2a4b3b5c07beb88bf8068a304c23d17718265028c8d84adf8902c080d5631d6ca0aa44ba5b29d27c213ea2ac640b8c3144311f9094f04f61bba3c16aaaa8207dcc04d21c00a4bb5a1e835364f17a429fa04df96517626086337c2aaec69bd0495ba0f0b7303c085d85514991e96f6f5b417b178601c' +
-    'f08b3a763fb8d40eb2f2c75778d66540ce3f4f9857b8c7f1569cf28fa05bc375367fa941f68fd6c702477d695d51094d02fbc0266c1adc03850ada08d53f8121fd2ed2eee3efb250735440f08db7da13ad4bc696172e0cd146fd7fe112a982efa652972252fdac374c1af3e8917a6854adb6ef63a9768d1ab8b0c266f0645858' +
-    '731cf5319feefd36eb8da69ffa70cdf75e0007b75452a9abdb0a51625df71c8f707d3d1ce67d0f2b45919effdd6071c62ea0d5895996bd6435061cf9e3aa59c7bf9e6d8f5ffab4767cc9374ba1978b1ba4d217c53b0a78cf075d572afa8c668438d5caee2327f271a88cc97034469afeeb17b9eaf1c326533745a0cf28318287' +
-    '29a61b2d60bd3448865a178844016c01ee77b50888926d04a700fa89ec91089e6889d1248371967585a2656b177af39f20eef9daa8fe466b2accf93c978527cd264a12859f08a4fb328acdfa78ba3217e4a2678ed41b579bc647fbca0d500595d0df4502996300dfc86ea07677a1413dbbb76fcf5db4a1d266e28b2406e6099d' +
-    'c71b7337e811298cef0f28530e3c4b1f50426741d80ae9460bed7c9612a9ffc9fcd4be1a92aead8ac0dc148a046d5f503fb90e36a74d6d30a9ca1dd0ea0067ceed656330bdfa4c9a9d66ae72027618cc3d9544cbeddff54fa75498aa1069ba24957161b39c55ee37604fa0a0fef2f401c64d592570a6cc605b097e8fa3c43764' +
-    '3fe6020b328a7b6d9ca483786d96bec1a5d3fec42d0c9581013829f4a9d2caa5c1e872b688b49366eff327429093fa6db322a9121fd75195ed91d2b124346575a3f5c11757fc860a0a25bc9c8c3d4886ecdc2514f3e9048bf34f048b440cf0abefe695265a18da53537c88cd278b354889f20851298518e84c13585a39da541e' +
-    '279392183c8ebbf3bd657d1719b2a4ecce784e5fc8362b54019046ccdb38b7389bd2c2655d6f4c26dabf259bef1aa64fb4c308935251d96447561c722b3dd85843597ccb3121927fa9f5b5b88f96677802b7e76b81fcb7d712e4f408db9b85a232e4fcdcb715c72cc1ba4bec60021ee13ddec19f7af4fcea8a0cb53286cab751' +
-    '818f75d160e0c66b37cf722f396486a7e6c62aef9d17db3399d884272f5a13967220c3ed69b886c4049853755eefaebcaa668f079234b34f179b2fdf5e52b754fbe3455be28a364da647473a481ba1f0a2e1b65ae3b0ce51d84964a09ec425a5977796531a3e989d46ab780d3a5251dc43f5b9c9b65a554fea9c93602321b51f' +
-    'c8bcbbcfaa599af7911a1469e135a8c479eb95aff84dcc1ca1342e86bda067d6e9c5a8ec7593b0739f93c8886399d5ef92cf5d9849f69800ffbecc1eb09d81ed6d2adf0cfe099e8302ff75a92a72d1c3a6140c0e6e14a411db878d10b8a6a279285dd9149dd8f3c98c9d94ae97ca719ae7bec1ff691e50f89d11bf8cca6c7c97' +
-    '25d339a30c84a9300c7525695e80b60e89ee6cf56d07a237246d42ffce3dfc8e8fb19e29a2ac7a6a5d2cc6b2c9d6614020aecb52b9743ed5198f617d6331bf4145571d2570d87898a33b63bce3804ac9615bd3a909f0a01af2a57a69f95bebf99980f6c04b41261688c43183631bf93e646a12f378c55abbe9c839b4291e8379' +
-    '89bc8129f6238ce96e444771e9dbea429a6ad3f6ec636a9a96a1a226e98a00192041a69a910819d438ae8e012794870e53867f81395a90363c7329fbf1d3e7f5873b5f358ce515a9581c67d7d79ef7593ce847229f41b14a57566b4bb6072aebd26366647530cefdc15d74ccfeec027ec32ba0c47dd8ad031b90e6c812a895bc' +
-    'e20a77ec4d9537e22218c4b9c04a25abb29986e4cfcb7fea3b60bad3cc77e813d0814c42686386ee59b4c04f0b59bbe09237710548822b3271be7e1ed4d364a09a14cf19f1473c2aac6e9cedb393e9675cb30659cd5717c7f9388c65cd4b21e768ce30cacde94472d3f1b4bf3625d151a45a4f212dab18a300b08d24eda400a4' +
-    '019e5ee22b536147fd3acafb052846570450b0e813a83748dbb345bde496855ba8810b5c92d9d1fb83409ea0c1be28a72846182cdc92d420d9cd5b14b4a1361245739dafdc3a524c60f2b8a0d5fda8cf1196aae18f598c31837a824824240b745ae6f1eb8a9f9babed7cd03f0fe7072ebec64bd23e04bf4dcdecd1f30b6b7a00' +
-    'c5bfd823158d60598f7318f4a80557fa194997e950d74d07a435e14f205baf43496d7633bff32e49801d31cebd98f967640df988c63d21bad761d3ed4f94db098204a9ea0cc36b38f8832ab3109be20ad53b238573b04934b9b9259c61474033d28116c8793164b5227454265e121b6f73e8167fdf4c6264680f1e4a3253f90f' +
-    'ae88ad809b9938ead19258f89b4245d41175390481f9ab02ee35997e71c64499' };
+  var shown = false, EXP = { n: 765474, c: 1024, h: '1cd62c9fe3d304c846e5bfda244047bd099ecceeee10e46b9beca361ae96d83b4c2bbcc3050fead1c463da5c9a4afa8231ff005634628b3a3b9dcb7801a8971132115d8b87e494489307de1a5f72ab6cacdba50331f6bc7793b26f2db58895153d804318a2c037e1aeb95c7d2739b42cc0d04251bf3ca7b677a605ab56fca237' +
+    'ae434db5feb4e2df306256d26c0c6df3fb604f312be411e72682de8f25c12547ceac054328272fed3061aafdf1e7ecb4c333efae2486c3d1b0215c66ae6e309390d452d7f238ac743fb367cc122a0921fb20ff014c717d2b3736faa288213bbbd743213a63bdde0529b97da708a6ee485373aa8affc9d6fcc4eed5509f2bb067' +
+    '7de7005bdae0d60a0f7076a2d3a06b6aed54cbb539c45e77d28747774a3e3911b36c65f3575c12edf2fee8fc825ee6411eb336c9f6c17bb7cb4d88b4b34ea20efda57bcff16e2b0d4a6d2f39efff4525fae47bbb380317a91f763ded4995f5e9035349472fb167bfbb0249ea8291f5e4a77012ff9dc5d95b24aaaad23d3e478a' +
+    '6b1b7c36541d30e1e66086c6fb21d8e8e9850344cfef2d0d24feeb4cb8fef6349e9dec9fe8b665bbec9029eec8eccfe34cd8319fceeb8558bcacb0b8aada90ce9a2dc45dca9906c30a062dfe39df551e4c34cfcd6ec146beb90655c0167202d9a0ea2eecc310d2e4a535a805812419407307acf6384d541b2a991583589ac990' +
+    '577f3ac534785d0da9747831397e13aa3c2702b078bc15457fba18bbea3a87377dd2190c5c1e87de750842d2ffc34a0efd052a12d8827990d0d2040e5e4cef46987b33354e1ea5cb85bae599b3b42e22158d2b11a9c95000fd384d8db4659295212b791a55b434587a508a88139359581a9df90a3cb03560e2d56a9ce8c3e263' +
+    '776d1d67a9471cdd72a1edbb594cb02be1624de238841cc9c4e16d31bdc360f281a9252a11ebf17db72f4217caa9ec7fd0d980d5db63f371987d83a99d89a71ce75c326eca35bb170f45d7b66df6be559f51a71a9f015c6b746133d2b678434d5792625483e9ba671ac9a0914a96cdce1ee1e90d85b606f76faa298dd1fc4ce3' +
+    'c5f3e4806f70dd9578c2130484872f0ff5cc8a0059378892dbe8e73313e3ff47f87b85a39d2ab36d0354cd20f84f326139a795697432c0010bf8ad137f939ea439fbf465ab5ba5f9903112ab9aaae642f6cc2d976bde23b5b44ab9428646036e0f3f513863e1867a4067135d46f7f701f632bb86698fc4de8696b5904f050de9' +
+    'b3666f1533f0592980da60ea2f37a0b1f1cb99577b585b341a6b8b6371681c9e64d3e8bcd71a6943092ada275868b4d41648e3b09707252df86426b0b767389e8660a113e51f38bef370e0ef9ae356a558b2f9cf18e72e7f1f3373f35586e4606c970588236e79dd8afa3812adc28826a7d938cecece3ea0351af16f010f81da' +
+    '384859c92972d90a442b60a29d1a181077195172e1e7c7db79c749891c135104ff756a61de7491ac302586b96cc7191d47477e32ee63889d3558977b0307aa98868a25f341b3b1a0337e128f199c96b620eac3baae40c54b62ceb7c2dd336628cac81d30067fc18c422049b6b697eacc2f01447954ac3cb591af6cd4ccfd3e11' +
+    'eac71edebff720b3a666c0fcaf3fd7f585c744cf4dd4023ac08efda24509468b298799b8d81452bbcd4ed401c0a11fc9a7848ade9ba5a2c368290c02c7b37f7f179ad52688258a40a30a6b4900615bf898afc5de0d807656d35ad86990dc3b26d45eed951c153985941fb08e24c1477d832dd162d0a395e04f90b2f57629dcda' +
+    'ccd5b72d6e6bbd7d7b19e93f4ca7f43b54d5e36232b59eb2f777ee5d55e988d3b168839e9de077b5cc6a41f487a13a5426c57e5247f51d567b5ca6acffd2503957f4defa85a64df89123da2cb9a5b87afe16d42d5f8c0c81fe9d50fdae6711d206b251dbb1f8524a55fccf108995cdb8f2d0fb5c0eec038a3e68d2f1572b10a0' +
+    'd77f5cb295b8a05218ea1a2513bcce9481fb04e38e94ae38339dac5f45c16930724681a2aeaf8b548fd3811607815aacc28e722f1d3139446ffff3100d7cdd169fe8e293cc1ddb8d18400cb1b8686c5b689f3f8eedd4bef6170a69ca85513087f51581048d43ec9d86f9c927a719e9d0ee92f7d4b0e3f2f28001b92099956489' +
+    '3c94395d10636bca4b723579d3bf441416e66e922cc44ceae81a8296cef69a4a8b31b5933cd264b24bda277fcc1fbe868b57f321b4ce2e96c5922603c5cb2593ce466a09dbb8bd39eb48c4649e753bbab63e16b7273f72699396a0afed17c97167cbe802601be116f5c93f37ec4cd1626e91694a9016643d332b7f0d4252af9b' +
+    'a50e73281b57d477cd212cbf188e2eec0708d0209b5faea847094e71d5dd073a25d785d20929a90f8c40a1368e501c4384cdd63c6750d3ec0511f2b75690dbeb627f14ff838848b5e56c54eee93e6c4f542dd2c2ec845c7df3b35e5e8942851dd413c8fa43f0fabfa318a177dc22fabc545ae487fba2c70ae5293164f8ffba8f' +
+    '1350a6f61e51d14f5ef7da55cdad80b98922f166450ff27ec689c915bb81f560565f429bf7164edc6853a5752fd3fa72de5559321d8de8e720504d058aa24264383ecba79a7d0380f61dd536a9813aed05872271f07e452ebb2ff250b03f0aab14dd03c507244f8bc8ad0f020dca941516136c24bf1d1fca928c337da25449d6' +
+    '063684494999d48700f9665dcf9b401fa50b745130a90f206702d08db962580bd3ed3a56d3a1fd1df5c3705c34d5b0c35b5d2c528cd6c5d961ceb3101512960f43e75a04217779b75a5ccba308938f13d676b5ff269301807c45ad79206f829c654b43d31573d638f3cc71203dcb34114eb45baffc5737b8ce8d2fecb5ef8bad' +
+    '7e76d480a3a4bb355b3269cf53a4917e2a9e4d53b1a26425b46a75f84c02dd75844115dc7c5b8215b0c6ff2909a4461fb55c0d89dddab6f14bd89d9e273c7a295e2d22af20e016850fc9ac221f2e420254fa84e8cece08c9127aab5fb83cfcb0131841178fd405d8dabea3a278f0184ddea26661c2ec65779f3799086cc68c4f' +
+    '20638bc0b4a9e0331d24b0535223681926e1846f882c969e518823aeccc47540e4f46bb9357997bbe5b5822ed1e2b6c02e0b5042b5e13cfb8879f99c2c5d27c5c66a159aabfd82d0ce22226bd7502cec1de19c982353d814448250cf9ed67aad25ce864336f702b9b9c355bad57cff7c491e74f69af50eecd16032c36a1497e6' +
+    'a1a60dd52578c981e52a82604254b7ba3d1630ae1e03842829f768391e721e677a7dd250f6a137e2cfb04530ba016f27c462cd7b04c3e03fb11461c7612b6251dab2bd12c6099e99c74440b632de7567fdba6de8a4242c5dfe44ff99427ff932658663b69d052e2a292b5c866ac6ccf74aab774d0f29937afc09684b11cd8b6f' +
+    '7487c47a16fb5db01de76db47ae378a581242b2b5452e028faaedb28a53e0d7b1d5c382c18bdd097445360cd90043398a1a78321d2181213b7e6a08b0110df8d863365ea879626271250d76e2b94790914b9b7a42550b095b2f4bd9fa29d09e11bb166cde7e64d952b78482bfda254d2d0e02134961e626e9d9542b99744501a' +
+    'ddb7ab75764c14b4f9522c2517d79b89c1112118f32c29a46531715c2e8dd56a0da488dd7523ce83ef3f8439c6f639e553463d070ca0780d4419d5869922b77dc7267cfc0edfd8bdbdf436ff0e72ea483983e75a46def9369cf5424748a3fa2c16acbd8abf0d1dad14f024d198a8944b2bc4ec39319690debcf16f58043f7b38' +
+    '8b99f23b06bbd697942c325831424e8f9676788e4333882c6b9965ce861ae6fd98ce2bb57a61d9c9d1f4a9ef158c1c853767924478598972bfa182097847e6378d3ef4220c0b3e6cdd2a6948ec70e85619d3a9a5a0f131865dd4667e512e87d100e2777119733792a15226ecdaee895c892a548f52fd0d532e8d25ad08dc2b22' +
+    'b76bb2f371e6ac062b3c0f04692d16e24aca705df0c5645269ba73f82e74edaf8e830bd614089b69c0613b5f5c3adc80e43032a4068c8127739296aa38a9439865c33819826c4afc0404e81c354f8cefe0d0312c3529233e0ec9cb20ab256e55a038e50afd4953afa332d3c2c2ba8393421266e04c081c620c1f9cce7987c72e' +
+    'b54a928b2c0cfb014f7e639e009b5672480938a32d76a70ae234abab000168499a382d4bc07b6bb697da4dc58b758d27' };
   function show(title, detail, extra) {
     if (shown) return; shown = true;
     var box = document.getElementById('bootMsg');
@@ -746,7 +759,7 @@ a.tab{text-decoration:none}
     </div>
   </section>
 </main>
-<footer class="foot"><span>SBA 설비 구조도 · 교육용 개념 모델 · 모든 숫자는 예시</span><span><span data-brand="credit"></span> <b class="vtag">v0.7.1</b></span></footer>
+<footer class="foot"><span>SBA 개념 모델 · 숫자는 모두 예시</span><span><span data-brand="credit"></span> <b class="vtag">v0.7.1</b></span></footer>
 </div>
 
 <div class="ovl" id="setOvl" hidden>
@@ -772,12 +785,12 @@ a.tab{text-decoration:none}
 </div>
 <div class="toast" id="toast" hidden></div>
 <!-- 3D: three.js r187 (MIT License, © 2010-2026 three.js authors) 파일 안에 내장 -->
-<style>.tabs .tab:not([data-pg=contact]){display:none!important}</style>
+<style>.tabs .tab:not([data-pg=contact]){display:none!important}.tabs .tab{display:none!important}</style>
 <script data-main>
 (function () { var ok = ["contact"]; var h = location.hash.slice(1);
 if (ok.indexOf(h) < 0) history.replaceState(null, "", location.pathname + location.search + "#" + ok[0]);
 window.addEventListener("hashchange", function (e) { var k = location.hash.slice(1); if (ok.indexOf(k) < 0) { e.stopImmediatePropagation(); location.replace("concept.html"); } }, true); })();
-window.PGB_APP = {"path":"SBA \u203a Tool","leaf":"","ver":"0.7.1","back":"#/sba/tools","keys":[],"hub":"../../index.html","gb":"2.4.0-alpha.15","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg":
+window.PGB_APP = {"path":"SBA \u203a Tool","leaf":"","ver":"0.7.1","back":"#/sba/tools","keys":[],"hub":"../../index.html","gb":"2.4.0-alpha.19","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg":
 "#e8effa","off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128","ink":"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8","accent-ink":"#0b1220","accent-bg":"#223147","off":"#232931","offink":"#8a939e"
 ,"err":"#f2b8b5","ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea","accent":"#1f3c88","accent-ink":"#ffffff","accent-bg":"#dde5f6","off":"#e6ebf5","offink":"#6a7489","err":"#b3261e","ok":"#1e7b3a","top":"#1f3c88"
 ,"topink":"#ffffff"},"mono-hi":{"bg":"#ffffff","card":"#ffffff","ink":"#000000","muted":"#303030","line":"#000000","accent":"#000000","accent-ink":"#ffffff","accent-bg":"#e0e0e0","off":"#f0f0f0","offink":"#555555","err":"#000000","ok":"#000000","top":"#000000","topink":"#ffffff"},"mono-lo":{"bg":"#efefef"
@@ -789,8 +802,13 @@ window.PGB_APP = {"path":"SBA \u203a Tool","leaf":"","ver":"0.7.1","back":"#/sba
 ],["commonality","Commonality","Failure Analysis"],["ref","\ucc38\uace0\uc790\ub8cc","Reference"]],"com":[["product","\uc81c\ud488\uc815\ubcf4"],["standard","\ud45c\uc900\uc815\ubcf4"],["sop","SOP"],["term","\uc6a9\uc5b4 \uc0ac\uc804"],["refs","\ubb38\ud5cc"],["util","Utilities"]],"procs":[["BL","Back Lap"
 ],["SAW","Wafer Saw"],["SMT","MLCC SMT"],["DA","Die Attach"],["WB","Wire Bonding"],["FCM","Flip Chip Mount"],["UF","Under Fill"],["C-MD","Compression Mold"],["T-MD","Transfer Mold"],["MK","Marking"],["SBA","Solder Ball Attach"],["SS","Saw Sorter"],["SHD","EMI Shield"]],"groups":[["process","Process"]
 ,["equip","Equipment"],["product","Product"],["material","Material"],["data","Data Analysis"],["defect","Failure Analysis"],["ref","Reference"]],"group":"equip","gname":"Equipment","mg":{"concept":"process","atlas":"process","newcheck":"product","equipment":"equip","report":"data","defect":"defect","commonality"
-:"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"row":[["\uc124\ube44 \uc815\ubcf4","#/sba/equipment","active"],["Contact Map","apps/sba/tools.html?from=hub#contact","active"],["Ball Mount Type","apps/sba/ball-mount.html?from=hub","active"]]},"skin":"concept"
-,"home":"#/sba"};
+:"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"rows":{"process":[["\uacf5\uc815 \uc0c1\uc138","apps/sba/concept.html?from=hub","active"],["\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998","#/sba/atlas","active"],["\ub9c8\uc778\ub4dc\ub9f5","apps/sba/lab.html?solo=1&from=hub#mindmap"
+,"active"],["\uba54\ucee4\ub2c8\uc998 \ud750\ub984\ub3c4","apps/sba/lab.html?solo=1&from=hub#mechanism","active"],["\uacf5\uc815 \ube44\uad50","apps/sba/lab.html?solo=1&from=hub#compare","active"],["\uc5f0\uacc4","apps/sba/lab.html?solo=1&from=hub#linkage","active"],["\uc6a9\uc5b4 \uc0ac\uc804","#/sba/atlas/term"
+,"active"]],"equip":[["\uc124\ube44 \uc815\ubcf4","#/sba/equipment","active"],["Contact Map","apps/sba/tools.html?from=hub#contact","active"],["Ball Mount Type","apps/sba/ball-mount.html?from=hub","active"]],"product":[["Short Risk Index","apps/sba/short-ri.html?from=hub","active"],["Ball Height Simulator"
+,"apps/sba/ball-height.html?from=hub","active"],["Pad \ub178\ucd9c Map","apps/sba/lab.html?m=newcheck&from=hub#apps/H","active"],["Scale Slider","apps/sba/lab.html?m=newcheck&from=hub#apps/B","active"],["Bond \uc218","apps/sba/lab.html?m=newcheck&from=hub#apps/F","active"]],"material":[["Material Information"
+,"#/sba/material","active"],["Simulator","#/sba/material/sim","active"]],"data":[["MTS Report","apps/sba/mts-report.html?from=hub","active"],["Expanding / Warpage","#/sba/warp","active"],["DB \ubd84\uc11d","#/sba/dbana","active"]],"defect":[["\ubd88\ub7c9 \uc720\ud615","#/sba/defect","active"],["\uc601\ud5a5\uc778\uc790"
+,"#/sba/defect/f","active"],["\uc5f0\uacb0\uad00\uacc4","#/sba/defect/r","active"],["\ubd84\uc11d \uc124\ube44","#/sba/defect/m","active"],["\uc9c4\ub2e8 \ub3c4\uad6c","#/sba/defect/t","active"],["Commonality","#/sba/commonality","active"]],"ref":[["\ud45c\uc900\uc815\ubcf4","#/sba/ref/std","active"]
+,["SOP","#/sba/ref/sop","active"],["\uc571","#/sba/ref/apps","active"],["Reference","#/sba/ref","active"]]}},"skin":"concept","home":"#/sba"};
 // \uacf5\ud1b5 \uba38\ub9ac\uae00 \u00b7 \uc544\ub798\ucabd \ub760 \u00b7 \uc18c\uc18d \ud45c\uc2dc \u00b7 \uc800\uc7a5 \ud0a4 \uc774\uc804 (\uc774\uc2dd \uc571 \uacf5\ud1b5, spec/52 \uacb0\uc815 D\u00b7I\u00b7L).
 // \ube4c\ub4dc\uac00 window.PGB_APP = { path, ver, back, keys, hub } \ub97c \uc55e\uc5d0 \ub123\ub294\ub2e4.
 (function () {
@@ -843,6 +861,10 @@ window.PGB_APP = {"path":"SBA \u203a Tool","leaf":"","ver":"0.7.1","back":"#/sba
   // 1\uc904 = \uac00\uc774\ub4dc\ubd81 \uae30\ub2a5\ub9cc (\ub85c\uace0 \u00b7 \uc774\ub984 \u00b7 \uac80\uc0c9 \u00b7 \uc0ac\uc6a9\uc790 \u00b7 \uc0c8 \ud0ed \u00b7 \uc124\uc815 \u00b7 \ub9e4\ub274\uc5bc \u00b7 \uac1c\uc120 \uc694\uccad), \uacbd\ub85c\u00b7\ub4a4\ub85c \ub2e8\ucd94 \uc5c6\uc74c
   // 2\uc904 = [Process \u25be] \ubb36\uc74c \ud0ed \u2026 \u2605 \uc990\uaca8\ucc3e\uae30 \u25be \u00b7 \uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u25be
   var N = C.nav || null;
+  // \ud55c \ud30c\uc77c\uc774 \uc5ec\ub7ec \uba54\ub274\ub97c \ub9e1\ub294 \uc571(\uad00\uacc4\ub3c4 \uc5d4\uc9c4 lab.html ?m=newcheck \ub4f1)\uc740 \uc8fc\uc18c\uc758 \uba54\ub274\ub85c \ubb36\uc74c\uc744 \uace0\ub978\ub2e4 (alpha.16)
+  var MEN = (/[?&]m=([a-z]+)/.exec(location.search) || [])[1] || (N && N.menu) || '';
+  var GRP = (N && N.mg && N.mg[MEN]) || (N && N.group) || '';
+  if (N) { var mm = (N.menus || []).filter(function (x) { return x[0] === MEN; })[0]; if (mm) N.mname = mm[1]; N.group = GRP; N.gname = ((N.groups || []).filter(function (g) { return g[0] === GRP; })[0] || [])[1] || N.gname; }
   var h = el('div', 'pgb-hdr'); h.id = 'pgbHdr';
   var row = el('div', 'pgb-row');
   var logo = link('C.PKG', hub + '#/', 'pgb-logo'); logo.id = 'pgbLogo'; logo.title = '\ud648';
@@ -851,7 +873,8 @@ window.PGB_APP = {"path":"SBA \u203a Tool","leaf":"","ver":"0.7.1","back":"#/sba
   var gv = el('span', 'pgb-gv', C.gb ? 'v' + C.gb : '');
   var q = el('input', 'pgb-q'); q.type = 'search'; q.placeholder = '\uac80\uc0c9 (\uba54\ub274\u00b7\uc9c0\uc2dd\u00b7\ubd88\ub7c9\u00b7\uc6a9\uc5b4\u00b7\ubb38\ud5cc)'; q.id = 'pgbQ';
   q.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && q.value.trim()) location.href = hub + '#/search/' + encodeURIComponent(q.value.trim()); });
-  row.appendChild(logo); row.appendChild(home); row.appendChild(gv); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
+  var pch = link(N ? N.P : '', hub + '#/' + (N ? N.p : ''), 'pgb-pchip'); pch.id = 'pgbProc';
+  row.appendChild(logo); row.appendChild(home); if (N) row.appendChild(pch); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
   var U = null;
   try { U = JSON.parse(localStorage.getItem('pgb.user') || 'null'); } catch (e) { U = null; }
   var ut = link('\ub3c4\uad6c', hub + '#/com/util', 'pgb-btn'); ut.id = 'pgbUtil'; ut.title = 'Utilities'; row.appendChild(ut);
@@ -860,6 +883,7 @@ window.PGB_APP = {"path":"SBA \u203a Tool","leaf":"","ver":"0.7.1","back":"#/sba
   var nt = link('\uc0c8 \ud0ed', location.href, 'pgb-btn'); nt.id = 'pgbNewTab'; nt.target = '_blank'; nt.rel = 'noopener'; nt.title = '\uc774 \ud654\uba74\uc744 \uc0c8 \ud0ed\uc73c\ub85c';
   row.appendChild(nt);
   row.appendChild(link('\uc124\uc815', hub + '#/settings/user')); row.appendChild(link('\ub9e4\ub274\uc5bc', hub + '#/manual')); row.appendChild(link('\uac1c\uc120 \uc694\uccad', hub + '#/feedback'));
+  row.appendChild(gv);
   h.appendChild(row);
   var nv = el('div', 'pgb-nav'); nv.id = 'pgbNav';
   var pb = el('button', 'pgb-proc', 'Process' + (N ? ' ' + N.P : '') + ' \u25be'); pb.type = 'button'; pb.id = 'pgbProcBtn'; pb.title = 'Process'; pb.setAttribute('aria-expanded', 'false');
@@ -874,7 +898,12 @@ window.PGB_APP = {"path":"SBA \u203a Tool","leaf":"","ver":"0.7.1","back":"#/sba
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !pop.hidden) popOn(false); });
   var tabs = el('div', 'pgb-tabs'); tabs.id = 'pgbTabs';
   ((N && N.groups) || []).forEach(function (g, gi) {
-    var a = link((gi + 1) + '. ' + g[1], hub + '#/' + N.p + '/g/' + g[0], 'pgb-tab' + (g[0] === N.group ? ' on' : '')); a.setAttribute('data-g', g[0]); tabs.appendChild(a);
+    // alpha.16: \ud0ed\uc740 \ub204\ub974\uc9c0 \uc54a\uace0, \ub9c8\uc6b0\uc2a4\ub97c \uc62c\ub9ac\uba74 \uadf8 \ubb36\uc74c \uba54\ub274\uac00 \ud3bc\uccd0\uc9c4\ub2e4 (\ud5c8\ube0c\uc640 \uac19\uc74c)
+    var w = el('span', 'pgb-gtw');
+    var a = el('span', 'pgb-tab' + (g[0] === GRP ? ' on' : ''), (gi + 1) + '. ' + g[1]); a.setAttribute('data-g', g[0]); w.appendChild(a);
+    var gp = el('span', 'pgb-gpop');
+    ((N.rows || {})[g[0]] || []).forEach(function (it) { gp.appendChild(link(it[0], (it[1].charAt(0) === '#' ? hub : hub.replace(/index\.html$/, '')) + it[1], 'pgb-sib' + (it[2] !== 'active' ? ' off' : ''))); });
+    w.appendChild(gp); tabs.appendChild(w);
   });
   nv.appendChild(pb); nv.appendChild(pop); nv.appendChild(tabs); nv.appendChild(el('span', 'pgb-sp'));
   var root = hub.replace(/index\.html$/, '');
@@ -923,15 +952,20 @@ window.PGB_APP = {"path":"SBA \u203a Tool","leaf":"","ver":"0.7.1","back":"#/sba
   });
   h.appendChild(nv);
   // \ubcf8\ubb38 \uba38\ub9ac: \uba54\ub274 \uc774\ub984 \u00b7 \u2606 \u2026 \uacbd\ub85c (\uacf5\uc815 \u203a \ubb36\uc74c \u203a \uba54\ub274). \ud5c8\ube0c #phead \uc640 \uac19\uc740 \ubaa8\uc591
-  var rowL = (N && N.row) || [];
+  var rowL = (N && N.rows && N.rows[GRP]) || [];
   function abs(u) { return u.charAt(0) === '#' ? hub + u : root + u; }
   function base(u) { return String(u).split('#')[0].split('?')[0]; }
-  var onIx = -1;
-  rowL.forEach(function (it, k) {
-    if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
-    var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
-    if (onIx < 0 || (hs && location.hash.indexOf(hs) === 0)) onIx = k;
-  });
+  function findOn() {
+    var on = -1, best = -1;
+    rowL.forEach(function (it, k) {
+      if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
+      var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
+      var sc = hs ? (location.hash.indexOf(hs) === 0 ? 2 : -1) : 1;
+      if (sc > best) { best = sc; on = k; }
+    });
+    return on;
+  }
+  var onIx = findOn();
   var title = onIx >= 0 ? rowL[onIx][0] : (C.leaf || (N && N.mname) || (C.path || '').split(' \u203a ').pop() || '');
   var hd = el('div', 'pgb-head'); hd.id = 'pgbHead';
   var tt = el('h2', 'pgb-title', title); tt.id = 'pgbTitle'; hd.appendChild(tt);
@@ -969,6 +1003,15 @@ window.PGB_APP = {"path":"SBA \u203a Tool","leaf":"","ver":"0.7.1","back":"#/sba
     });
     h.appendChild(sr);
   }
+  // \uc8fc\uc18c\uc758 #\ubcf4\uae30 \uac00 \ubc14\ub00c\uba74 (\uc5d4\uc9c4 \uc548\uc5d0\uc11c \uc571 \u00b7 \ubcf4\uae30\ub97c \ubc14\uafc0 \ub54c) \uc81c\ubaa9 \u00b7 \uac15\uc870\ub97c \ub2e4\uc2dc \ub9de\ucd98\ub2e4
+  window.PGB_SYNC = function (name) {
+    onIx = findOn();
+    var t = onIx >= 0 ? rowL[onIx][0] : (name || title);
+    tt.textContent = t; path.textContent = t;
+    var ls = document.querySelectorAll('#pgbRow .pgb-sib');
+    for (var i = 0; i < ls.length; i++) ls[i].classList.toggle('on', i === onIx);
+  };
+  window.addEventListener('hashchange', function () { window.PGB_SYNC(); });
   // 3\uc904 (\uc571 \uc548\uc5d0\uc11c\ub9cc): \uc571\uc758 \ud0ed \u2026 \uc571 \ubc84\ud2bc(\u2699). \ub458 \ub2e4 \ube44\uba74 \uc228\ub294\ub2e4
   var cr = el('div', 'pgb-app'); cr.id = 'pgbAppRow';
   var sub = el('span', 'pgb-sub'); sub.id = 'pgbSub'; cr.appendChild(sub);
@@ -7876,7 +7919,7 @@ mech:!0}]},{id:"l4",short:"\uC774\uC1A1\xB7\uACE0\uC815",title:"Station Block \u
 ,
 why:"Pin Tool\uC774 \uB0B4\uB824\uC640 \uB204\uB974\uB294 \uB3D9\uC548 Strip\uC774 \uBC00\uB9AC\uAC70\uB098 \uB4E4\uB728\uBA74 Flux\uAC00 Pad\uB97C \uBC97\uC5B4\uB098 \uCC0D\uD78C\uB2E4.",vars:["Block \uC9C4\uACF5\uC555","Block \uD3C9\uD0C4\uB3C4","\uC815\uC9C0 \uC704\uCE58"],defects:[{n:"Flux \uC704\uCE58 \uC5B4\uAE0B\uB0A8"
 ,d:"\uACE0\uC815 \uC804\uC5D0 Strip\uC774 \uBC00\uB9BC"},{n:"\uAD6D\uBD80 \uBBF8\uB3C4\uD3EC",
-d:"\uD728\uC73C\uB85C \uB4E4\uB72C \uBD80\uC704\uC5D0 Pin\uC774 \uB35C \uB2FF\uC74C"}]}]},{no:"02",en:"FLUX DOTTING",ko:"Flux \uB3C4\uD3EC",sh:"FLUX",steps:[{id:"f1",short:"Flux \uB9C9 \uD615\uC131",title:"Flux \uB9C9 \uD615\uC131",tags:[],dur:2.8,what:"Flux Plate \uC704\uB97C Blade(\uC2A4\uD034\uC9C0)\uAC00 \uC9C0\uB098\uAC00\uBA70 Flux\uB97C \uC77C\uC815\uD55C \uB450\uAED8\uB85C \uD3B8\uB2E4. \uC9C0\uB09C\uBC88 Pin\uC774 \uCC0D\uACE0 \uAC04 \uC790\uAD6D\uB3C4 \uC774\uB54C \uBA54\uC6CC\uC9C4\uB2E4."
+d:"\uD728\uC73C\uB85C \uB4E4\uB72C \uBD80\uC704\uC5D0 Pin\uC774 \uB35C \uB2FF\uC74C"}]}]},{no:"02",en:"FLUX DOTTING",ko:"Flux \uB3C4\uD3EC",sh:"FLUX",steps:[{id:"f1",short:"Flux \uB9C9 \uD615\uC131",title:"Flux \uB9C9 \uD615\uC131",tags:[],dur:2.8,what:"Flux Plate \uC704\uB97C Squeegee Blade\uAC00 \uC9C0\uB098\uAC00\uBA70 Flux\uB97C \uC77C\uC815\uD55C \uB450\uAED8\uB85C \uD3B8\uB2E4. \uC9C0\uB09C\uBC88 Pin\uC774 \uCC0D\uACE0 \uAC04 \uC790\uAD6D\uB3C4 \uC774\uB54C \uBA54\uC6CC\uC9C4\uB2E4."
 ,
 why:"Pin \uB05D\uC5D0 \uBB3B\uB294 Flux \uC591\uC740 \uB9C9 \uB450\uAED8\uAC00 \uC815\uD55C\uB2E4. \uB450\uAED8\uAC00 \uD754\uB4E4\uB9AC\uBA74 Pad\uB9C8\uB2E4 Flux \uC591\uC774 \uB2EC\uB77C\uC9C4\uB2E4.",vars:["\uB9C9 \uB450\uAED8 (Blade \uB192\uC774)","Flux \uC810\uB3C4\xB7\uC628\uB3C4","Blade \uC18D\uB3C4"
 ],defects:[{n:"Flux \uBD80\uC871",d:"\uB9C9\uC774 \uC587\uC544 Ball\uC744 \uBD99\uC7A1\uC744 \uC810\uCC29\uB825\uC774 \uBAA8\uC790\uB78C \u2192 Missing"},

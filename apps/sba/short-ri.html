@@ -110,6 +110,19 @@ document.documentElement.setAttribute('data-theme',t);})();
 .pgb-hdr .pgb-sib.on { background: var(--pgbh-accent); color: var(--pgbh-accent-ink); border-color: var(--pgbh-accent); }
 .pgb-hdr .pgb-sib.off { color: var(--pgbh-muted); }
 .pgb-hdr .pgb-fsub { padding: 4px 8px 0; color: var(--pgbh-muted); font-size: 11px; }
+/* alpha.16: 관계도 엔진의 앱 탭 줄은 숨김 (메뉴 줄이 대신) */
+[data-pgb-solo] #view-apps .ap-tabs { display: none !important; }
+/* alpha.16: 공정 표시 · 제목 크기 · 간격은 허브 본문(#phead · #stabs)과 같게 */
+.pgb-hdr .pgb-pchip { all: unset; cursor: pointer; padding: 2px 10px; border-radius: 999px; background: var(--pgbh-accent); color: var(--pgbh-accent-ink); font-weight: 700; font-size: 13px; }
+.pgb-hdr .pgb-head { padding: 18px 24px 4px; }
+.pgb-hdr .pgb-title { font-size: 19px; }
+.pgb-hdr .pgb-sibs { padding: 4px 24px 10px; }
+.pgb-hdr .pgb-gtw { position: relative; display: inline-block; }
+.pgb-hdr .pgb-tab { cursor: default; }
+.pgb-hdr .pgb-gpop { display: none; position: absolute; left: 0; top: 100%; z-index: 2147483001; padding: 8px; gap: 6px; flex-wrap: wrap; width: max-content; max-width: 520px;
+  background: var(--pgbh-card); border: 1px solid var(--pgbh-line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.pgb-hdr .pgb-gtw:hover .pgb-gpop { display: flex; }
+.pgb-hdr .pgb-tabs { overflow: visible; }
 
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* 가이드북 v2: 소속·표시 값이 없으면 판을 숨김 */
@@ -348,12 +361,12 @@ footer{font:500 12px var(--f-mono);color:var(--muted);text-align:center;padding-
 </style>
 <script>
 (function () {
-  var shown = false, EXP = { n: 177274, c: 1024, h: '2ed33c091b684f4f24e1fef235cf58ac7114eba0f3964d0c56a8ab27d85392869da00294ff9091cdaf5ab4f993636fccf66902a13d45a9df83bb12e400546c1df93e6011a08c95b76de18913ae1f509c27ea700cd9d634fab02f83ae9872d36727fba2f272dc35d64389da0b3883af922371a724496f2f992bc80328dbc04a31' +
-    '6f6d6217ea0cc2595dc2f7f4c8a218aec8de7b664cbe02f58d2e0ea2b2d44f98e22b5399e192111e562df4b2caf999759cab1378b75b759915bea70012f4f91e4bd3706ea99558884c6b65cb60e4dc079da67f2621309edfe7327336b3b1f66592a332fd0c71cb3cea478c5f7af2a2e528ed6f5f3816294daa3b5aa49816972f' +
-    '78f2db255307bfbc98a1cad5aafcf12aa107b60ec8d9b1e37eba72ac84b510d975a045d29c960ce9c89245d540aedb0389bce33639d80ba05e640a315bc4de99f362cd2500ac25d719eab3fa178697cecedcd319e8764e71e8c814429d168673084d474adfdd97b1d492ae3cc47c3e979717c670b096727097e2dfe19cb32aef' +
-    '501d11ad13834c05356f73ff4ac81a768e55c2bb645311dcb14f3508c07c8271c4f9352ba45cc0b2881fd3647e5bb890d1428f0a20fcc7eb70132914a99f7d23f44d594820d8faea558580ebd906483d5ca7faf1ba255a6287fc81b7c281415b0d10933dc5244371f5e0fa127b888bb5658cb46965032a6685ec4358b2861546' +
-    'de43ca4a9441152c97dd6e5961b8dac3565e943ecf3bf0bff3a5362b009bf7218895b70dfb4c3d92db2abdea30754328b74ce8bc91ae35bfe4d6fe434e3654aacfa90c4ec0cdcd6e918663b314e09b999956e8fcd84eb0c9e56e667be3141370706ab557efbb1c1cd94b0ea321bedb4c377f20d073519d009d1213e76fe1a00b' +
-    '01d8ad4f6da71d65fc23067a91baae11b403dcd5001434457ccc8e53501867890a0d4e19838051c704635fd534b97973e91aa91bcb6a2641' };
+  var shown = false, EXP = { n: 180485, c: 1024, h: '2031fe451b684f4f24e1fef234a441d3c6c450a30e5caa9df9f95adaeb2d62334aa260cbc3b6bd5a33f2d9444ae4570d67c4d29623a1d7859bd7d2b29d384c6a6cd0ad98c175871c016d0c354d259b3d54ea6aea33db3a519cf6de34c99e753adf26489d98aa27abbe4439bebb8191801f9fa5a431fa81812e3f46fc507f2890' +
+    'fcde07aa581bd2d7d81420d78cc287db7cb7284b68c7f46822a84a0369cd201e683e7c4c15be324de0c9513979f37ee717cdc4dda4558827e6cce1c882debb2ea790972ad9b8040a37b4990f90832682de0696897f3af8a4eae1f250ef35873e8044be9534f16db46b74d00950c71da252a0d6e3842dc694d5c9e9953fb79f95' +
+    '6aa9e253625bb32851ade750d33597827bcb71e6e180f11a8e92bf9838826a0ace2368ad2fd82fe3dfb8a3d099947a84e27ff2280f26a0fe6458e324a485e8b9b4b0818a8a23a75ad8f734fab1221ce3bdf77b083f776f78a7b92d6ee18a2f901bc2a861d1a9c4f79d157b8d13b8c47a77a0b63570f9129e22667f8570548797' +
+    '4843aa4a4f6ebd3ca527b2044435a14cd47683236705dac3ba6aa92a12c2593f4569279d194b3e5e533360015addd9b25853a04081a4295ec2299f0abcd8034d915907aafc19be7df4a795dafad3a4df6ae00a6946127136d5754ce8c5a76a37ee4c194c451302f1cfb2476a38f0dd879a58473404f7f488452b323be2ca3dc2' +
+    'acca06d12d3c37786c08d5fabbcd0a40db7797c3a6df46695e858783f6966fe97853eda5c2cd9ac830ba4a762ac3235bb4bca503cc76adfb023e3455304129388fb7828f5e49461c02afd3430d3e2d141514e31975d2bca90f83967d63d7e12931ffeeb1129b479b14d516dbd3a0b9b5a584628afbc697eee9bbd3c86e99c3af' +
+    '7a5324c57d61297c64b1fc737f1eb0ef5b4914fe570f3a40c7c3e5ef29992fd6d320b34fde6222ab2a7c9b9ba5d5f370023d3dd59fb4cee03f004ac26e1dd099a5887019' };
   function show(title, detail, extra) {
     if (shown) return; shown = true;
     var box = document.getElementById('bootMsg');
@@ -396,13 +409,12 @@ footer{font:500 12px var(--f-mono);color:var(--muted);text-align:center;padding-
 
 <div class="app">
   <div class="topline">
-    <span class="eyebrow">Solder Ball Attach · Short</span>
     <span class="plate" role="note" aria-label="보안 등급"><span class="org" data-brand="org"></span><span class="secret" data-brand="mark"></span></span>
   </div>
   <header class="top">
     <div class="brand">
       <h1>Short Risk Index<small>v0.2.1 · Format 1.1</small></h1>
-      <p class="lede">SRO 안에서 볼이 굴러간 거리와 reflow 후 형상으로 이웃 볼 사이 간격을 계산하고, 간격으로 Short(이웃 볼 연결) 위험 등급을 매깁니다.</p>
+      <p class="lede">SRO 안에서 Ball이 굴러간 거리와 Reflow 후 형상으로 이웃 Ball 사이 간격을 계산하고, 간격으로 Short (이웃 Ball 연결) 위험 등급을 매깁니다.</p>
     </div>
     <div class="top-actions">
       <button class="btn" id="btn-save-cond" type="button">조건 저장</button>
@@ -462,7 +474,7 @@ footer{font:500 12px var(--f-mono);color:var(--muted);text-align:center;padding-
             <button class="btn sm" type="button" id="st-card-copy">요약 카드 복사</button>
           </div>
         </div>
-        <svg id="stage" viewBox="0 0 800 380" role="img" aria-label="이웃한 두 볼의 단면"></svg>
+        <svg id="stage" viewBox="0 0 800 380" role="img" aria-label="이웃한 두 Ball의 단면"></svg>
       </div>
 
       <div class="panel results">
@@ -474,7 +486,7 @@ footer{font:500 12px var(--f-mono);color:var(--muted);text-align:center;padding-
           </div>
         </div>
         <div class="tbl-wrap"><table class="t" id="res-table"></table></div>
-        <p class="cap"><b>G_tr</b>은 볼이 SR 모서리까지 굴러간 상태에서 녹아 폭이 커지는 순간의 간격입니다. 음수는 기하상 겹침이지만, 실제 발생 여부는 ③ 탭의 실측 기반 경계로 판단합니다.</p>
+        <p class="cap"><b>G_tr</b>은 Ball이 SR 모서리까지 굴러간 상태에서 녹아 폭이 커지는 순간의 간격입니다. 음수는 기하상 겹침이지만, 실제 발생 여부는 ③ 탭의 실측 기반 경계로 판단합니다.</p>
       </div>
     </div>
   </section>
@@ -567,7 +579,7 @@ footer{font:500 12px var(--f-mono);color:var(--muted);text-align:center;padding-
           </div>
         </div>
         <div class="drop" id="paste-wrap" hidden>
-          <p class="cap" style="margin:0 0 6px">엑셀에서 아래 순서의 열을 복사해 붙여넣으세요. 제목 행은 자동으로 건너뜁니다.<br><b>조건명 · Finish(OSP/NiAu) · Pitch · Ball · SRO · SR T · 볼 수/unit · 투입 수 · 불량 수</b></p>
+          <p class="cap" style="margin:0 0 6px">엑셀에서 아래 순서의 열을 복사해 붙여넣으세요. 제목 행은 자동으로 건너뜁니다.<br><b>조건명 · Finish(OSP/NiAu) · Pitch · Ball · SRO · SR T · Ball 수/unit · 투입 수 · 불량 수</b></p>
           <textarea id="paste-box" aria-label="붙여넣기"></textarea>
           <div class="ctl-row" style="margin-top:8px"><button class="btn sm primary" type="button" id="paste-apply">추가</button><button class="btn sm" type="button" id="paste-cancel">닫기</button><span class="cap" id="paste-msg" style="margin:0"></span></div>
         </div>
@@ -657,7 +669,7 @@ footer{font:500 12px var(--f-mono);color:var(--muted);text-align:center;padding-
 
 
 <script data-main>
-window.PGB_APP = {"path":"SBA \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Short RI","leaf":"Short RI","ver":"0.2.1","back":"#/sba/newcheck","keys":[["sba-bri-v01","pgb.sba.short-ri"]],"hub":"../../index.html","gb":"2.4.0-alpha.15","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted"
+window.PGB_APP = {"path":"SBA \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Short RI","leaf":"Short RI","ver":"0.2.1","back":"#/sba/newcheck","keys":[["sba-bri-v01","pgb.sba.short-ri"]],"hub":"../../index.html","gb":"2.4.0-alpha.19","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted"
 :"#56606c","line":"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg":"#e8effa","off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128","ink":"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8"
 ,"accent-ink":"#0b1220","accent-bg":"#223147","off":"#232931","offink":"#8a939e","err":"#f2b8b5","ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea","accent":"#1f3c88","accent-ink":"#ffffff","accent-bg":"#dde5f6"
 ,"off":"#e6ebf5","offink":"#6a7489","err":"#b3261e","ok":"#1e7b3a","top":"#1f3c88","topink":"#ffffff"},"mono-hi":{"bg":"#ffffff","card":"#ffffff","ink":"#000000","muted":"#303030","line":"#000000","accent":"#000000","accent-ink":"#ffffff","accent-bg":"#e0e0e0","off":"#f0f0f0","offink":"#555555","err"
@@ -669,9 +681,13 @@ window.PGB_APP = {"path":"SBA \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Shor
 ,"Data Analysis"],["dbana","DB \ubd84\uc11d","Data Analysis"],["defect","\ubd88\ub7c9 \ubd84\uc11d","Failure Analysis"],["commonality","Commonality","Failure Analysis"],["ref","\ucc38\uace0\uc790\ub8cc","Reference"]],"com":[["product","\uc81c\ud488\uc815\ubcf4"],["standard","\ud45c\uc900\uc815\ubcf4"
 ],["sop","SOP"],["term","\uc6a9\uc5b4 \uc0ac\uc804"],["refs","\ubb38\ud5cc"],["util","Utilities"]],"procs":[["BL","Back Lap"],["SAW","Wafer Saw"],["SMT","MLCC SMT"],["DA","Die Attach"],["WB","Wire Bonding"],["FCM","Flip Chip Mount"],["UF","Under Fill"],["C-MD","Compression Mold"],["T-MD","Transfer Mold"
 ],["MK","Marking"],["SBA","Solder Ball Attach"],["SS","Saw Sorter"],["SHD","EMI Shield"]],"groups":[["process","Process"],["equip","Equipment"],["product","Product"],["material","Material"],["data","Data Analysis"],["defect","Failure Analysis"],["ref","Reference"]],"group":"product","gname":"Product"
-,"mg":{"concept":"process","atlas":"process","newcheck":"product","equipment":"equip","report":"data","defect":"defect","commonality":"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"row":[["Short RI","apps/sba/short-ri.html?from=hub","active"],["\ubcfc \ub192\uc774 (\ubcfc \ud615\uc0c1 \uc2dc\ubbac\ub808\uc774\ud130)"
-,"apps/sba/ball-height.html?from=hub","active"],["\ubcfc \ud615\uc0c1 \u00b7 \ube0c\ub9bf\uc9c0 \ub9c8\uc9c4","apps/sba/lab.html?m=newcheck&from=hub#apps/A","active"],["\ud328\ub4dc \ub178\ucd9c \uc9c0\ub3c4","apps/sba/lab.html?m=newcheck&from=hub#apps/H","active"],["\uc2a4\ucf00\uc77c \uc2ac\ub77c\uc774\ub354"
-,"apps/sba/lab.html?m=newcheck&from=hub#apps/B","active"],["Bond \uc218","apps/sba/lab.html?m=newcheck&from=hub#apps/F","active"]]}};
+,"mg":{"concept":"process","atlas":"process","newcheck":"product","equipment":"equip","report":"data","defect":"defect","commonality":"defect","ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"rows":{"process":[["\uacf5\uc815 \uc0c1\uc138","apps/sba/concept.html?from=hub"
+,"active"],["\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998","#/sba/atlas","active"],["\ub9c8\uc778\ub4dc\ub9f5","apps/sba/lab.html?solo=1&from=hub#mindmap","active"],["\uba54\ucee4\ub2c8\uc998 \ud750\ub984\ub3c4","apps/sba/lab.html?solo=1&from=hub#mechanism","active"],["\uacf5\uc815 \ube44\uad50","apps/sba/lab.html?solo=1&from=hub#compare"
+,"active"],["\uc5f0\uacc4","apps/sba/lab.html?solo=1&from=hub#linkage","active"],["\uc6a9\uc5b4 \uc0ac\uc804","#/sba/atlas/term","active"]],"equip":[["\uc124\ube44 \uc815\ubcf4","#/sba/equipment","active"],["Contact Map","apps/sba/tools.html?from=hub#contact","active"],["Ball Mount Type","apps/sba/ball-mount.html?from=hub"
+,"active"]],"product":[["Short Risk Index","apps/sba/short-ri.html?from=hub","active"],["Ball Height Simulator","apps/sba/ball-height.html?from=hub","active"],["Pad \ub178\ucd9c Map","apps/sba/lab.html?m=newcheck&from=hub#apps/H","active"],["Scale Slider","apps/sba/lab.html?m=newcheck&from=hub#apps/B"
+,"active"],["Bond \uc218","apps/sba/lab.html?m=newcheck&from=hub#apps/F","active"]],"material":[["Material Information","#/sba/material","active"],["Simulator","#/sba/material/sim","active"]],"data":[["MTS Report","apps/sba/mts-report.html?from=hub","active"],["Expanding / Warpage","#/sba/warp","active"
+],["DB \ubd84\uc11d","#/sba/dbana","active"]],"defect":[["\ubd88\ub7c9 \uc720\ud615","#/sba/defect","active"],["\uc601\ud5a5\uc778\uc790","#/sba/defect/f","active"],["\uc5f0\uacb0\uad00\uacc4","#/sba/defect/r","active"],["\ubd84\uc11d \uc124\ube44","#/sba/defect/m","active"],["\uc9c4\ub2e8 \ub3c4\uad6c"
+,"#/sba/defect/t","active"],["Commonality","#/sba/commonality","active"]],"ref":[["\ud45c\uc900\uc815\ubcf4","#/sba/ref/std","active"],["SOP","#/sba/ref/sop","active"],["\uc571","#/sba/ref/apps","active"],["Reference","#/sba/ref","active"]]}}};
 // \uacf5\ud1b5 \uba38\ub9ac\uae00 \u00b7 \uc544\ub798\ucabd \ub760 \u00b7 \uc18c\uc18d \ud45c\uc2dc \u00b7 \uc800\uc7a5 \ud0a4 \uc774\uc804 (\uc774\uc2dd \uc571 \uacf5\ud1b5, spec/52 \uacb0\uc815 D\u00b7I\u00b7L).
 // \ube4c\ub4dc\uac00 window.PGB_APP = { path, ver, back, keys, hub } \ub97c \uc55e\uc5d0 \ub123\ub294\ub2e4.
 (function () {
@@ -724,6 +740,10 @@ window.PGB_APP = {"path":"SBA \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Shor
   // 1\uc904 = \uac00\uc774\ub4dc\ubd81 \uae30\ub2a5\ub9cc (\ub85c\uace0 \u00b7 \uc774\ub984 \u00b7 \uac80\uc0c9 \u00b7 \uc0ac\uc6a9\uc790 \u00b7 \uc0c8 \ud0ed \u00b7 \uc124\uc815 \u00b7 \ub9e4\ub274\uc5bc \u00b7 \uac1c\uc120 \uc694\uccad), \uacbd\ub85c\u00b7\ub4a4\ub85c \ub2e8\ucd94 \uc5c6\uc74c
   // 2\uc904 = [Process \u25be] \ubb36\uc74c \ud0ed \u2026 \u2605 \uc990\uaca8\ucc3e\uae30 \u25be \u00b7 \uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u25be
   var N = C.nav || null;
+  // \ud55c \ud30c\uc77c\uc774 \uc5ec\ub7ec \uba54\ub274\ub97c \ub9e1\ub294 \uc571(\uad00\uacc4\ub3c4 \uc5d4\uc9c4 lab.html ?m=newcheck \ub4f1)\uc740 \uc8fc\uc18c\uc758 \uba54\ub274\ub85c \ubb36\uc74c\uc744 \uace0\ub978\ub2e4 (alpha.16)
+  var MEN = (/[?&]m=([a-z]+)/.exec(location.search) || [])[1] || (N && N.menu) || '';
+  var GRP = (N && N.mg && N.mg[MEN]) || (N && N.group) || '';
+  if (N) { var mm = (N.menus || []).filter(function (x) { return x[0] === MEN; })[0]; if (mm) N.mname = mm[1]; N.group = GRP; N.gname = ((N.groups || []).filter(function (g) { return g[0] === GRP; })[0] || [])[1] || N.gname; }
   var h = el('div', 'pgb-hdr'); h.id = 'pgbHdr';
   var row = el('div', 'pgb-row');
   var logo = link('C.PKG', hub + '#/', 'pgb-logo'); logo.id = 'pgbLogo'; logo.title = '\ud648';
@@ -732,7 +752,8 @@ window.PGB_APP = {"path":"SBA \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Shor
   var gv = el('span', 'pgb-gv', C.gb ? 'v' + C.gb : '');
   var q = el('input', 'pgb-q'); q.type = 'search'; q.placeholder = '\uac80\uc0c9 (\uba54\ub274\u00b7\uc9c0\uc2dd\u00b7\ubd88\ub7c9\u00b7\uc6a9\uc5b4\u00b7\ubb38\ud5cc)'; q.id = 'pgbQ';
   q.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && q.value.trim()) location.href = hub + '#/search/' + encodeURIComponent(q.value.trim()); });
-  row.appendChild(logo); row.appendChild(home); row.appendChild(gv); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
+  var pch = link(N ? N.P : '', hub + '#/' + (N ? N.p : ''), 'pgb-pchip'); pch.id = 'pgbProc';
+  row.appendChild(logo); row.appendChild(home); if (N) row.appendChild(pch); row.appendChild(el('span', 'pgb-sp')); row.appendChild(q);
   var U = null;
   try { U = JSON.parse(localStorage.getItem('pgb.user') || 'null'); } catch (e) { U = null; }
   var ut = link('\ub3c4\uad6c', hub + '#/com/util', 'pgb-btn'); ut.id = 'pgbUtil'; ut.title = 'Utilities'; row.appendChild(ut);
@@ -741,6 +762,7 @@ window.PGB_APP = {"path":"SBA \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Shor
   var nt = link('\uc0c8 \ud0ed', location.href, 'pgb-btn'); nt.id = 'pgbNewTab'; nt.target = '_blank'; nt.rel = 'noopener'; nt.title = '\uc774 \ud654\uba74\uc744 \uc0c8 \ud0ed\uc73c\ub85c';
   row.appendChild(nt);
   row.appendChild(link('\uc124\uc815', hub + '#/settings/user')); row.appendChild(link('\ub9e4\ub274\uc5bc', hub + '#/manual')); row.appendChild(link('\uac1c\uc120 \uc694\uccad', hub + '#/feedback'));
+  row.appendChild(gv);
   h.appendChild(row);
   var nv = el('div', 'pgb-nav'); nv.id = 'pgbNav';
   var pb = el('button', 'pgb-proc', 'Process' + (N ? ' ' + N.P : '') + ' \u25be'); pb.type = 'button'; pb.id = 'pgbProcBtn'; pb.title = 'Process'; pb.setAttribute('aria-expanded', 'false');
@@ -755,7 +777,12 @@ window.PGB_APP = {"path":"SBA \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Shor
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !pop.hidden) popOn(false); });
   var tabs = el('div', 'pgb-tabs'); tabs.id = 'pgbTabs';
   ((N && N.groups) || []).forEach(function (g, gi) {
-    var a = link((gi + 1) + '. ' + g[1], hub + '#/' + N.p + '/g/' + g[0], 'pgb-tab' + (g[0] === N.group ? ' on' : '')); a.setAttribute('data-g', g[0]); tabs.appendChild(a);
+    // alpha.16: \ud0ed\uc740 \ub204\ub974\uc9c0 \uc54a\uace0, \ub9c8\uc6b0\uc2a4\ub97c \uc62c\ub9ac\uba74 \uadf8 \ubb36\uc74c \uba54\ub274\uac00 \ud3bc\uccd0\uc9c4\ub2e4 (\ud5c8\ube0c\uc640 \uac19\uc74c)
+    var w = el('span', 'pgb-gtw');
+    var a = el('span', 'pgb-tab' + (g[0] === GRP ? ' on' : ''), (gi + 1) + '. ' + g[1]); a.setAttribute('data-g', g[0]); w.appendChild(a);
+    var gp = el('span', 'pgb-gpop');
+    ((N.rows || {})[g[0]] || []).forEach(function (it) { gp.appendChild(link(it[0], (it[1].charAt(0) === '#' ? hub : hub.replace(/index\.html$/, '')) + it[1], 'pgb-sib' + (it[2] !== 'active' ? ' off' : ''))); });
+    w.appendChild(gp); tabs.appendChild(w);
   });
   nv.appendChild(pb); nv.appendChild(pop); nv.appendChild(tabs); nv.appendChild(el('span', 'pgb-sp'));
   var root = hub.replace(/index\.html$/, '');
@@ -804,15 +831,20 @@ window.PGB_APP = {"path":"SBA \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Shor
   });
   h.appendChild(nv);
   // \ubcf8\ubb38 \uba38\ub9ac: \uba54\ub274 \uc774\ub984 \u00b7 \u2606 \u2026 \uacbd\ub85c (\uacf5\uc815 \u203a \ubb36\uc74c \u203a \uba54\ub274). \ud5c8\ube0c #phead \uc640 \uac19\uc740 \ubaa8\uc591
-  var rowL = (N && N.row) || [];
+  var rowL = (N && N.rows && N.rows[GRP]) || [];
   function abs(u) { return u.charAt(0) === '#' ? hub + u : root + u; }
   function base(u) { return String(u).split('#')[0].split('?')[0]; }
-  var onIx = -1;
-  rowL.forEach(function (it, k) {
-    if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
-    var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
-    if (onIx < 0 || (hs && location.hash.indexOf(hs) === 0)) onIx = k;
-  });
+  function findOn() {
+    var on = -1, best = -1;
+    rowL.forEach(function (it, k) {
+      if (it[1].charAt(0) === '#' || base(it[1]) !== me) return;
+      var hs = it[1].indexOf('#') < 0 ? '' : it[1].slice(it[1].indexOf('#'));
+      var sc = hs ? (location.hash.indexOf(hs) === 0 ? 2 : -1) : 1;
+      if (sc > best) { best = sc; on = k; }
+    });
+    return on;
+  }
+  var onIx = findOn();
   var title = onIx >= 0 ? rowL[onIx][0] : (C.leaf || (N && N.mname) || (C.path || '').split(' \u203a ').pop() || '');
   var hd = el('div', 'pgb-head'); hd.id = 'pgbHead';
   var tt = el('h2', 'pgb-title', title); tt.id = 'pgbTitle'; hd.appendChild(tt);
@@ -850,6 +882,15 @@ window.PGB_APP = {"path":"SBA \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Shor
     });
     h.appendChild(sr);
   }
+  // \uc8fc\uc18c\uc758 #\ubcf4\uae30 \uac00 \ubc14\ub00c\uba74 (\uc5d4\uc9c4 \uc548\uc5d0\uc11c \uc571 \u00b7 \ubcf4\uae30\ub97c \ubc14\uafc0 \ub54c) \uc81c\ubaa9 \u00b7 \uac15\uc870\ub97c \ub2e4\uc2dc \ub9de\ucd98\ub2e4
+  window.PGB_SYNC = function (name) {
+    onIx = findOn();
+    var t = onIx >= 0 ? rowL[onIx][0] : (name || title);
+    tt.textContent = t; path.textContent = t;
+    var ls = document.querySelectorAll('#pgbRow .pgb-sib');
+    for (var i = 0; i < ls.length; i++) ls[i].classList.toggle('on', i === onIx);
+  };
+  window.addEventListener('hashchange', function () { window.PGB_SYNC(); });
   // 3\uc904 (\uc571 \uc548\uc5d0\uc11c\ub9cc): \uc571\uc758 \ud0ed \u2026 \uc571 \ubc84\ud2bc(\u2699). \ub458 \ub2e4 \ube44\uba74 \uc228\ub294\ub2e4
   var cr = el('div', 'pgb-app'); cr.id = 'pgbAppRow';
   var sub = el('span', 'pgb-sub'); sub.id = 'pgbSub'; cr.appendChild(sub);
@@ -1770,12 +1811,12 @@ d.label} \ud558\ud55c \uacf5\ucc28"></span></span>${sg(k)}</div>`;
     const errTxt = { input: '\uc785\ub825\uac12\uc744 \ud655\uc778\ud558\uc138\uc694.', pocket: '\uc720\ud6a8 SR T\uac00 0 \uc774\ud558\uc785\ub2c8\ub2e4. \ub3c4\uae08 \ub450\uaed8\uac00 SR T\ubcf4\ub2e4 \ub450\uaecd\uc2b5\ub2c8\ub2e4.', sroPitch: 'SRO\uac00 Pitch\ubcf4\ub2e4 \ud06c\uac70\ub098 \uac19\uc2b5\ub2c8\ub2e4.'
 , noProtrude: '\ubcfc \uccb4\uc801\uc774 pocket\ubcf4\ub2e4 \uc791\uc544 SR \uc704\ub85c \uc62c\ub77c\uc624\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.' };
     [['Typical', R.t.r], ['Worst', R.w.r]].forEach(([nm, x]) => { if (x.err) add('crit', '\uc624\ub958', `${nm}: ${errTxt[x.err] || x.err}`); });
-    if (!R.t.r.err && R.t.r.rim) add('warn', '\ud655\uc778', 'Typical\uc5d0\uc11c \ubcfc\uc774 pad\uc5d0 \ub2ff\uc9c0 \uc54a\uace0 SR \ud14c\ub450\ub9ac\uc5d0 \uac78\uccd0 \uc549\uc2b5\ub2c8\ub2e4. \uc774\ub3d9\uc740 \uc5c6\uc9c0\ub9cc wetting \ubd88\ub7c9 \uc704\ud5d8\uc744 \ub530\ub85c \ubcf4\uc138\uc694.'
+    if (!R.t.r.err && R.t.r.rim) add('warn', '\ud655\uc778', 'Typical\uc5d0\uc11c Ball\uc774 pad\uc5d0 \ub2ff\uc9c0 \uc54a\uace0 SR \ud14c\ub450\ub9ac\uc5d0 \uac78\uccd0 \uc549\uc2b5\ub2c8\ub2e4. \uc774\ub3d9\uc740 \uc5c6\uc9c0\ub9cc wetting \ubd88\ub7c9 \uc704\ud5d8\uc744 \ub530\ub85c \ubcf4\uc138\uc694.'
 );
     if (!R.w.r.err && R.w.r.warn.includes('thinDam')) add('warn', '\ud655\uc778', `SR \ub451(Pitch \u2212 SRO)\uc774 ${fmt(R.w.x.P - R.w.x.S)} \u00b5m\ub85c \uc587\uc2b5\ub2c8\ub2e4.`);
     if (model && !usingModel) add('warn', '\ud655\uc778', '\ud310\uc815 \ubc29\uc2dd\uc774 \ubaa8\ub378 \ucd94\ucc9c \uacbd\uacc4\uc778\ub370 \u2462 \ud0ed \uc801\ud569 \uacb0\uacfc\uac00 \uc5c6\uc5b4 \uc218\ub3d9 \uacbd\uacc4\ub85c \ud310\uc815\ud588\uc2b5\ub2c8\ub2e4.');
     if (!model && !boundsValid()) add('crit', '\uc624\ub958', '\uacbd\uacc4\uac12\uc740 \uc591\ud638 > Low > High \uc21c\uc11c\ub85c \ucee4\uc57c \ud569\ub2c8\ub2e4. \u2463 \uc124\uc815\uc5d0\uc11c \uace0\uce58\uc138\uc694.');
-    if (isFinite(R.wv) && R.m === 'Gtr' && R.wv < 0) add('info', '\ucc38\uace0', 'G_tr \uc74c\uc218\ub294 \ub450 \ubcfc\uc774 \ub05d\uae4c\uc9c0 \uad74\ub7ec\uac04 \ucd5c\uc545 \ubc30\uce58\uc5d0\uc11c \uae30\ud558\uc0c1 \uacb9\uce5c\ub2e4\ub294 \ub73b\uc785\ub2c8\ub2e4. \uc2e4\uc81c \ubc1c\uc0dd \uc5ec\ubd80\ub294 \uacbd\uacc4\uac12(\uc2e4\uce21 \uae30\ubc18)\uc73c\ub85c \ud310\ub2e8\ud569\ub2c8\ub2e4.'
+    if (isFinite(R.wv) && R.m === 'Gtr' && R.wv < 0) add('info', '\ucc38\uace0', 'G_tr \uc74c\uc218\ub294 \ub450 Ball\uc774 \ub05d\uae4c\uc9c0 \uad74\ub7ec\uac04 \ucd5c\uc545 \ubc30\uce58\uc5d0\uc11c \uae30\ud558\uc0c1 \uacb9\uce5c\ub2e4\ub294 \ub73b\uc785\ub2c8\ub2e4. \uc2e4\uc81c \ubc1c\uc0dd \uc5ec\ubd80\ub294 \uacbd\uacc4\uac12(\uc2e4\uce21 \uae30\ubc18)\uc73c\ub85c \ud310\ub2e8\ud569\ub2c8\ub2e4.'
 );
     $('#alerts').innerHTML = al.join('');
   }
@@ -1853,7 +1894,7 @@ d.label} \ud558\ud55c \uacf5\ucc28"></span></span>${sg(k)}</div>`;
     // legend under the drawing
     const items = [];
     if (view !== 'pre') items.push({ type: 'box', color: C.solder, stroke: C.edge, label: 'Reflow \ud6c4 \uc194\ub354' });
-    if (view !== 'post') items.push({ type: 'ring', color: C.raw, label: '\uc6a9\uc735 \uc804 \ubcfc (\uad74\ub7ec\uac04 \uc704\uce58)' });
+    if (view !== 'post') items.push({ type: 'ring', color: C.raw, label: '\uc6a9\uc735 \uc804 Ball (\uad74\ub7ec\uac04 \uc704\uce58)' });
     items.push({ type: 'ring', color: C.raw, dash: '3 3', op: 0.6, label: '\uc6d0\ub798 \uc704\uce58' });
     if (view !== 'post' && r.Dmax > x.D + 0.5) items.push({ type: 'ring', color: C.dim, dash: '2 2', label: 'D_max \uc6a9\uc735 \ud3ed' });
     if (view !== 'post' && gvTr < 0) items.push({ type: 'box', color: C.bridge, op: 0.5, label: 'Short \uacb9\uce68' });
@@ -2004,8 +2045,8 @@ d.label} \ud558\ud55c \uacf5\ucc28"></span></span>${sg(k)}</div>`;
     h += row('c', 'SR \ubaa8\uc11c\ub9ac \uc811\ucd09 \uc218\ud3c9\uac70\ub9ac', v(t, 'c'), v(w, 'c'));
     h += row('T_eff', '\uc720\ud6a8 SR T', v(t, 'Te'), v(w, 'Te'));
     h += row('D_max', 'Reflow \ud6c4 \ucd5c\ub300 \ud3ed', v(t, 'Dmax'), v(w, 'Dmax'));
-    h += row('BH', 'SR \uc0c1\uba74 \u2192 \ubcfc top', v(t, 'BH'), v(w, 'BH'));
-    h += row('BH\u2080', '\uc6a9\uc735 \uc804 SR \uc0c1\uba74 \u2192 \ubcfc top', v(t, 'preTop'), v(w, 'preTop'));
+    h += row('BH', 'SR \uc0c1\uba74 \u2192 Ball top', v(t, 'BH'), v(w, 'BH'));
+    h += row('BH\u2080', '\uc6a9\uc735 \uc804 SR \uc0c1\uba74 \u2192 Ball top', v(t, 'preTop'), v(w, 'preTop'));
     h += row('\uc18c\uc9c4\uc728', '2L / (P \u2212 D)', t.err ? '\u2013' : fmt(t.consume * 100, 0) + '%', w.err ? '\u2013' : fmt(w.consume * 100, 0) + '%');
     const pc = predictCur(R.t.x), pw = predictCur(R.w.x);
     if (pc) h += row('\uc608\uce21 ppm', '\ubaa8\ub378 A (unit)', fmtPPM(pc.A.ppm), fmtPPM(pw && pw.A.ppm));
@@ -2340,7 +2381,7 @@ esc(c.id)}">\uc0ad\uc81c</button></td></tr>`;
   }
   function renderModelTable() {
     const rows = S.model.rows, prep = FIT ? FIT.prepared : [];
-    let h = '<tr><th>#</th><th>\uc870\uac74\uba85</th><th>Finish</th><th class="n">Pitch</th><th class="n">Ball</th><th class="n">SRO</th><th class="n">SR T</th><th class="n">\ubcfc \uc218/unit</th><th class="n">\ud22c\uc785 \uc218</th><th class="n">\ubd88\ub7c9 \uc218</th><th class="n">ppm</th><th class="n">G_tr</th><th class="noexp"></th></tr>'
+    let h = '<tr><th>#</th><th>\uc870\uac74\uba85</th><th>Finish</th><th class="n">Pitch</th><th class="n">Ball</th><th class="n">SRO</th><th class="n">SR T</th><th class="n">Ball \uc218/unit</th><th class="n">\ud22c\uc785 \uc218</th><th class="n">\ubd88\ub7c9 \uc218</th><th class="n">ppm</th><th class="n">G_tr</th><th class="noexp"></th></tr>'
 ;
     rows.forEach((r, i) => {
       const p = prep.find(q => q.i === i);
@@ -2361,7 +2402,7 @@ rows.length}\uac1c \uc870\uac74. \ubd88\ub7c9 \uc218\ub294 Short\uac00 \ub09c un
       ${o.form === 'phys' ? `<div class="ctl">\ud754\ub4e4\ub9bc k<div class="seg" id="mo-kmode"><button type="button" data-v="free" aria-pressed="${o.kMode === 'free'}">\uc801\ud569</button><button type="button" data-v="fixed" aria-pressed="${o.kMode === 'fixed'}">\uace0\uc815</button></div></div>${
 o.kMode === 'fixed' ? `<label class="ctl">k \uac12<input id="mo-k" type="number" step="0.05" min="0" max="2" value="${o.kFixed}" style="width:70px"></label>` : ''}` : ''}
       <label class="chk"><input type="checkbox" id="mo-fin"${o.finishTerm ? ' checked' : ''}> Finish \ud56d \ud3ec\ud568 (OSP\u00b7Ni/Au \ucc28\uc774 \uac80\uc815)</label>
-      <label class="ctl">\u2460 \uc870\uac74 \ubcfc \uc218/unit<input id="mo-N" type="number" min="1" step="1" value="${o.Nballs}" style="width:84px"></label>
+      <label class="ctl">\u2460 \uc870\uac74 Ball \uc218/unit<input id="mo-N" type="number" min="1" step="1" value="${o.Nballs}" style="width:84px"></label>
       <span class="cap" style="margin:0">\uad50\ucc28\uac80\uc99d: B \u00b7 Logistic on G_tr</span>`;
     const codes = {
       fewRows: '\uc720\ud6a8\ud55c \uc870\uac74\uc774 2\uac1c \uc774\uc0c1 \ud544\uc694\ud569\ub2c8\ub2e4.', noDefect: '\ubd88\ub7c9\uc774 \uc788\ub294 \uc870\uac74\uc774 \uc5c6\uc5b4 \ubaa8\ub378\uc744 \ub9de\ucd9c \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. \ubb34\ubc1c\uc0dd \uc870\uac74\uc758 95% \uc0c1\ud55c\ub9cc \ud45c\uc2dc\ud569\ub2c8\ub2e4.'
@@ -2485,7 +2526,7 @@ o.kMode === 'fixed' ? `<label class="ctl">k \uac12<input id="mo-k" type="number"
     let r = `<div class="tbl-wrap"><table class="t"><tr><th>\uacbd\uacc4</th><th class="n">ppm \uae30\uc900</th><th class="n">\ubaa8\ub378 A G_tr</th><th class="n">\ubaa8\ub378 B G_tr</th><th class="n">\ud604\uc7ac \uc218\ub3d9</th></tr>`;
     const man = manualBounds(S.inp.P);
     ['\uc591\ud638 / Low', 'Low / High', 'High / Critical'].forEach((nm, i) => { r += `<tr><td>${nm}</td><td class="n">${S.settings.risk.ppm[i]}</td><td class="n">${rc ? fmt(rc.A[i]) : '\u2013'}</td><td class="n">${rc ? fmt(rc.B[i]) : '\u2013'}</td><td class="n">${fmt(man[i])}</td></tr>`; });
-    r += `</table></div><p class="cap">${fk === 'OSP' ? 'OSP' : 'Ni/Au'} \u00b7 \ubcfc ${S.model.opt.Nballs}\uac1c/unit \uae30\uc900. ppm \uae30\uc900\uac12\uc740 \u2463 \uc124\uc815\uc5d0\uc11c \ubc14\uafc9\ub2c8\ub2e4.</p>
+    r += `</table></div><p class="cap">${fk === 'OSP' ? 'OSP' : 'Ni/Au'} \u00b7 Ball ${S.model.opt.Nballs}\uac1c/unit \uae30\uc900. ppm \uae30\uc900\uac12\uc740 \u2463 \uc124\uc815\uc5d0\uc11c \ubc14\uafc9\ub2c8\ub2e4.</p>
       <div class="ctl-row"><button class="btn sm primary" type="button" id="rec-a">A \uac12\uc744 \uc218\ub3d9 \uacbd\uacc4${''
 }\ub85c \ubcf5\uc0ac</button><button class="btn sm" type="button" id="rec-b">B \uac12\uc744 \uc218\ub3d9 \uacbd\uacc4\ub85c \ubcf5\uc0ac</button><button class="btn sm" type="button" id="rec-mode">${S.settings.risk.mode === 'model' ? '\uc218\ub3d9 \uacbd\uacc4\ub85c \ud310\uc815\ud558\uae30' : '\ubaa8\ub378 \ucd94\ucc9c \uacbd\uacc4\ub85c \uc790\ub3d9 \ud310\uc815'
 }</button></div>` + obsHtml();
@@ -2587,12 +2628,12 @@ S.settings.sweep.n}" style="width:64px"></label></div>
   function renderAppendix() {
     const sec = (t, meta, body, open) => `<details class="fold"${open ? ' open' : ''}><summary>${t}<span class="meta">${meta}</span></summary><div class="fold-body">${body}</div></details>`;
     let h = '';
-    h += sec('1. \ubcfc \uc720\ub3d9\uac70\ub9ac', 'c \u00b7 L', `<pre class="eq">T_eff = SR T \u2212 t_finish          (OSP: t = 0,  Ni/Au: t = \ub3c4\uae08 \ub450\uaed8)
+    h += sec('1. Ball \uc720\ub3d9\uac70\ub9ac', 'c \u00b7 L', `<pre class="eq">T_eff = SR T \u2212 t_finish          (OSP: t = 0,  Ni/Au: t = \ub3c4\uae08 \ub450\uaed8)
 c     = \u221a( T_eff \u00b7 (D \u2212 T_eff) )     (T_eff &lt; D/2,  \uadf8 \uc774\uc0c1\uc774\uba74 c = D/2)
 L     = max( 0,  SRO/2 ${''
-}\u2212 c )</pre><p class="eqn">\ubcfc(\uc9c0\ub984 D, \ubc18\uc9c0\ub984 R)\uc774 pad \uc704\uc5d0\uc11c \uad74\ub7ec SR \uc717\ubaa8\uc11c\ub9ac\uc5d0 \ub2ff\ub294 \uc21c\uac04 \uba48\ucda5\ub2c8\ub2e4. \ubcfc \uc911\uc2ec\uacfc \ubaa8${''
-}\uc11c\ub9ac \uc0ac\uc774\uc5d0\uc11c c\u00b2 + (R \u2212 T_eff)\u00b2 = R\u00b2\uac00 \uc131\ub9bd\ud558\uace0, c\ub294 \uadf8\ub54c \ubcfc \uc911\uc2ec\uacfc SRO \ubcbd \uc0ac\uc774 \uc218\ud3c9\uac70\ub9ac\uc785\ub2c8\ub2e4. c \u2265 SRO${''
-}/2\uc774\uba74 \ubcfc\uc774 pad\uc5d0 \ub2ff\uc9c0 \uc54a\uace0 \ud14c\ub450\ub9ac\uc5d0 \uac78\uccd0 \uc549\uc544 \uc774\ub3d9\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.</p>`, true);
+}\u2212 c )</pre><p class="eqn">Ball(\uc9c0\ub984 D, \ubc18\uc9c0\ub984 R)\uc774 pad \uc704\uc5d0\uc11c \uad74\ub7ec SR \uc717\ubaa8\uc11c\ub9ac\uc5d0 \ub2ff\ub294 \uc21c\uac04 \uba48\ucda5\ub2c8\ub2e4. Ball \uc911\uc2ec\uacfc \ubaa8\uc11c${''
+}\ub9ac \uc0ac\uc774\uc5d0\uc11c c\u00b2 + (R \u2212 T_eff)\u00b2 = R\u00b2\uac00 \uc131\ub9bd\ud558\uace0, c\ub294 \uadf8\ub54c Ball \uc911\uc2ec\uacfc SRO \ubcbd \uc0ac\uc774 \uc218\ud3c9\uac70\ub9ac\uc785\ub2c8\ub2e4. c \u2265 SRO/2\uc774${''
+}\uba74 Ball\uc774 pad\uc5d0 \ub2ff\uc9c0 \uc54a\uace0 \ud14c\ub450\ub9ac\uc5d0 \uac78\uccd0 \uc549\uc544 \uc774\ub3d9\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.</p>`, true);
     h += sec('2. Reflow \ud6c4 \ud615\uc0c1 (SMD)', 'h \u00b7 D_max', `<pre class="eq">V\u2080     = \u03c0 D\u00b3 / 6
 V_pkt  = \u03c0 (SRO/2)\u00b2 \u00b7 T_eff               (pocket\uc744 \ucc44\uc6b0\ub294 \uc194\ub354)
 V_cap  = V\u2080 \u2212 V_pkt
@@ -2601,15 +2642,15 @@ h\u00b3 + 3a\u00b2h \u2212 6 V_cap / \u03c0 = 0   \u2192 ${''
 R_c    = (a\u00b2 + h\u00b2) / 2h
 D_max  = 2 R_c  (h &gt; R_c)    \ub610\ub294   SRO  (h \u2264 R_c)
 BH     = h   (S${''
-}R \uc0c1\uba74 \u2192 \ubcfc top)</pre><p class="eqn">\uc774\uc804 \ubcfc \ud615\uc0c1 \uc2dc\ubbac\ub808\uc774\ud130 v0.3\uc758 SMD \uacc4\uc0b0\uacfc \uac19\uc2b5\ub2c8\ub2e4. \uc194\ub354\uac00 SR \ubaa8\uc11c\ub9ac\uc5d0 \uace0\uc815${''
-}\ub41c \uad6c\ud615 cap\uc774\ub77c\uace0 \ubcf4\uace0, \uc911\ub825 \ubcf4\uc815\uc740 \ub123\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4(250 \u00b5m \ubcfc\uc5d0\uc11c D_max \ubcc0\ud654 0.1 \u00b5m \ubbf8\ub9cc).</p>`);
-    h += sec('3. \uac04\uaca9 3\uc885', 'G_post \u00b7 G_pre \u00b7 G_tr', `<pre class="eq">G_post = P \u2212 D_max                        Reflow \ud6c4, \ubcfc\uc774 SRO \uc911\uc559\uc5d0 \uc815\ub82c\ub41c \uc0c1\ud0dc
-G_pre  = P \u2212 2L \u2212 D                        \uc6a9\uc735 \uc804, \ub450 \ubcfc\uc774 ${''
+}R \uc0c1\uba74 \u2192 Ball top)</pre><p class="eqn">Ball Height Simulator v0.3\uc758 SMD \uacc4\uc0b0\uacfc \uac19\uc2b5\ub2c8\ub2e4. \uc194\ub354\uac00 SR \ubaa8\uc11c\ub9ac\uc5d0 \uace0\uc815\ub41c \uad6c\ud615 cap\uc774\ub77c\uace0 ${''
+}\ubcf4\uace0, \uc911\ub825 \ubcf4\uc815\uc740 \ub123\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4(250 \u00b5m \ubcfc\uc5d0\uc11c D_max \ubcc0\ud654 0.1 \u00b5m \ubbf8\ub9cc).</p>`);
+    h += sec('3. \uac04\uaca9 3\uc885', 'G_post \u00b7 G_pre \u00b7 G_tr', `<pre class="eq">G_post = P \u2212 D_max                        Reflow \ud6c4, Ball\uc774 SRO \uc911\uc559\uc5d0 \uc815\ub82c\ub41c \uc0c1\ud0dc
+G_pre  = P \u2212 2L \u2212 D                        \uc6a9\uc735 \uc804, \ub450 Ball\uc774 ${''
 }\uc11c\ub85c\ub97c \ud5a5\ud574 \ub05d\uae4c\uc9c0 \uad74\ub7ec\uac04 \uc0c1\ud0dc
 G_tr   = P \u2212 2L \u2212 max(D, D_max)            \uad74\ub7ec\uac04 \uc704\uce58\uc5d0\uc11c \ub179\uc544 \ud3ed\uc774 \ucee4\uc9c0\ub294 \uc21c\uac04  ${''
-}\u2190 \uae30\ubcf8 \ud310\uc815 \uc9c0\ud45c</pre><p class="eqn">G_post\ub9cc \ubcf4\uba74 \ub300\ubd80\ubd84 \uc870\uac74\uc774 \uc548\uc804\ud574 \ubcf4\uc774\uc9c0\ub9cc, Short(\uc774\uc6c3 \ubcfc \uc5f0\uacb0, bridge)\ub294 \uc6a9${''
-}\uc735 \uc21c\uac04\uc5d0 \uc0dd\uae30\ubbc0\ub85c G_tr\ub85c \ud310\uc815\ud569\ub2c8\ub2e4. G_tr\uc740 \ub450 \ubcfc\uc774 \ub3d9\uc2dc\uc5d0 \ub05d\uae4c\uc9c0 \uad74\ub7ec\uac04 \ucd5c\uc545 \ubc30\uce58\ub77c \ubcf4\uc218\uc801\uc774${''
-}\uace0, \uc74c\uc218\uc5ec\ub3c4 \uc2e4\uc81c\ub85c\ub294 \ubc1c\uc0dd\ud558\uc9c0 \uc54a\uc744 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uadf8\ub798\uc11c \uacbd\uacc4\uac12\uc740 \uc2e4\uce21\uc73c\ub85c \uc815\ud569\ub2c8\ub2e4.</p>`);
+}\u2190 \uae30\ubcf8 \ud310\uc815 \uc9c0\ud45c</pre><p class="eqn">G_post\ub9cc \ubcf4\uba74 \ub300\ubd80\ubd84 \uc870\uac74\uc774 \uc548\uc804\ud574 \ubcf4\uc774\uc9c0\ub9cc, Short(\uc774\uc6c3 Ball \uc5f0\uacb0, bridge)\ub294 \uc6a9\uc735 ${''
+}\uc21c\uac04\uc5d0 \uc0dd\uae30\ubbc0\ub85c G_tr\ub85c \ud310\uc815\ud569\ub2c8\ub2e4. G_tr\uc740 \ub450 Ball\uc774 \ub3d9\uc2dc\uc5d0 \ub05d\uae4c\uc9c0 \uad74\ub7ec\uac04 \ucd5c\uc545 \ubc30\uce58\ub77c \ubcf4\uc218\uc801\uc774\uace0, ${''
+}\uc74c\uc218\uc5ec\ub3c4 \uc2e4\uc81c\ub85c\ub294 \ubc1c\uc0dd\ud558\uc9c0 \uc54a\uc744 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uadf8\ub798\uc11c \uacbd\uacc4\uac12\uc740 \uc2e4\uce21\uc73c\ub85c \uc815\ud569\ub2c8\ub2e4.</p>`);
     h += sec('4. Typical\uacfc Worst', '\uacf5\ucc28 \uc870\ud569', `<pre class="eq">Typical : \ubaa8\ub4e0 \ubcc0\uc218 \uacf5\uce6d\uac12, \ub3c4\uae08 \ub450\uaed8 Typical
 Worst  : "\ubd88\ub9ac"\ub85c \ub454 \ubcc0\uc218\uc758 \uc0c1\u00b7\ud558\ud55c \uc870\ud569 2\u207f\uac1c(n \u2264 4)\ub97c \ubaa8${''
 }\ub450 \uacc4\uc0b0\ud574 \ud310\uc815 \uc9c0\ud45c\uac00 \uac00\uc7a5 \uc791\uc740 \uc870\ud569
@@ -2624,33 +2665,33 @@ ${''
 }\uc218\ub3d9 \uacbd\uacc4 \uae30\ubcf8\uac12 : 20 / 0 / \u221220 \u00b5m  (Pitch \ub300\ube44 %\ub85c\ub3c4 \uc785\ub825 \uac00\ub2a5)
 \ubaa8\ub378 \ucd94\ucc9c \uacbd\uacc4   : \ubaa8\ub378 A \uc608\uce21\uc774 ppm \uae30\uc900(\uae30${''
 }\ubcf8 1 / 100 / 1,000 ppm)\uc5d0 \ub2ff\ub294 G_tr</pre>`);
-    h += sec('6. \ubd88\ub7c9\ub960 \ubaa8\ub378', 'Probit \u00b7 Logistic', `<pre class="eq">\uc30d \u2192 unit      p_unit = 1 \u2212 (1 \u2212 p_pair)^Np,     Np \u2248 2N \u2212 2\u221aN   (N = \ubcfc \uc218, \uc815\uc0ac\uac01 full array \uc774\uc6c3 \uc30d)
-A \u00b7 Probit     p_pair = \u03a6( (c \u2212 G_tr) /${''
-} s )               [+ Finish \ud56d \u03b4: c \u2192 c + \u03b4\u00b7(Ni/Au)]
+    h += sec('6. \ubd88\ub7c9\ub960 \ubaa8\ub378', 'Probit \u00b7 Logistic', `<pre class="eq">\uc30d \u2192 unit      p_unit = 1 \u2212 (1 \u2212 p_pair)^Np,     Np \u2248 2N \u2212 2\u221aN   (N = Ball \uc218, \uc815\uc0ac\uac01 full array \uc774\uc6c3 \uc30d)
+A \u00b7 Probit     p_pair = \u03a6( (c \u2212 G_tr) / s${''
+} )               [+ Finish \ud56d \u03b4: c \u2192 c + \u03b4\u00b7(Ni/Au)]
 A \u00b7 L \uc5f0\ub3d9     p_pair = \u03a6( (c \u2212 G_post) / \u221a(\u03c3_spec\u00b2 + 2(k\u00b7L)\u00b2) )
-B \u00b7 Logistic   logit p_pair = b0 + b1\u00b7G${''
-}_tr                [+ b2\u00b7(Ni/Au)]
+B \u00b7 Logistic   logit p_pair = b0 + b1\u00b7G_t${''
+}r                [+ b2\u00b7(Ni/Au)]
 \uc801\ud569           \uc774\ud56d \ucd5c\ub300\uc6b0\ub3c4: \u03a3 [ d ln p_unit + (n \u2212 d) ln(1 \u2212 p_unit) ]   (\ubd88\ub7c9 0\uac74 \uc870\uac74\ub3c4 \ud3ec\ud568)
-\uc2e0\ub8b0\uad6c\uac04${''
-}       \uad00\uce21 \uc815\ubcf4\ud589\ub82c(\uc218\uce58 Hessian)\uc758 \uc5ed\ud589\ub82c, \uc608\uce21\uc740 \ub378\ud0c0\ubc95(\ub85c\uadf8 \ucc99\ub3c4)
-Finish \uac80\uc815    \uc6b0\ub3c4\ube44 LR = 2(\u2113_full \u2212 \u2113_reduced${''
-}) ~ \u03c7\u00b2(1)
-0\uac74 \uc0c1\ud55c       1 \u2212 0.05^(1/n)   (\ub2e8\uce21 95%, Clopper\u2013Pearson)</pre><p class="eqn">\ubcc0\uc218 8\uac1c\ub97c \uc9c1\uc811 \ud68c\uadc0\ud558\uc9c0 \uc54a\uace0, \uae30\ud558 \ubaa8\ub378\uc774${''
-} \uc555\ucd95\ud55c G_tr \ud558\ub098\ub85c \ud68c\uadc0\ud569\ub2c8\ub2e4. \uc870\uac74 \uc218\uac00 \uc801\uc5b4\ub3c4 \ud30c\ub77c\ubbf8\ud130 2\uac1c\ub9cc \ub9de\ucd94\uba74 \ub429\ub2c8\ub2e4. L \uc5f0\ub3d9 \ubaa8\ub378\uc740 \ubcfc ${''
+\uc2e0\ub8b0\uad6c\uac04  ${''
+}     \uad00\uce21 \uc815\ubcf4\ud589\ub82c(\uc218\uce58 Hessian)\uc758 \uc5ed\ud589\ub82c, \uc608\uce21\uc740 \ub378\ud0c0\ubc95(\ub85c\uadf8 \ucc99\ub3c4)
+Finish \uac80\uc815    \uc6b0\ub3c4\ube44 LR = 2(\u2113_full \u2212 \u2113_reduced) ${''
+}~ \u03c7\u00b2(1)
+0\uac74 \uc0c1\ud55c       1 \u2212 0.05^(1/n)   (\ub2e8\uce21 95%, Clopper\u2013Pearson)</pre><p class="eqn">\ubcc0\uc218 8\uac1c\ub97c \uc9c1\uc811 \ud68c\uadc0\ud558\uc9c0 \uc54a\uace0, \uae30\ud558 \ubaa8\ub378\uc774 ${''
+}\uc555\ucd95\ud55c G_tr \ud558\ub098\ub85c \ud68c\uadc0\ud569\ub2c8\ub2e4. \uc870\uac74 \uc218\uac00 \uc801\uc5b4\ub3c4 \ud30c\ub77c\ubbf8\ud130 2\uac1c\ub9cc \ub9de\ucd94\uba74 \ub429\ub2c8\ub2e4. L \uc5f0\ub3d9 \ubaa8\ub378\uc740 \ubcfc ${''
 }\ud754\ub4e4\ub9bc\uc774 \uc720\ub3d9\uac70\ub9ac\uc5d0 \ube44\ub840\ud55c\ub2e4\uace0 \ubcf4\uc9c0\ub9cc, SRO\ub9cc \ubc14\uafbc \ud3c9\uac00\uc5d0\uc11c\ub294 c\uc640 k\uac00 \uc11c\ub85c \ubcf4\uc0c1\ud574 \ud558\ub098\ub85c \uc815\ud574${''
 }\uc9c0\uc9c0 \uc54a\ub294 \uacbd\uc6b0\uac00 \ub9ce\uc2b5\ub2c8\ub2e4. \uadf8\ub798\uc11c \uace0\uae09 \uc635\uc158\uc73c\ub85c \ub461\ub2c8\ub2e4. \u03c3_spec\uc740 \uacf5\ucc28\ub97c \u00b13\u03c3\ub85c \ubcf4\uace0 D_max \uac10\ub3c4${''
 }\ub85c \ud569\uc0b0\ud569\ub2c8\ub2e4.</p>`);
-    h += sec('7. \uac00\uc815\uacfc \ud55c\uacc4', '', `<ul class="assume"><li>\ubcfc\uc740 \uac15\uccb4 \uad6c, SR \ubcbd\uc740 \uc218\uc9c1, \ubaa8\uc11c\ub9ac\ub294 \uac01\uc9c4 \uac83\uc73c\ub85c \ubd05\ub2c8\ub2e4. taper\ub098 \ub77c\uc6b4\ub4dc\uac00 \uc788\uc73c\uba74 \uc2e4\uc81c L\uc774${''
-} \uc870\uae08 \ub354 \ud07d\ub2c8\ub2e4.</li><li>Flux \uc810\ucc29\ub825\uacfc \ub9c8\ucc30\uc740 \ubb34\uc2dc\ud558\uace0 \ucd5c\ub300 \uc774\ub3d9\uc744 \uac00\uc815\ud569\ub2c8\ub2e4.</li><li>SMD \uae30\uc900\uc785\ub2c8\ub2e4. SR T${''
-}\ub294 Cu \uc704 SR \ub450\uaed8(\ub3c4\uae08 \uc804)\uc774\uace0, Ni/Au \ub3c4\uae08\uc740 SRO \uc548\uc5d0\ub9cc \uc313\uc778\ub2e4\uace0 \ubd05\ub2c8\ub2e4.</li><li>\uc6a9\uc735 \uc911 self-alignment\uc640 \ubcfc \ud569\uccb4(coalescence${''
-}) \uc9c0\uc5f0\uc740 \uae30\ud558\uc2dd\uc5d0 \ub123\uc9c0 \uc54a\uace0, \uc2e4\uce21 \uacbd\uacc4\uc640 \ubaa8\ub378\ub85c \ud761\uc218\ud569\ub2c8\ub2e4.</li><li>\ubd88\ub7c9\ub960 \ubaa8\ub378\uc758 \uc678\uc0bd(\uc2e4\uce21 \ubc94\uc704${''
-} \ubc16)\uc740 \ub9c1\ud06c \ud568\uc218\uc5d0 \ub530\ub77c \uc218\uc2ed \ubc30 \ub2ec\ub77c\uc9c8 \uc218 \uc788\uc2b5\ub2c8\ub2e4. A\uc640 B\uc758 \ucc28\uc774\ub97c \ubd88\ud655\uc2e4\uc131\uc73c\ub85c \uc77d\uc73c\uc138\uc694.</li><li>${''
+    h += sec('7. \uac00\uc815\uacfc \ud55c\uacc4', '', `<ul class="assume"><li>Ball\uc740 \uac15\uccb4 \uad6c, SR \ubcbd\uc740 \uc218\uc9c1, \ubaa8\uc11c\ub9ac\ub294 \uac01\uc9c4 \uac83\uc73c\ub85c \ubd05\ub2c8\ub2e4. taper\ub098 \ub77c\uc6b4\ub4dc\uac00 \uc788\uc73c\uba74 \uc2e4\uc81c L\uc774 ${''
+}\uc870\uae08 \ub354 \ud07d\ub2c8\ub2e4.</li><li>Flux \uc810\ucc29\ub825\uacfc \ub9c8\ucc30\uc740 \ubb34\uc2dc\ud558\uace0 \ucd5c\ub300 \uc774\ub3d9\uc744 \uac00\uc815\ud569\ub2c8\ub2e4.</li><li>SMD \uae30\uc900\uc785\ub2c8\ub2e4. SR T\ub294${''
+} Cu \uc704 SR \ub450\uaed8(\ub3c4\uae08 \uc804)\uc774\uace0, Ni/Au \ub3c4\uae08\uc740 SRO \uc548\uc5d0\ub9cc \uc313\uc778\ub2e4\uace0 \ubd05\ub2c8\ub2e4.</li><li>\uc6a9\uc735 \uc911 self-alignment\uc640 \ubcfc \ud569\uccb4(coalescence) ${''
+}\uc9c0\uc5f0\uc740 \uae30\ud558\uc2dd\uc5d0 \ub123\uc9c0 \uc54a\uace0, \uc2e4\uce21 \uacbd\uacc4\uc640 \ubaa8\ub378\ub85c \ud761\uc218\ud569\ub2c8\ub2e4.</li><li>\ubd88\ub7c9\ub960 \ubaa8\ub378\uc758 \uc678\uc0bd(\uc2e4\uce21 \ubc94\uc704 ${''
+}\ubc16)\uc740 \ub9c1\ud06c \ud568\uc218\uc5d0 \ub530\ub77c \uc218\uc2ed \ubc30 \ub2ec\ub77c\uc9c8 \uc218 \uc788\uc2b5\ub2c8\ub2e4. A\uc640 B\uc758 \ucc28\uc774\ub97c \ubd88\ud655\uc2e4\uc131\uc73c\ub85c \uc77d\uc73c\uc138\uc694.</li><li>${''
 }\uc2e4\uce21 \ub370\uc774\ud130\ub294 \uc870\uac74\ubcc4 \uc9d1\uacc4\uac12\ub9cc \ub123\uc2b5\ub2c8\ub2e4. Lot \uc6d0\ucc9c \ub370\uc774\ud130\uc640 \uace0\uac1d \uc815\ubcf4\ub294 \ub123\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.</li></ul>`);
     h += sec('8. \uae30\ud638', '', `<div class="tbl-wrap"><table class="t"><tr><th>\uae30\ud638</th><th>\ub73b</th></tr><tr><td class="mono">P</td><td>Ball Pitch</td></tr><tr><td class="mono">D, R</td><td>Raw ball \uc9c0\ub984, \ubc18\uc9c0\ub984</td></tr><tr><td class="mono"${''
 }>SRO, a</td><td>SR opening \uc9c0\ub984, \ubc18\uc9c0\ub984</td></tr><tr><td class="mono">SR T, T_eff</td><td>Cu \uc704 SR \ub450\uaed8, \ub3c4\uae08\uc744 \ube80 \uc720\ud6a8 pocket \uae4a\uc774</td></tr><tr><td class="mono">c</td><td>SR ${''
-}\ubaa8\uc11c\ub9ac \uc811\ucd09 \uc2dc \ubcfc \uc911\uc2ec~\ubcbd \uc218\ud3c9\uac70\ub9ac</td></tr><tr><td class="mono">L</td><td>\ubcfc \uc720\ub3d9\uac70\ub9ac (SRO \uc911\uc2ec\uc5d0\uc11c \uba48\ucd9c \ub54c\uae4c\uc9c0)</td></tr><tr><${''
-}td class="mono">h, R_c, D_max</td><td>Reflow \ud6c4 cap \ub192\uc774, \uace1\ub960 \ubc18\uc9c0\ub984, \ucd5c\ub300 \ud3ed</td></tr><tr><td class="mono">G_post, G_pre, G_tr</td><td>Reflow \ud6c4, \uc6a9\uc735 \uc804, \uc6a9\uc735 \uc21c${''
-}\uac04 \ubcfc \uac04\uaca9</td></tr></table></div>`);
+}\ubaa8\uc11c\ub9ac \uc811\ucd09 \uc2dc Ball \uc911\uc2ec~\ubcbd \uc218\ud3c9\uac70\ub9ac</td></tr><tr><td class="mono">L</td><td>Ball \uc720\ub3d9\uac70\ub9ac (SRO \uc911\uc2ec\uc5d0\uc11c \uba48\ucd9c \ub54c\uae4c\uc9c0)</td></tr><tr><td c${''
+}lass="mono">h, R_c, D_max</td><td>Reflow \ud6c4 cap \ub192\uc774, \uace1\ub960 \ubc18\uc9c0\ub984, \ucd5c\ub300 \ud3ed</td></tr><tr><td class="mono">G_post, G_pre, G_tr</td><td>Reflow \ud6c4, \uc6a9\uc735 \uc804, \uc6a9\uc735 \uc21c\uac04 ${''
+}\ubcfc \uac04\uaca9</td></tr></table></div>`);
     $('#appx').innerHTML = h;
   }
 
